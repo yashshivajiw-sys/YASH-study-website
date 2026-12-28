@@ -2359,6 +2359,76 @@
       .ring-wrap.running .ring-knob, .timer-face.dgf .dg.roll, .ring-wrap.running .timer-face.dgf .dc { animation: none !important; }
     }
   </style>
+  <style id="v16-chapters">
+    /* ===== v16: Chapters tab ===== */
+    .tab-ind { width: 20%; }
+    .tab { font-size: 10.5px; min-width: 0; }
+    #viewChapters { display: flex; flex-direction: column; gap: 12px; }
+    #viewChapters[hidden] { display: none !important; }
+    .chx-hero-in { display: flex; align-items: center; gap: 16px; padding: 16px; }
+    .chx-hero-txt { flex: 1; min-width: 0; }
+    .chx-big { font-size: 14px; font-weight: 700; color: var(--text-muted); margin: 2px 0 8px; }
+    .chx-big b { font-size: 26px; color: var(--primary-text); font-variant-numeric: tabular-nums; margin-right: 2px; }
+    .chx-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chx-pill { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 99px; background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+    .chx-pill b { color: var(--text); font-variant-numeric: tabular-nums; }
+    .chx-pill.ok b { color: var(--success); }
+    .chx-pill.mid b { color: var(--primary-text); }
+    .chx-ring { position: relative; width: 64px; height: 64px; flex: 0 0 auto; }
+    .chx-ring.big { width: 104px; height: 104px; }
+    .chx-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .chx-rt { fill: none; stroke: var(--surface-alt); stroke-width: 10; }
+    .chx-rp { fill: none; stroke: var(--primary); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 326.73; stroke-dashoffset: 326.73; transition: stroke-dashoffset .9s cubic-bezier(.3,.8,.3,1), stroke .3s; }
+    .chx-ring.full .chx-rp { stroke: var(--success); }
+    .chx-rc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+    .chx-rc b { font-size: 15px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+    .chx-ring.big .chx-rc b { font-size: 22px; }
+    .chx-rc span { font-size: 10px; font-weight: 700; color: var(--text-muted); }
+    .chx-subjects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    body.desk .chx-subjects { grid-template-columns: repeat(4, 1fr); }
+    .chx-subj { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); text-align: left; color: var(--text); font: inherit; cursor: pointer; transition: transform .2s ease, border-color .2s, box-shadow .25s; }
+    .chx-subj:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); }
+    .chx-subj.on { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent); }
+    .chx-subj .cs-t { font-size: 14px; font-weight: 800; }
+    .chx-subj .cs-n { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .chx-subj .cs-n b { color: var(--primary-text); font-size: 18px; font-variant-numeric: tabular-nums; }
+    .chx-subj[data-s="Physics"] .chx-rp { stroke: #5b8def; } .chx-subj[data-s="Chemistry"] .chx-rp { stroke: #e0913a; }
+    .chx-subj[data-s="Botany"] .chx-rp { stroke: #3fae6a; } .chx-subj[data-s="Zoology"] .chx-rp { stroke: #b46cd6; }
+    .chx-subj .chx-ring.full .chx-rp { stroke: var(--success); }
+    .chx-hl { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px; background: var(--primary-light); color: var(--text); font-size: 13px; font-weight: 700; }
+    .chx-hl span { flex: 1; }
+    .chx-group { margin: 6px 2px 6px; font-size: 13px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
+    .chx { border-radius: 16px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 8px; overflow: hidden; transition: border-color .25s, box-shadow .25s; }
+    .chx.in { animation: chxIn .45s cubic-bezier(.2,.8,.3,1) both; }
+    @keyframes chxIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .chx.hl { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); }
+    .chx-h { width: 100%; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; padding: 12px 14px; background: none; border: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+    .chx-name { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+    .chx-meta { font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+    .chx-bar { height: 6px; border-radius: 99px; background: var(--surface-alt); overflow: hidden; margin-top: 7px; }
+    .chx-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--grad); transition: width .7s cubic-bezier(.3,.8,.3,1); }
+    .chx.done .chx-bar i { background: var(--grad-ok); }
+    .chx-pct { font-size: 15px; font-weight: 800; color: var(--primary-text); font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+    .chx.done .chx-pct { color: var(--success); }
+    .chx-chev { font-size: 14px; color: var(--text-muted); transition: transform .3s ease; }
+    .chx.open .chx-chev { transform: rotate(180deg); }
+    .chx-b { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+    .chx.open .chx-b { grid-template-rows: 1fr; }
+    .chx-b > div { overflow: hidden; }
+    .chx-parts { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .chx-part { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 9px 10px; border-radius: 12px; background: var(--surface-alt); }
+    .chx-part .tick-btn { margin-top: 2px; }
+    .chx-pt { font-size: 13px; font-weight: 700; line-height: 1.35; }
+    .chx-pt.completed { text-decoration: line-through; color: var(--text-muted); }
+    .chx-pd { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+    .chx-pd .rv { color: var(--rev-text); background: var(--rev-bg); padding: 1px 6px; border-radius: 99px; margin-left: 4px; }
+    .chx-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .chx-chips button { min-width: 40px; height: 26px; padding: 0 6px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .chx-chips button.on { background: var(--grad); color: #fff; border-color: transparent; }
+    .chx-acts { display: flex; gap: 6px; flex-wrap: wrap; padding: 2px 12px 12px; }
+    .chx-note { text-align: center; margin: 4px 8px 8px; }
+    @media (prefers-reduced-motion: reduce) { .chx.in { animation: none; } .chx-b, .chx-bar i, .chx-rp, .chx-chev { transition: none; } }
+  </style>
 </head>
 <body>
   <script>
@@ -2470,6 +2540,31 @@
 
   <!-- Plan: main study plan list -->
   <main class="container view" id="daysContainer" data-view="plan"></main>
+
+  <!-- Chapters -->
+  <section class="container view" id="viewChapters" data-view="chapters" hidden>
+    <div class="panel chx-hero">
+      <div class="chx-hero-in">
+        <div class="chx-ring big" id="chxOverallRing"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="chx-rt" cx="60" cy="60" r="52"/><circle class="chx-rp" cx="60" cy="60" r="52"/></svg><div class="chx-rc"><b id="chxOverallPct">0%</b><span>overall</span></div></div>
+        <div class="chx-hero-txt">
+          <div class="panel-title">All chapters</div>
+          <div class="chx-big"><b id="chxTotal">0</b> chapters in your plan</div>
+          <div class="chx-pills"><span class="chx-pill ok"><b id="chxDone">0</b> completed</span><span class="chx-pill mid"><b id="chxProg">0</b> in progress</span><span class="chx-pill"><b id="chxTodo">0</b> not started</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="chx-subjects" id="chxSubjects"></div>
+    <div class="chx-hl" id="chxHl" hidden></div>
+    <div class="filter-bar chx-filter" id="chxFilter">
+      <button class="filter-btn active" type="button" data-chf="all">All</button>
+      <button class="filter-btn" type="button" data-chf="Physics">Physics</button>
+      <button class="filter-btn" type="button" data-chf="Chemistry">Chemistry</button>
+      <button class="filter-btn" type="button" data-chf="Botany">Botany</button>
+      <button class="filter-btn" type="button" data-chf="Zoology">Zoology</button>
+    </div>
+    <div id="chxList"></div>
+    <p class="hint chx-note" id="chxNote"></p>
+  </section>
 
   <!-- Timer -->
   <section class="container view" id="viewTimer" data-view="timer" hidden>
@@ -2723,6 +2818,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 12l2.5 2.5L16 9"/></svg>
       Plan
     </button>
+    <button class="tab" type="button" data-tab="chapters">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2V5z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2V5z"/></svg>
+      Chapters
+    </button>
     <button class="tab" type="button" data-tab="timer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
       Timer
@@ -2744,7 +2843,7 @@
     </div>
     <div class="side-keys" aria-hidden="true">
       <div class="sk-t">Keyboard shortcuts</div>
-      <div><kbd>1</kbd>–<kbd>4</kbd> Switch tab</div>
+      <div><kbd>1</kbd>–<kbd>5</kbd> Switch tab</div>
       <div><kbd>Space</kbd> Start / pause timer</div>
       <div><kbd>S</kbd> Skip · <kbd>R</kbd> Reset</div>
       <div><kbd>F</kbd> Focus mode / full screen · <kbd>Esc</kbd> Exit</div>
@@ -5032,7 +5131,7 @@
 
     // ---------- tabs ----------
     var tabScroll = {};
-    var TAB_ORDER = ["plan", "timer", "scores", "mistakes"];
+    var TAB_ORDER = ["plan", "chapters", "timer", "scores", "mistakes"];
     function moveTabInd(idx) {
       var ind = document.getElementById("tabInd");
       if (ind) ind.style.transform = "translateX(" + (Math.max(0, idx) * 100) + "%)";
@@ -5087,7 +5186,7 @@
       showHeaderFor(500);
       tabScroll[currentTab] = window.scrollY;
       currentTab = tab;
-      if (tab !== "plan" && chapKey) chapClear();
+      if (tab !== "plan" && tab !== "chapters" && chapKey) chapClear();
       var views = document.querySelectorAll(".view");
       for (var i = 0; i < views.length; i++) {
         var show = views[i].getAttribute("data-view") === tab;
@@ -5111,6 +5210,7 @@
       }
       setHeaderHeight();
       if (tab === "timer") { buildLogTargets(); chartDirty = true; updateChart(); }
+      if (tab === "chapters" && window.__chxShow) window.__chxShow();
       window.scrollTo(0, tabScroll[tab] || 0);
       updateFab();
       timerUI();
@@ -5764,7 +5864,7 @@
       if (k === "Escape" && document.body.classList.contains("zen")) { setZen(false); return; }
       if (k === "Escape" && chapKey) { chapClear(); return; }
       if (chapKey && !isZen() && (k === "ArrowRight" || k === "ArrowLeft")) { e.preventDefault(); chapStep(k === "ArrowRight" ? 1 : -1); return; }
-      if (k >= "1" && k <= "4") { if (isZen()) return; showTab(TAB_ORDER[+k - 1]); e.preventDefault(); return; }
+      if (k >= "1" && k <= "5") { if (isZen()) return; showTab(TAB_ORDER[+k - 1]); e.preventDefault(); return; }
       var key = k.toLowerCase();
       if (k === " " && currentTab === "timer") { e.preventDefault(); if (timer.running) timerPause(); else timerStart(); return; }
       if (key === "s" && currentTab === "timer") { timerSkip(); return; }
@@ -6278,6 +6378,187 @@
       };
     })();
 
+
+
+    // ---------- v16: Chapters tab (built from STUDY_PLAN; progress shared with the Plan tab) ----------
+    (function () {
+      var DEFS = [
+        ["Physics", "Electric Charges and Fields", /Electric Charges and Fields/],
+        ["Physics", "Electrostatic Potential and Capacitance", /Electrostatic Potential and Capacitance/],
+        ["Physics", "Current Electricity", /Current Electricity/],
+        ["Physics", "Thermal Properties of Matter", /Thermal Properties of Matter/],
+        ["Physics", "Thermodynamics", /Thermodynamics/],
+        ["Physics", "Kinetic Theory", /Kinetic Theory/],
+        ["Physics", "Oscillations", /Oscillations/],
+        ["Physics", "Waves", /Waves/],
+        ["Chemistry", "Organic Chemistry: Some Basic Principles and Techniques", /Organic Chemistry/],
+        ["Chemistry", "Solutions", /\bSolutions\b/],
+        ["Chemistry", "Chemical Kinetics", /Chemical Kinetics/],
+        ["Botany", "Photosynthesis in Higher Plants", /Photosynthesis/],
+        ["Botany", "Respiration in Plants", /Respiration/],
+        ["Botany", "Plant Growth and Development", /Plant Growth and Development/],
+        ["Zoology", "Animal Kingdom", /Animal Kingdom/],
+        ["Zoology", "Structural Organisation in Animals (Cockroach and Frog)", /Cockroach and Frog/],
+        ["Zoology", "Chemical Coordination and Integration", /Chemical Coordination/]
+      ];
+      var SUBJ = ["Physics", "Chemistry", "Botany", "Zoology"];
+      var CHS = DEFS.map(function (d, i) { return { s: d[0], name: d[1], re: d[2], study: [], rev: [], key: "x" + i }; });
+      // Map every plan slot to its chapter(s). Study slots of a subject; revision slots by name.
+      for (var a = 0; a < STUDY_PLAN.length; a++) for (var b = 0; b < STUDY_PLAN[a].slots.length; b++) {
+        var sl = STUDY_PLAN[a].slots[b], isRev = sl.type === "rev" || sl.type === "test", subj = subjectOf(sl), hit = false;
+        CHS.forEach(function (c) {
+          if (!c.re.test(sl.topic)) return;
+          if (isRev) { c.rev.push(sl.id); hit = true; }
+          else if (subj === c.s) { c.study.push(sl.id); hit = true; }
+        });
+        // Anything new in the plan that no chapter above covers becomes its own chapter.
+        if (!hit && !isRev && SUBJ.indexOf(subj) >= 0) {
+          var base = sl.topic.replace(/\s*\(Revision\)\s*/i, " ").replace(/\s+\d+$/, "").trim();
+          var ex = CHS.filter(function (c) { return c.name === base && c.s === subj; })[0];
+          if (!ex) { ex = { s: subj, name: base, re: null, study: [], rev: [], key: "x" + CHS.length }; CHS.push(ex); }
+          ex.study.push(sl.id);
+        }
+      }
+      CHS = CHS.filter(function (c) { return c.study.length || c.rev.length; });
+      CHS.forEach(function (c) { CHAP_LIST[c.key] = { base: c.name, ids: c.study.concat(c.rev) }; });
+
+      var openSet = {}, filt = "all", dirty = true, shownOnce = false;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+      function $(id) { return document.getElementById(id); }
+      function pctOf(c) { var ids = c.study.length ? c.study : c.rev, t = 0; ids.forEach(function (id) { t += getSlotPct(id); }); return ids.length ? Math.round(t / ids.length) : 0; }
+      function doneParts(ids) { return ids.filter(function (id) { return getSlotPct(id) === 100; }).length; }
+      function count(node, to, suffix) {
+        suffix = suffix || "";
+        var from = parseInt(node.textContent, 10) || 0;
+        if (reduce && reduce.matches || from === to) { node.textContent = to + suffix; return; }
+        cancelAnimationFrame(node._r); var st = 0;
+        function step(t) { if (!st) st = t; var k = Math.min(1, (t - st) / 700), e = 1 - Math.pow(1 - k, 3); node.textContent = Math.round(from + (to - from) * e) + suffix; if (k < 1) node._r = requestAnimationFrame(step); }
+        node._r = requestAnimationFrame(step);
+      }
+      function ring(node, pct) { var c = node.querySelector(".chx-rp"); c.style.strokeDashoffset = (326.73 * (1 - pct / 100)).toFixed(1); node.classList.toggle("full", pct === 100); }
+      function hlKey() {
+        if (!chapKey || !CHAP_LIST[chapKey]) return null;
+        var base = CHAP_LIST[chapKey].base;
+        for (var i = 0; i < CHS.length; i++) if (CHS[i].key === chapKey || base === CHS[i].name || base.indexOf(CHS[i].name) === 0) return CHS[i].key;
+        return null;
+      }
+      function partRow(id, isRev) {
+        var info = SLOT_INFO[id], pc = getSlotPct(id);
+        var row = el("div", "chx-part");
+        var tk = el("button", "tick-btn" + (pc === 100 ? " checked" : ""), pc === 100 ? "✓" : "");
+        tk.type = "button"; tk.setAttribute("data-chx-tick", id); tk.setAttribute("aria-label", "Mark " + info.slot.topic + (pc === 100 ? " not done" : " done"));
+        row.appendChild(tk);
+        var box = el("div");
+        box.appendChild(el("div", "chx-pt" + (pc === 100 ? " completed" : ""), topicLabel(info.slot)));
+        var d = el("div", "chx-pd", info.day.date + " · " + info.slot.label + " · " + pc + "%");
+        if (isRev) d.appendChild(el("span", "rv", "Revision"));
+        box.appendChild(d);
+        var chips = el("div", "chx-chips");
+        [0, 25, 50, 75, 100].forEach(function (v) { var bt = el("button", v === pc ? "on" : "", v + "%"); bt.type = "button"; bt.setAttribute("data-chx-set", id); bt.setAttribute("data-v", v); chips.appendChild(bt); });
+        box.appendChild(chips);
+        row.appendChild(box);
+        return row;
+      }
+      function render(animate) {
+        dirty = false;
+        var tot = 0, done = 0, prog = 0, sumAll = 0, per = {};
+        SUBJ.forEach(function (x) { per[x] = { n: 0, d: 0, sum: 0 }; });
+        CHS.forEach(function (c) { var p = pctOf(c); c.pct = p; tot++; sumAll += p; if (p === 100) done++; else if (p > 0) prog++; if (per[c.s]) { per[c.s].n++; per[c.s].sum += p; if (p === 100) per[c.s].d++; } });
+        var overall = tot ? Math.round(sumAll / tot) : 0;
+        count($("chxTotal"), tot); count($("chxDone"), done); count($("chxProg"), prog); count($("chxTodo"), tot - done - prog);
+        count($("chxOverallPct"), overall, "%"); ring($("chxOverallRing"), overall);
+        var sw = $("chxSubjects");
+        if (!sw.children.length) SUBJ.forEach(function (x) {
+          var bt = el("button", "chx-subj"); bt.type = "button"; bt.setAttribute("data-s", x);
+          bt.innerHTML = '<div class="chx-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="chx-rt" cx="60" cy="60" r="52"/><circle class="chx-rp" cx="60" cy="60" r="52"/></svg><div class="chx-rc"><b>0%</b></div></div><div><div class="cs-t">' + x + '</div><div class="cs-n"><b>0</b> chapters</div><div class="cs-n cs-d">0 completed</div></div>';
+          sw.appendChild(bt);
+        });
+        SUBJ.forEach(function (x) {
+          var bt = sw.querySelector('[data-s="' + x + '"]'), v = per[x], p = v.n ? Math.round(v.sum / v.n) : 0;
+          count(bt.querySelector(".chx-rc b"), p, "%"); ring(bt.querySelector(".chx-ring"), p);
+          count(bt.querySelector(".cs-n b"), v.n);
+          bt.querySelector(".cs-d").textContent = v.d + " completed · " + p + "%";
+          bt.classList.toggle("on", filt === x);
+        });
+        var hk = hlKey(), hlb = $("chxHl");
+        hlb.hidden = !hk;
+        if (hk) { var hc = CHS.filter(function (c) { return c.key === hk; })[0]; hlb.innerHTML = ""; hlb.appendChild(el("span", null, "Highlighted in Plan: " + hc.name)); var g = el("button", "pq", "Show in Plan"); g.type = "button"; g.setAttribute("data-chx-goto", hk); hlb.appendChild(g); var x2 = el("button", "pq", "✕ Clear"); x2.type = "button"; x2.setAttribute("data-chx-clear", "1"); hlb.appendChild(x2); }
+        var list = $("chxList"); list.textContent = "";
+        var n = 0;
+        SUBJ.forEach(function (x) {
+          if (filt !== "all" && filt !== x) return;
+          var cs = CHS.filter(function (c) { return c.s === x; });
+          if (!cs.length) return;
+          list.appendChild(el("div", "chx-group", x + " · " + cs.length + " chapter" + (cs.length === 1 ? "" : "s")));
+          cs.forEach(function (c) {
+            var card = el("div", "chx" + (c.pct === 100 ? " done" : "") + (openSet[c.key] ? " open" : "") + (hk === c.key ? " hl" : "") + (animate ? " in" : ""));
+            if (animate) card.style.animationDelay = Math.min(n++ * 35, 500) + "ms";
+            card.setAttribute("data-key", c.key);
+            var h = el("button", "chx-h"); h.type = "button"; h.setAttribute("aria-expanded", openSet[c.key] ? "true" : "false"); h.setAttribute("data-chx-toggle", c.key);
+            var mid = el("div");
+            mid.appendChild(el("div", "chx-name", c.name));
+            var meta = c.study.length + " part" + (c.study.length === 1 ? "" : "s") + " · " + doneParts(c.study) + " done";
+            if (c.rev.length) meta += " · " + c.rev.length + " revision" + (c.rev.length === 1 ? "" : "s");
+            mid.appendChild(el("div", "chx-meta", meta));
+            var bar = el("div", "chx-bar"), fi = document.createElement("i"); bar.appendChild(fi); mid.appendChild(bar);
+            h.appendChild(mid); h.appendChild(el("span", "chx-pct", c.pct + "%")); h.appendChild(el("span", "chx-chev", "▾"));
+            card.appendChild(h);
+            var body = el("div", "chx-b"), inner = el("div"), parts = el("div", "chx-parts");
+            c.study.forEach(function (id) { parts.appendChild(partRow(id, false)); });
+            c.rev.forEach(function (id) { parts.appendChild(partRow(id, true)); });
+            inner.appendChild(parts);
+            var acts = el("div", "chx-acts");
+            var hb = el("button", "pq", hk === c.key ? "✕ Clear highlight" : "🔦 Highlight in Plan"); hb.type = "button"; hb.setAttribute(hk === c.key ? "data-chx-clear" : "data-chx-goto", c.key); acts.appendChild(hb);
+            inner.appendChild(acts); body.appendChild(inner); card.appendChild(body);
+            list.appendChild(card);
+            if (animate && !(reduce && reduce.matches)) requestAnimationFrame(function () { requestAnimationFrame(function () { fi.style.width = c.pct + "%"; }); });
+            else fi.style.width = c.pct + "%";
+          });
+        });
+        $("chxNote").textContent = "Chapter counts come from your study plan: " + tot + " chapters across Physics, Chemistry, Botany and Zoology. NCERT chapters that are not in this plan are not listed. Ticks and percentages here are the same as in the Plan tab.";
+      }
+      function refresh() { if (currentTab === "chapters") requestAnimationFrame(function () { render(false); }); else dirty = true; }
+      window.__chxShow = function () { render(true); };
+      var _uop = updateOverallProgress;
+      updateOverallProgress = function () { _uop(); refresh(); };
+      var _ca = chapApply;
+      chapApply = function () { _ca(); refresh(); };
+      $("chxFilter").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-chf]"); if (!b) return;
+        filt = b.getAttribute("data-chf");
+        this.querySelectorAll(".filter-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+        haptic(6); render(true);
+      });
+      $("chxSubjects").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-s]"); if (!b) return;
+        var s2 = b.getAttribute("data-s"); filt = filt === s2 ? "all" : s2;
+        $("chxFilter").querySelectorAll(".filter-btn").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-chf") === filt); });
+        haptic(6); render(true);
+      });
+      function setPct(id, v) {
+        var cur = getSlotPct(id);
+        if (v < cur) {
+          window.askConfirm({ icon: "↩", title: "Lower this progress?", text: SLOT_INFO[id].slot.topic + ": " + cur + "% → " + v + "%.", ok: "Yes, change it", cancel: "Keep " + cur + "%" })
+            .then(function (yes) { if (yes) setSlotProgress(id, v); });
+        } else if (v !== cur) setSlotProgress(id, v);
+      }
+      $("viewChapters").addEventListener("click", function (e) {
+        var t = e.target.closest("button"); if (!t) return;
+        var k;
+        if ((k = t.getAttribute("data-chx-toggle"))) {
+          openSet[k] = !openSet[k];
+          var card = t.closest(".chx"); card.classList.toggle("open", !!openSet[k]); t.setAttribute("aria-expanded", openSet[k] ? "true" : "false"); haptic(6);
+        } else if ((k = t.getAttribute("data-chx-tick"))) {
+          haptic(8); setPct(k, getSlotPct(k) === 100 ? 0 : 100);
+        } else if ((k = t.getAttribute("data-chx-set"))) {
+          haptic(6); setPct(k, +t.getAttribute("data-v"));
+        } else if ((k = t.getAttribute("data-chx-goto"))) {
+          if (chapKey !== k) chapOpen(k, null); else chapGo(chapPos, true);
+        } else if (t.hasAttribute("data-chx-clear")) {
+          chapClear(); render(false);
+        }
+      });
+    })();
 
     // ---------- v15: clock motion (digit roll, seconds sweep, hover/touch tilt + details) ----------
     (function () {
