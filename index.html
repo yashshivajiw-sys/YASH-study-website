@@ -2076,6 +2076,7 @@
       .chap-bar, .ch-chip, .slot, .zs-track i, .zs-toggle i::after, body.zen .zen-bar i, .cb-btn { transition: none !important; }
     }
   </style>
+
   <style id="v12-focus-upgrade">
     /* ===== v12: focus chooser, time ranges, bigger timer, quotes, end prompt, more palettes ===== */
     /* ===== v12: more colour palettes ===== */
@@ -2251,6 +2252,22 @@
     .cs-row[hidden], .sw-row[hidden], .zs-toggle[hidden], .fc-pane[hidden] { display: none !important; }
 
   </style>
+  <style id="v13-focus-top">
+    /* ===== v13: Focus mode button at the top of the Timer tab ===== */
+    .focus-top { margin: 0 0 12px; }
+    #zenBtn.focus-top-btn { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; border-radius: 18px; border: none; background: var(--grad); color: #fff; text-align: left; box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 28%, transparent); cursor: pointer; transition: transform .18s ease, box-shadow .25s ease; }
+    .focus-top-btn .ft-ico { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.2); font-size: 18px; flex: 0 0 auto; }
+    .focus-top-btn .ft-txt { display: flex; flex-direction: column; flex: 1; line-height: 1.2; }
+    .focus-top-btn b { font-size: 15px; }
+    .focus-top-btn small { font-size: 11.5px; opacity: .88; font-weight: 600; }
+    .focus-top-btn .ft-go { font-size: 24px; opacity: .85; transition: transform .2s ease; }
+    .focus-top-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px color-mix(in srgb, var(--primary) 34%, transparent); }
+    .focus-top-btn:hover .ft-go { transform: translateX(3px); }
+    .focus-top-btn:active { transform: scale(.98); }
+    body.zen .focus-top { display: none !important; }
+    .pomo-quick:empty { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { .focus-top-btn, .focus-top-btn .ft-go { transition: none; } }
+  </style>
 </head>
 <body>
   <script>
@@ -2367,6 +2384,9 @@
   <section class="container view" id="viewTimer" data-view="timer" hidden>
     <div class="panel pomo" id="pomoPanel">
       <div class="panel-body pomo-body">
+        <div class="focus-top" id="focusTop">
+          <button class="pq focus-top-btn" type="button" id="zenBtn"><span class="ft-ico" aria-hidden="true">⛶</span><span class="ft-txt"><b>Focus mode</b><small>Full-screen, distraction-free timer</small></span><span class="ft-go" aria-hidden="true">›</span></button>
+        </div>
         <div class="pomo-presets" id="presetBar" role="group" aria-label="Timer preset">
           <button class="pp-btn" type="button" data-preset="25"><b>25</b><span>/ 1:30</span></button>
           <button class="pp-btn" type="button" data-preset="50"><b>50</b><span>/ 1:30</span></button>
@@ -2439,9 +2459,7 @@
           <div class="zs-next" id="zsNext"></div>
         </div>
 
-        <div class="pomo-quick">
-          <button class="pq" type="button" id="zenBtn">⛶ Focus mode</button>
-        </div>
+        <div class="pomo-quick"></div>
 
         <div class="q-ask" id="qAsk" hidden>
           <div class="q-ask-t">Nice session! Questions done in <b id="qAskSlot">this slot</b>?</div>
