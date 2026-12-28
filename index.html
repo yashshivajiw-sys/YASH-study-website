@@ -2429,6 +2429,16 @@
     .chx-note { text-align: center; margin: 4px 8px 8px; }
     @media (prefers-reduced-motion: reduce) { .chx.in { animation: none; } .chx-b, .chx-bar i, .chx-rp, .chx-chev { transition: none; } }
   </style>
+  <style id="v17-stopwatch">
+    /* ===== v17: Stopwatch mode ===== */
+    .sw-seg { margin: 10px 0 0; }
+    body.sw-on #presetBar, body.sw-on #timerSkip, body.sw-on .cycle-dots { visibility: hidden; }
+    body.sw-on #presetBar { display: none; }
+    body.sw-on .timer-mode { background: linear-gradient(135deg, #e0913a, var(--primary)) !important; }
+    .sw-hint { text-align: center; font-size: 12px; font-weight: 700; color: var(--text-muted); margin: 4px 0 0; }
+    body:not(.sw-on) .sw-hint { display: none; }
+    body.zen .sw-seg { display: none; }
+  </style>
 </head>
 <body>
   <script>
@@ -2572,6 +2582,7 @@
       <div class="panel-body pomo-body">
         <div class="focus-top" id="focusTop">
           <button class="pq focus-top-btn" type="button" id="zenBtn"><span class="ft-ico" aria-hidden="true">⛶</span><span class="ft-txt"><b>Focus mode</b><small>Full-screen, distraction-free timer</small></span><span class="ft-go" aria-hidden="true">›</span></button>
+          <div class="ap-seg sw-seg" id="swSeg" role="tablist" aria-label="Timer or stopwatch"><button type="button" data-swm="timer" class="on" role="tab">⏳ Timer</button><button type="button" data-swm="sw" role="tab">⏱ Stopwatch</button></div>
         </div>
         <div class="pomo-presets" id="presetBar" role="group" aria-label="Timer preset">
           <button class="pp-btn" type="button" data-preset="25"><b>25</b><span>/ 1:30</span></button>
@@ -2626,6 +2637,7 @@
           </div>
         </div>
         <div class="pomo-ends" id="pomoEnds"></div>
+        <p class="sw-hint" id="swHint">Counts up from 0. Stop to log the minutes and grow your city (1 minute or more).</p>
         <div class="pomo-task" id="pomoTask"></div>
         <div class="zen-quote" id="zenQuote" aria-live="polite"><p class="zq on"></p><p class="zq"></p></div>
 
@@ -6560,6 +6572,96 @@
       });
     })();
 
+
+    // ---------- v17: Stopwatch mode (count-up; logs minutes and feeds the City Builder like the timer) ----------
+    (function () {
+      var SWK = "ft05_stopwatch_v1";
+      var sw = { on: false, running: false, startAt: 0, acc: 0 };
+      try { var sv = JSON.parse(localStorage.getItem(SWK)); if (sv && typeof sv === "object") for (var k in sw) if (k in sv) sw[k] = sv[k]; } catch (e) {}
+      function save() { try { localStorage.setItem(SWK, JSON.stringify(sw)); } catch (e) {} }
+      function elapsedMs() { return sw.acc + (sw.running ? Math.max(0, Date.now() - sw.startAt) : 0); }
+      function elapsedSec() { return Math.floor(elapsedMs() / 1000); }
+      window.__swActive = function () { return sw.on; };
+      window.__swRunning = function () { return sw.on && sw.running; };
+      window.__swElapsed = function () { return elapsedSec(); };
+      var tickT = null;
+      function loop() {
+        clearTimeout(tickT); tickT = null;
+        if (!sw.running) return;
+        var ms = 1000 - (elapsedMs() % 1000);
+        tickT = setTimeout(function () { timerUI(); loop(); }, ms + 15);
+      }
+      function timerBusy() { return timer.running || timer.waitUntil || timer.remaining < phaseLen(); }
+      function setOn(on) {
+        if (on === sw.on) return;
+        if (on && timerBusy()) { toast("Finish or reset the timer first, then switch to the stopwatch"); paintSeg(); return; }
+        if (!on && elapsedMs() >= 1000) {
+          window.askConfirm({ icon: "⏱", title: "Stop the stopwatch?", text: "Stop and save " + fmt(elapsedSec()) + " before switching to the timer?", ok: "Stop & save", cancel: "Keep running" })
+            .then(function (yes) { if (yes) { stopSave(); sw.on = false; save(); paintSeg(); setRingInstant(); } });
+          return;
+        }
+        sw.on = on; if (!on) { sw.running = false; sw.acc = 0; }
+        save(); paintSeg(); setRingInstant(); haptic(8);
+      }
+      function paintSeg() {
+        document.body.classList.toggle("sw-on", sw.on);
+        document.querySelectorAll("#swSeg [data-swm]").forEach(function (b) { var on = (b.getAttribute("data-swm") === "sw") === sw.on; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+      }
+      function start() { unlockAudio(); sw.startAt = Date.now(); sw.running = true; save(); requestWakeLock(); loop(); haptic(10); timerUI(); toast("Stopwatch started"); }
+      function pause() { sw.acc = elapsedMs(); sw.running = false; save(); releaseWakeLock(); loop(); timerUI(); }
+      function stopSave() {
+        var ms = elapsedMs(), mins = Math.floor(ms / 60000), endedAt = Date.now();
+        sw.running = false; sw.acc = 0; save(); releaseWakeLock(); loop();
+        if (mins < 1) { if (ms >= 1000) toast("Under 1 minute · nothing added"); timerUI(); return; }
+        var logged = logStudy(mins, endedAt);
+        var t = logTargetSlot(), topic = t && t.slot && SLOT_INFO[t.slot] ? SLOT_INFO[t.slot].slot.topic : "";
+        document.dispatchEvent(new CustomEvent("study-session", { detail: { min: mins, at: endedAt, topic: topic, src: "stopwatch" } }));
+        beep(); toast("Stopwatch · " + mins + " min" + (logged ? " logged" : ""));
+        timerUI();
+      }
+      window.__swStopSave = stopSave;
+      var _start = timerStart, _reset = timerReset, _skip = timerSkip, _pause = timerPause;
+      timerStart = function () { if (sw.on) { if (sw.running) pause(); else start(); return; } _start(); };
+      timerPause = function () { if (sw.on) { pause(); return; } _pause(); };
+      timerReset = function () {
+        if (!sw.on) { _reset(); return; }
+        if (elapsedMs() < 1000) { sw.acc = 0; sw.running = false; save(); timerUI(); return; }
+        window.askConfirm({ icon: "⏱", title: "Stop and save?", text: fmt(elapsedSec()) + " on the stopwatch. Sessions of 1 minute or more are logged and added to your city.", ok: "Stop & save", cancel: "Keep going" })
+          .then(function (yes) { if (yes) stopSave(); });
+      };
+      timerSkip = function () { if (sw.on) return; _skip(); };
+      var _ui = timerUI;
+      timerUI = function () {
+        _ui();
+        if (!sw.on) return;
+        var e = elapsedSec(), face = fmt(e), cap = 180 * 60, p = Math.min(1, e / cap);
+        document.getElementById("timerFace").textContent = face;
+        var mEl = document.getElementById("timerMode"); mEl.textContent = "Stopwatch"; mEl.classList.remove("short", "long");
+        var wrap = document.getElementById("ringWrap");
+        wrap.classList.remove("m-short", "m-long"); wrap.classList.add("m-focus");
+        wrap.classList.toggle("running", sw.running); wrap.classList.toggle("paused", !sw.running && e > 0); wrap.classList.remove("waiting");
+        document.getElementById("ringProg").style.strokeDashoffset = (RING_C * (1 - p)).toFixed(2);
+        document.getElementById("ringKnob").style.transform = "rotate(" + (p * 360).toFixed(2) + "deg)";
+        var m = Math.floor(e / 60);
+        document.getElementById("ringSub").textContent = e < 60 ? "Under 1 min · nothing added yet" : m + " min" + (m >= 180 ? " · building at full size" : " · building grows to 180 min");
+        document.getElementById("pomoEnds").textContent = sw.running ? "Started " + clock(Date.now() - elapsedMs()) : (e > 0 ? "Paused" : "");
+        document.getElementById("timerStart").classList.toggle("running", sw.running);
+        document.getElementById("timerStartIco").textContent = sw.running ? "❚❚" : "▶";
+        document.getElementById("timerStartTxt").textContent = sw.running ? "Pause" : (e > 0 ? "Resume" : "Start stopwatch");
+        document.getElementById("timerReset").setAttribute("aria-label", "Stop and save");
+        var chip = document.getElementById("timerChip");
+        chip.hidden = !(e > 0 && currentTab !== "timer");
+        chip.textContent = "⏱ " + face + (sw.running ? "" : " (paused)");
+        document.title = sw.running ? "⏱ " + face + " · Stopwatch · Study Tracker" : (e > 0 ? "⏸ " + face + " · Stopwatch · Study Tracker" : "FT-05 and AIATS-04 Study Tracker");
+        document.getElementById("zenBarFill").style.transform = "scaleX(" + p.toFixed(4) + ")";
+        document.body.classList.toggle("zen-run", sw.running);
+        if (isZen()) { document.getElementById("ziMode").textContent = "Stopwatch" + (sw.running ? "" : " · paused"); document.getElementById("ziEnds").textContent = e > 0 ? m + " min so far" : ""; }
+      };
+      document.getElementById("swSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-swm]"); if (b) setOn(b.getAttribute("data-swm") === "sw"); });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden && sw.on) { timerUI(); loop(); } });
+      window.__swInit = function () { paintSeg(); if (sw.on && sw.running) { requestWakeLock(); loop(); } timerUI(); };
+    })();
+
     // ---------- v15: clock motion (digit roll, seconds sweep, hover/touch tilt + details) ----------
     (function () {
       var face = document.getElementById("timerFace"), wrap = document.getElementById("ringWrap");
@@ -6657,6 +6759,7 @@
     updateGoalUI();
     setRingInstant();
     if (window.focusUpgradeInit) window.focusUpgradeInit();
+    if (window.__swInit) window.__swInit();
     setHeaderHeight();
     setInterval(onClockTick, 30000);
     loadData(false);
