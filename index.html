@@ -2295,11 +2295,49 @@
 
   </style>
 
-  <style id="city-final-polish">
-    .city-scene { background:linear-gradient(180deg,#bde7ee 0%,#e7f2df 56%,#b9d5aa 100%) !important; max-height:560px; overflow:auto !important; }
-    body.dark .city-scene { background:linear-gradient(180deg,#17293b 0%,#233a42 58%,#263c34 100%) !important; }
-    #cityCanvas { display:block; width:100%; height:360px; }
-    @media(max-width:640px) { #cityCanvas { height:280px; } }
+  <style id="focus-workbench-polish">
+    #skyPanel { display:none !important; }
+    .focus-desk { min-width:0; }
+    .focus-desk-body { display:flex; flex-direction:column; gap:12px; }
+    .desk-live-chip { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid var(--border); border-radius:99px; color:var(--text-muted); font-size:10px; font-weight:850; letter-spacing:.09em; white-space:nowrap; }
+    .desk-live-chip i { width:8px; height:8px; border-radius:50%; background:#93a3b4; }
+    .focus-desk:has(.stopwatch.running) .desk-live-chip i, .focus-desk:has(.focus-wave.is-live) .desk-live-chip i { background:#38b982; box-shadow:0 0 0 4px color-mix(in srgb,#38b982 16%,transparent); }
+    .focus-pulse-card { position:relative; min-height:124px; display:flex; flex-direction:column; justify-content:flex-end; gap:5px; overflow:hidden; padding:16px; border:1px solid color-mix(in srgb,var(--primary) 20%,var(--border)); border-radius:16px; background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--primary) 20%,transparent),transparent 58%),linear-gradient(145deg,var(--surface-alt),var(--surface)); }
+    .focus-pulse-card b { font-size:17px; line-height:1.25; position:relative; }
+    .focus-pulse-card span { color:var(--text-muted); font-size:12px; font-weight:650; position:relative; }
+    .focus-wave { position:absolute; top:20px; left:16px; right:16px; height:39px; display:flex; align-items:center; gap:5px; opacity:.56; }
+    .focus-wave i { flex:1; max-width:12px; height:18%; border-radius:99px; background:var(--primary); opacity:.7; transform-origin:center; }
+    .focus-wave i:nth-child(2n) { height:38%; }.focus-wave i:nth-child(3n) { height:63%; }.focus-wave i:nth-child(4n) { height:84%; }
+    .focus-wave.is-live i { animation:focusWave .85s ease-in-out infinite alternate; opacity:.95; }
+    .focus-wave.is-live i:nth-child(2n) { animation-delay:.13s; }.focus-wave.is-live i:nth-child(3n) { animation-delay:.27s; }.focus-wave.is-live i:nth-child(4n) { animation-delay:.4s; }
+    @keyframes focusWave { to { transform:scaleY(.35); opacity:.5; } }
+    .desk-log-card,.desk-today-card { padding:13px; border:1px solid var(--border); border-radius:15px; background:var(--surface); }
+    .desk-card-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:9px; }
+    .desk-card-heading b { font-size:13px; }.desk-card-heading > span { font-size:9px; letter-spacing:.1em; font-weight:850; color:var(--primary-text,var(--primary)); }
+    .desk-card-heading strong { font-size:12px; color:var(--primary-text,var(--primary)); font-variant-numeric:tabular-nums; }
+    .desk-log-card .pomo-log { margin:0; padding:0; }.desk-log-card .field-label { display:none; }
+    .desk-log-card .select { width:100%; min-height:44px; }
+    .desk-log-card .hint { min-height:0; margin:5px 0 0 !important; }
+    #focusStopwatchSlot .stopwatch { margin:0; max-width:none; align-items:flex-start; }
+    #focusStopwatchSlot .stopwatch > div:first-child { width:100%; }
+    #focusStopwatchSlot .swatch-face { font-size:clamp(24px,3vw,34px); }
+    #focusStopwatchSlot .swatch-actions { width:100%; }
+    #focusStopwatchSlot .swatch-actions button { flex:1; }
+    .desk-progress { height:8px; overflow:hidden; border-radius:99px; background:var(--surface-alt); }
+    .desk-progress i { display:block; height:100%; width:0; border-radius:inherit; background:var(--grad); transition:width .4s ease; }
+    .desk-progress-label { display:flex; justify-content:space-between; gap:8px; margin-top:6px; color:var(--text-muted); font-size:10px; font-weight:700; }
+    .desk-footnote { margin:0; color:var(--text-muted); font-size:10px; line-height:1.4; }
+    @media(prefers-reduced-motion:reduce){.focus-wave.is-live i{animation:none!important}}
+    body.desk #viewTimer { grid-template-columns:minmax(430px,1.08fr) minmax(360px,.92fr)!important; align-items:start; gap:18px!important; }
+    body.desk #viewTimer > .panel.pomo { grid-column:1!important; grid-row:1!important; position:relative!important; top:auto!important; align-self:start; }
+    body.desk #viewTimer > #focusDesk { grid-column:2!important; grid-row:1!important; position:sticky!important; top:16px!important; align-self:start; max-height:calc(100vh - 32px); overflow:auto; }
+    body.desk #viewTimer > #skyPanel { display:none!important; }
+    body.desk #viewTimer > .panel:nth-child(4) { grid-column:1!important; grid-row:2!important; }
+    body.desk #viewTimer > .panel:nth-child(5) { grid-column:1!important; grid-row:3!important; }
+    body.desk #viewTimer > .panel:nth-child(6) { grid-column:1!important; grid-row:4!important; }
+    @media(max-width:1100px){body.desk #viewTimer{grid-template-columns:1fr!important}body.desk #viewTimer > #focusDesk{position:relative!important;top:auto!important;max-height:none;grid-column:1!important;grid-row:auto!important}body.desk #viewTimer > .panel:nth-child(4),body.desk #viewTimer > .panel:nth-child(5),body.desk #viewTimer > .panel:nth-child(6){grid-column:1!important;grid-row:auto!important}}
+    @media(max-width:640px){#viewTimer{width:calc(100% - 32px)!important}}
+
 html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --primary-text:#ba4d55; --primary-light:#fce8e7; }
     html[data-palette="coral"] body.dark { --primary:#f08a88; --primary-2:#f4b777; --primary-text:#ffb8b6; --primary-light:#4a2c31; }
     html[data-palette="indigo"] body { --primary:#6558c8; --primary-2:#7697ed; --primary-text:#5145ae; --primary-light:#eae8fb; }
@@ -2415,7 +2453,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     </div>
     <div class="th-stats">
       <div class="th-stat"><div class="th-ring" id="thRing"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="th-ring-p" id="thRingP" cx="18" cy="18" r="15.5"/></svg><b id="thFocus">0</b></div><span>Focus min<br><em id="thGoal">of 180</em></span></div>
-      <div class="th-stat"><b class="th-big" id="thStars">0</b><span>🏙 Buildings<br><em>today</em></span></div>
+      <div class="th-stat"><b class="th-big" id="thStars">0</b><span>Sessions<br><em>today</em></span></div>
       <div class="th-stat"><b class="th-big" id="thQs">0</b><span>✍ Questions<br><em>today</em></span></div>
       <div class="th-stat"><b class="th-big" id="thExam">–</b><span id="thExamLbl">Days to<br><em>FT-05</em></span></div>
     </div>
@@ -2490,8 +2528,8 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         </div>
 
         <div class="stopwatch" id="stopwatch" aria-label="Study stopwatch">
-          <div><div class="field-label">Stopwatch · builds your city when saved</div><div class="swatch-face" id="stopwatchFace" role="timer">00:00:00</div></div>
-          <div class="swatch-actions"><button id="swStart" type="button">▶ Start</button><button id="swReset" type="button">↺ Reset</button><button id="swFinish" type="button">🏙 Save session</button></div>
+          <div><div class="field-label">Stopwatch · logs to your Plan</div><div class="swatch-face" id="stopwatchFace" role="timer">00:00:00</div></div>
+          <div class="swatch-actions"><button id="swStart" type="button">▶ Start</button><button id="swReset" type="button">↺ Reset</button><button id="swFinish" type="button">✓ Save session</button></div>
         </div>
 
         <div class="pomo-keys" aria-hidden="true"><span><kbd>Space</kbd> start / pause</span><span><kbd>R</kbd> reset</span><span><kbd>S</kbd> skip</span><span><kbd>+</kbd> 1 min</span><span><kbd>F</kbd> <em class="k-f">focus mode</em></span><span class="k-esc"><kbd>Esc</kbd> exit</span></div>
@@ -2529,11 +2567,26 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       </div>
     </div>
 
+    <section class="panel focus-desk" id="focusDesk" aria-label="Focus Workbench">
+      <div class="panel-head"><div><div class="panel-title">🎛 Focus Workbench</div><div class="panel-sub">Timer, stopwatch, and the study slot receiving your focus minutes.</div></div><span class="desk-live-chip"><i id="deskLiveDot"></i><span id="deskLiveState">READY</span></span></div>
+      <div class="panel-body focus-desk-body">
+        <div class="focus-pulse-card">
+          <div class="focus-wave" id="focusWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <b id="deskLiveTitle">Ready when you are</b>
+          <span id="deskLiveMeta">Choose the timer or start the stopwatch.</span>
+        </div>
+        <div class="desk-log-card"><div class="desk-card-heading"><b>Log focus to</b><span>PLAN LINK</span></div><div id="focusLogSlot"></div></div>
+        <div id="focusStopwatchSlot"></div>
+        <div class="desk-today-card"><div class="desk-card-heading"><b>Today’s focus</b><strong><span id="deskTodayMins">0</span> min</strong></div><div class="desk-progress"><i id="deskTodayFill"></i></div><div class="desk-progress-label"><span id="deskSessionCount">0 sessions logged</span><span id="deskGoalLabel">of 180 min</span></div></div>
+        <p class="desk-footnote">Saved focus minutes update your existing Plan and Scores automatically.</p>
+      </div>
+    </section>
+
     <div class="panel sky-panel" id="skyPanel">
       <div class="panel-head">
         <div>
-          <div class="panel-title">🏙️ My Study City</div>
-          <div class="panel-sub">Every focus session grows your isometric city. Building styles are deterministic; your full city is saved on this device.</div>
+          <div class="panel-title">Archived focus history</div>
+          <div class="panel-sub">Legacy focus history retained for compatibility.</div>
         </div>
         <div class="sky-seg" id="skySeg" role="group" aria-label="City view">
           <button type="button" data-sky="today">Today</button><button type="button" data-sky="week">Week</button><button type="button" data-sky="all" class="on">All time</button>
@@ -2704,7 +2757,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       <div class="ss-t">Today</div>
       <div class="ss-row"><span>⏱ Focus</span><b id="ssFocus">0 / 180 min</b></div>
       <div class="ss-bar"><i id="ssBar"></i></div>
-      <div class="ss-row"><span>🏙 Buildings</span><b id="ssStars">0</b></div>
+      <div class="ss-row"><span>Focus sessions</span><b id="ssStars">0</b></div>
       <div class="ss-row"><span>✍ Questions</span><b id="ssQs">0</b></div>
     </div>
     <div class="side-keys" aria-hidden="true">
@@ -5347,7 +5400,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         }
         if (wasFocus && !quiet) forgeAnim("burst", 1400);
         _complete(quiet);
-        if (wasFocus) { renderSky(); refreshHero(); if (!quiet) setTimeout(function () { toast("🏙️ A new building joined your study city · " + starsToday() + " sessions today"); }, 2900); }
+        if (wasFocus) { renderSky(); refreshHero(); if (!quiet) setTimeout(function () { toast("Focus session completed · " + starsToday() + " sessions today"); }, 2900); }
       };
       function inProgressFocus() {
         if (timer.mode !== "focus") return 0;
@@ -5358,13 +5411,13 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       timerReset = function () {
         var done = inProgressFocus();
         if (done < 20) { _reset(); return; }
-        ask({ icon: "✦", title: "Give up this session?", text: "Your building is " + Math.round(done / phaseLen() * 100) + "% complete. Resetting now discards this unfinished build. Focused minutes still get logged.", ok: "Yes, reset", cancel: "Keep focusing", danger: true })
-          .then(function (yes) { if (!yes) return; forgeAnim("fade", 1000); _reset(); toast("Unfinished build cleared · only completed sessions add to your city"); });
+        ask({ icon: "✦", title: "Give up this session?", text: "Your focus interval is " + Math.round(done / phaseLen() * 100) + "% complete. Resetting now ends the interval. Focused minutes still get logged.", ok: "Yes, reset", cancel: "Keep focusing", danger: true })
+          .then(function (yes) { if (!yes) return; forgeAnim("fade", 1000); _reset(); toast("Focus interval reset · completed focus minutes remain logged"); });
       };
       timerSkip = function () {
         var done = inProgressFocus();
         if (done < 20) { _skip(); return; }
-        ask({ icon: "⏭", title: "Skip to the break?", text: "This session isn't finished, so its building won't be added to your city. Focused minutes still get logged.", ok: "Yes, skip", cancel: "Keep focusing" })
+        ask({ icon: "⏭", title: "Skip to the break?", text: "This session isn't finished, so it won't count as a completed session. Focused minutes still get logged.", ok: "Yes, skip", cancel: "Keep focusing" })
           .then(function (yes) { if (!yes) return; forgeAnim("fade", 1000); _skip(); });
       };
       document.querySelector(".pomo-ctrls").addEventListener("click", function (e) {
@@ -5376,7 +5429,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         var b = e.target.closest(".pp-btn"); if (!b || b.disabled) return;
         if (inProgressFocus() >= 20 && b.getAttribute("data-preset") !== timer.preset && b.getAttribute("data-preset") !== "custom") {
           e.stopPropagation();
-          ask({ icon: "✦", title: "Switch timer now?", text: "Your current session isn't finished, so its building won't be added to the city.", ok: "Yes, switch", cancel: "Stay" })
+          ask({ icon: "✦", title: "Switch timer now?", text: "Your current session isn't finished, so it won't count as a completed session.", ok: "Yes, switch", cancel: "Stay" })
             .then(function (yes) { if (!yes) return; logPartialFocus(); forgeAnim("fade", 1000); applyPreset(b.getAttribute("data-preset")); if (window.openFocusChooser) window.openFocusChooser({ minutes: +b.getAttribute("data-preset") }); });
         }
       }, true);
@@ -6125,7 +6178,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       function closeEnd() { endSheet.classList.remove("open"); }
       function showEnd(wasFocus, mins, quiet) {
         var nextBreak = timer.mode === "long" ? longLen() + " min long break" : brk(breakLen());
-        $("endIco").textContent = wasFocus ? "🏙️" : "☕";
+        $("endIco").textContent = wasFocus ? "✓" : "☕";
         $("endTitle").textContent = wasFocus ? "Focus session done!" : "Break's over";
         $("endText").textContent = wasFocus ? mins + " min of focus finished. Nice work. What next?" : "Ready for the next round? Start a new timer, or take another break.";
         $("endBreak").textContent = "☕ Take a break · " + (timer.mode === "focus" ? brk(breakLen()) : nextBreak);
@@ -6240,126 +6293,46 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     })();
 
 
-    // ---------- Study City, syllabus overview, and stopwatch ----------
+    // ---------- Focus Workbench, stopwatch, and plan-linked chapters ----------
     (function () {
-      var CITY_KEY = "ft05_city_v1", city = { sessions: [] };
-      try { var stored = JSON.parse(localStorage.getItem(CITY_KEY)); if (stored && Array.isArray(stored.sessions)) city = stored; } catch (e) {}
-      // One-time migration from the original local Study Sky history; never delete the old data.
-      if (!city.sessions.length) {
-        try { var legacy = JSON.parse(localStorage.getItem("ft05_sky_v1")); if (legacy && Array.isArray(legacy.stars)) city.sessions = legacy.stars.map(function (x) { return { id:x.id, at:x.at, min:Math.max(1,Math.min(180,parseInt(x.min,10)||25)) }; }); } catch (e) {}
+      // Move the existing controls so the timer stays on the left and the live workbench stays on the right.
+      var logSlot=document.getElementById('focusLogSlot'),watchSlot=document.getElementById('focusStopwatchSlot');
+      var logPanel=document.querySelector('#viewTimer .pomo-log'),watchPanel=document.getElementById('stopwatch');
+      if(logSlot&&logPanel)logSlot.appendChild(logPanel);
+      if(watchSlot&&watchPanel)watchSlot.appendChild(watchPanel);
+      var state=document.getElementById('deskLiveState'),title=document.getElementById('deskLiveTitle'),meta=document.getElementById('deskLiveMeta'),wave=document.getElementById('focusWave');
+      function updateDesk(){
+        var running=!!(timer&&timer.running), isWatch=!!(document.getElementById('stopwatch')&&document.getElementById('stopwatch').classList.contains('running'));
+        var select=document.getElementById('logTarget'),label=select&&select.selectedIndex>=0?select.options[select.selectedIndex].textContent:'Today’s focus';
+        if(running){state.textContent=timer.mode==='focus'?'FOCUSING':'ON BREAK';title.textContent=timer.mode==='focus'?label:'Break time';meta.textContent=timer.mode==='focus'?'Countdown active · '+document.getElementById('timerFace').textContent+' remaining':'Take a breather, then return to your slot.';}
+        else if(isWatch){state.textContent='STOPWATCH';title.textContent=label;meta.textContent='Stopwatch is running · pause or save it when you finish.';}
+        else {state.textContent='READY';title.textContent=label;meta.textContent='Choose the timer or start the stopwatch.';}
+        wave.classList.toggle('is-live',running||isWatch);
+        var today=getTodayISO(),mins=minutesByDay[today]||0,goal=(timer&&timer.goal)||180,count=logEntries.filter(function(x){return x.day===today;}).length;
+        document.getElementById('deskTodayMins').textContent=String(mins);document.getElementById('deskSessionCount').textContent=count+' session'+(count===1?'':'s')+' logged';document.getElementById('deskGoalLabel').textContent='of '+goal+' min';document.getElementById('deskTodayFill').style.width=Math.min(100,mins/goal*100)+'%';
       }
-      function saveCity() { try { localStorage.setItem(CITY_KEY, JSON.stringify(city)); } catch (e) {} }
-      function recordCity(mins, id, at) {
-        mins = Math.max(1, Math.min(180, Math.round(+mins || 1)));
-        if (id && city.sessions.some(function (x) { return x.id === id; })) return;
-        city.sessions.push({ id:id || ("city-" + (at || Date.now()) + "-" + city.sessions.length), at:at || Date.now(), min:mins });
-        saveCity(); renderCity(true);
-      }
-      function cityFmtMin(m) { var h=Math.floor(m/60); return h ? h+"h "+(m%60)+"m" : m+"m"; }
-      function cityISO(ts) { var d=new Date(ts); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
-      var types = ["House","Apartment","Office","School","Hospital","Mall","Monument","Stadium","Skyscraper"];
-      var colors = ["#e8aa75","#9ebfcd","#b7a4db","#e2c46e","#82bda4","#d792a5","#c8a980","#91a6dd","#84b9c9"];
-      function kindFor(m) { return Math.min(types.length-1, Math.floor((Math.max(1,m)-1)/20)); }
-      var canvas = document.getElementById("cityCanvas"), ctx = canvas.getContext("2d"), scene = document.getElementById("skyScene");
-      function poly(points, fill, stroke) { ctx.beginPath(); ctx.moveTo(points[0][0],points[0][1]); for(var i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]); ctx.closePath(); ctx.fillStyle=fill; ctx.fill(); if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();} }
-      function isoBox(x,y,w,d,h,c) {
-        var top=[[x,y-h],[x+w,y-h-d*.5],[x+w+d,y-h],[x+d,y-h+d*.5]], left=[[x,y-h],[x+d,y-h+d*.5],[x+d,y+d*.5],[x,y]], right=[[x+d,y-h+d*.5],[x+w+d,y-h],[x+w+d,y],[x+d,y+d*.5]];
-        poly(left,shade(c,-24)); poly(right,shade(c,-10)); poly(top,c);
-        var floors=Math.max(1,Math.floor(h/12)); for(var f=1;f<=floors;f++){var yy=y-h+(h/floors)*f; ctx.strokeStyle="rgba(255,255,255,.34)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x+d,yy+d*.5);ctx.lineTo(x+w+d,yy);ctx.stroke();}
-        var winCount=Math.max(1,Math.floor(w/8)); for(var a=0;a<winCount;a++){var wx=x+5+a*Math.max(7,(w-10)/winCount); ctx.fillStyle="#fff0a3"; for(var f2=0;f2<Math.max(1,Math.floor(h/15));f2++){var wy=y-h+8+f2*13; if(wy<y-3){ctx.fillRect(wx,wy,2.5,4);ctx.fillRect(wx+d*.45,wy+d*.23,2.5,4);}}}
-        if(kindFor(1)===99){} // Keep geometry rendering deterministic across browsers.
-        return {x:x,y:y-h,w:w,d:d,h:h};
-      }
-      function shade(hex,amt){var n=parseInt(hex.slice(1),16),r=Math.max(0,Math.min(255,(n>>16)+amt)),g=Math.max(0,Math.min(255,((n>>8)&255)+amt)),b=Math.max(0,Math.min(255,(n&255)+amt));return "rgb("+r+","+g+","+b+")";}
-      function drawTree(x,y,scale){ctx.fillStyle="#765d45";ctx.fillRect(x-1*scale,y-9*scale,2*scale,9*scale);ctx.fillStyle="#4b9b67";ctx.beginPath();ctx.arc(x,y-13*scale,7*scale,0,Math.PI*2);ctx.fill();ctx.fillStyle="#71bb74";ctx.beginPath();ctx.arc(x-3*scale,y-16*scale,4*scale,0,Math.PI*2);ctx.fill();}
-      function drawRoads(w,h){ctx.fillStyle="#8f9ca0";ctx.beginPath();ctx.moveTo(0,h*.74);ctx.lineTo(w,h*.74);ctx.lineTo(w,h*.91);ctx.lineTo(0,h*.91);ctx.fill();ctx.beginPath();ctx.moveTo(w*.42,0);ctx.lineTo(w*.51,0);ctx.lineTo(w*.75,h);ctx.lineTo(w*.63,h);ctx.fill();ctx.strokeStyle="#f5e5a5";ctx.setLineDash([10,12]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,h*.825);ctx.lineTo(w,h*.825);ctx.stroke();ctx.setLineDash([]);}
-      function renderCity(pop) {
-        if (!ctx || !canvas) return;
-        var rect=canvas.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1), w=Math.max(320,rect.width||800), h;
-        var all=city.sessions.slice().sort(function(a,b){return a.at-b.at;});
-        var range=document.querySelector('#skySeg [data-sky].on');var scope=range?range.getAttribute('data-sky'):'all';
-        var today=getTodayISO(),week=new Date();week.setDate(week.getDate()-6);var weekISO=week.getFullYear()+"-"+String(week.getMonth()+1).padStart(2,'0')+"-"+String(week.getDate()).padStart(2,'0');
-        var list=all.filter(function(x){var day=cityISO(x.at);return scope==='today'?day===today:scope==='week'?day>=weekISO:true;});
-        // Let the city grow vertically as it gains blocks; the viewport remains scrollable on desktop and mobile.
-        var count=list.length, cols=Math.max(3,Math.min(8,Math.ceil(Math.sqrt(Math.max(1,count)*1.5)))), rows=Math.ceil(Math.max(1,count)/cols);
-        canvas.style.height=Math.max(360,Math.min(2200,rows*52+115))+'px';rect=canvas.getBoundingClientRect();h=Math.max(260,rect.height||360);
-        canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-        drawRoads(w,h);
-        // Build lots along an isometric grid; nature and street furniture are deterministic.
-        var lotW=Math.min(74,(w-40)/cols), lotH=Math.min(48,(h*.55)/rows), sx=(w-cols*lotW)/2, sy=h*.15;
-        for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
-          var x=sx+c*lotW+(r%2)*lotW*.26, y=sy+r*lotH;
-          poly([[x,y+lotH*.25],[x+lotW*.48,y],[x+lotW,y+lotH*.25],[x+lotW*.48,y+lotH*.5]],(r+c)%2?'#91bd83':'#9bc68b');
-          if((r*cols+c)%4===0)drawTree(x+lotW*.22,y+lotH*.28,.62);
-        }
-        list.forEach(function(item,i){var r=Math.floor(i/cols),c=i%cols,x=sx+c*lotW+lotW*.22+(r%2)*lotW*.26,y=sy+r*lotH+lotH*.33;var k=kindFor(item.min);var ratio=Math.max(.09,Math.min(1,item.min/180));var baseH=5+ratio*90;var bw=Math.max(11,Math.min(30,lotW*.4));var depth=bw*.48;
-          // Repeated identical durations keep the same architecture and scale; their footprints upgrade vertically as a district.
-          var height=baseH;
-          isoBox(x,y,bw,depth,height,colors[k]);
-          if(k===0){poly([[x-2,y-height+1],[x+bw/2,y-height-8],[x+bw+2,y-height+1]],"#b95f50");}
-          if(k===1){for(var by=0;by<Math.min(3,Math.floor(height/15));by++){ctx.fillStyle="#e8d6ad";ctx.fillRect(x+bw+depth-1,y-height+5+by*14,4,6);}}
-          if(k===2||k===8){ctx.strokeStyle="#d9e5f1";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+bw*.55,y-height);ctx.lineTo(x+bw*.55,y-height-9);ctx.stroke();if(k===8){ctx.fillStyle="#d9e5f1";ctx.beginPath();ctx.arc(x+bw*.55,y-height-10,2,0,Math.PI*2);ctx.fill();}}
-          if(k===3){ctx.strokeStyle="#594c3e";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+bw*.25,y-height);ctx.lineTo(x+bw*.25,y-height-9);ctx.stroke();poly([[x+bw*.25,y-height-9],[x+bw*.55,y-height-7],[x+bw*.25,y-height-5]],"#f2d25d");}
-          if(k===4){ctx.fillStyle="#f5fbff";ctx.fillRect(x+bw*.4,y-height+7,3,10);ctx.fillRect(x+bw*.3,y-height+10.5,10,3);}
-          if(k===5){for(var aw=0;aw<3;aw++){ctx.fillStyle=aw%2?"#f5e6c8":"#e88164";ctx.fillRect(x+aw*bw/3,y-4,bw/3,4);}}
-          if(k===7){ctx.fillStyle="#d9e2ee";ctx.fillRect(x+4,y-height-5,bw-8,3);} // stadium roof band
-          if(k===6){ctx.fillStyle="#f6e3a0";ctx.beginPath();ctx.moveTo(x+bw/2,y-height-10);ctx.lineTo(x+bw/2+3,y-height);ctx.lineTo(x+bw/2-3,y-height);ctx.fill();}
-        });
-        // Live construction preview: starts tiny and grows smoothly toward the selected timer's deterministic building.
-        var liveBuilding=null;
-        if(timer && timer.running && timer.mode==='focus') {
-          var target=Math.max(1,phaseLen()), remain=timer.endAt?Math.max(0,Math.ceil((timer.endAt-Date.now())/1000)):timer.remaining;
-          liveBuilding={target:target,progress:Math.max(0,Math.min(1,(target*60-remain)/(target*60)))};
-        } else if(typeof sw!=='undefined' && sw && sw.startedAt) {
-          var swMinutes=Math.max(.02,swElapsed()/60000);
-          liveBuilding={target:Math.min(180,swMinutes),progress:1};
-        }
-        if(liveBuilding) {
-          var targetLive=Math.max(1,liveBuilding.target),progress=liveBuilding.progress,kLive=kindFor(Math.ceil(targetLive));
-          var idx=list.length, rLive=Math.floor(idx/cols), cLive=idx%cols;
-          var lx=sx+cLive*lotW+lotW*.22+(rLive%2)*lotW*.26, ly=sy+rLive*lotH+lotH*.33;
-          var finalH=5+Math.min(1,targetLive/180)*90, bwLive=Math.max(11,Math.min(30,lotW*.4));
-          ctx.save();ctx.globalAlpha=.42+.45*progress;
-          isoBox(lx,ly,bwLive,bwLive*.48,Math.max(2,finalH*progress),colors[kLive]);
-          ctx.restore();
-        }
-        // Parks, trees and lamps along street edges.
-        for(var t=0;t<Math.min(18,Math.max(4,Math.floor(w/90)));t++){var tx=(t+.5)*w/Math.min(18,Math.max(4,Math.floor(w/90)));drawTree(tx,h*.72,.55);if(t%2===0){ctx.strokeStyle="#33464b";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(tx+9,h*.71);ctx.lineTo(tx+9,h*.66);ctx.stroke();ctx.fillStyle="#fff2b1";ctx.beginPath();ctx.arc(tx+9,h*.66,2,0,Math.PI*2);ctx.fill();}}
-        var n=document.getElementById('skyEmpty');n.hidden=list.length>0;n.textContent=count?'No buildings in this date range yet.':'Complete a focus session to build your first city block.';
-        document.getElementById('skyTotal').textContent=String(list.length);document.getElementById('skyTime').textContent=cityFmtMin(list.reduce(function(a,x){return a+x.min;},0));
-        var totals={};all.forEach(function(x){var d=cityISO(x.at);totals[d]=(totals[d]||0)+x.min;});document.getElementById('skyBest').textContent=String(Math.max(0,...Object.keys(totals).map(function(k){return totals[k];})));
-        var days=Object.keys(totals).sort(),streak=0,prior=null;days.slice().reverse().some(function(day){if(prior){var dt=(Date.parse(day)-Date.parse(prior))/86400000;if(dt!==1)return true;}streak++;prior=day;return false;});document.getElementById('skyDays').textContent=String(streak);
-        var todayCount=all.filter(function(x){return cityISO(x.at)===today;}).length;document.getElementById('thStars').textContent=String(todayCount);document.getElementById('ssStars').textContent=String(todayCount);
-        document.getElementById('skyNext').textContent=count?('Next building: '+types[Math.min(types.length-1,kindFor(Math.min(180,(all[all.length-1].min+20))))]+' · finish another focus session to grow the skyline.'):'Your first session starts a new neighborhood.';
-        if(pop){scene.classList.remove('city-pop');void scene.offsetWidth;scene.classList.add('city-pop');setTimeout(function(){scene.classList.remove('city-pop');},850);}
-      }
-      document.getElementById('skySeg').addEventListener('click',function(e){if(e.target.matches('[data-sky]')){document.querySelectorAll('#skySeg [data-sky]').forEach(function(b){b.classList.toggle('on',b===e.target);});renderCity(false);}});
-      saveCity(); renderCity(false); window.addEventListener('resize',function(){renderCity(false);});
-      // Timer completion creates a city record in addition to the existing timer log.
-      var oldComplete=timerComplete; timerComplete=function(quiet){var focus=timer.mode==='focus', mins=Math.round(focusLen()+(timer.extra||0)/60), id='citytimer-'+(timer.endAt||Date.now());oldComplete(quiet);if(focus)recordCity(mins,id,timer.endAt||Date.now());};
-      var oldUI=timerUI; timerUI=function(){oldUI();renderCity(false);};
-
-      // Stopwatch survives reloads, pauses accurately, and a saved session joins the same city.
-      var SWKEY='ft05_stopwatch_v1',sw={elapsed:0,startedAt:0};try{var v=JSON.parse(localStorage.getItem(SWKEY));if(v)sw=v;}catch(e){}
+      if(document.getElementById('logTarget'))document.getElementById('logTarget').addEventListener('change',updateDesk);
+      var oldUi=timerUI;timerUI=function(){oldUi();updateDesk();};
+      var oldLogStudy=logStudy;logStudy=function(mins,at){var ok=oldLogStudy(mins,at);updateDesk();return ok;};
+      var oldRender=render;render=function(){oldRender();renderChapters();updateDesk();};
+      // Stopwatch uses the existing focus logger, so it updates the same plan, daily totals and score history.
+      var SWKEY='ft05_stopwatch_v1',sw={elapsed:0,startedAt:0};try{var saved=JSON.parse(localStorage.getItem(SWKEY));if(saved)sw=saved;}catch(e){}
       function swElapsed(){return sw.elapsed+(sw.startedAt?Math.max(0,Date.now()-sw.startedAt):0);}
       function swSave(){try{localStorage.setItem(SWKEY,JSON.stringify(sw));}catch(e){}}
-      function swPaint(){var ms=swElapsed(),sec=Math.floor(ms/1000),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;document.getElementById('stopwatchFace').textContent=[h,m,s].map(function(x){return String(x).padStart(2,'0');}).join(':');document.getElementById('stopwatch').classList.toggle('running',!!sw.startedAt);document.getElementById('swStart').textContent=sw.startedAt?'Ⅱ Pause':'▶ Start';if(sw.startedAt)renderCity(false);}
+      function swPaint(){var ms=swElapsed(),sec=Math.floor(ms/1000),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),r=sec%60;document.getElementById('stopwatchFace').textContent=[h,m,r].map(function(x){return String(x).padStart(2,'0');}).join(':');document.getElementById('stopwatch').classList.toggle('running',!!sw.startedAt);document.getElementById('swStart').textContent=sw.startedAt?'Ⅱ Pause':'▶ Start';updateDesk();}
       document.getElementById('swStart').addEventListener('click',function(){if(sw.startedAt){sw.elapsed=swElapsed();sw.startedAt=0;}else sw.startedAt=Date.now();swSave();swPaint();});
       document.getElementById('swReset').addEventListener('click',function(){sw={elapsed:0,startedAt:0};swSave();swPaint();});
-      document.getElementById('swFinish').addEventListener('click',function(){var mins=Math.floor(swElapsed()/60000);if(mins<1){toast('Study for at least 1 minute before saving a city session');return;}var savedAt=Date.now(), logged=Math.min(180,mins);logStudy(logged,savedAt);recordCity(logged,'citysw-'+savedAt,savedAt);updateGoalUI();sw={elapsed:0,startedAt:0};swSave();swPaint();toast('Session saved · your city grew by '+Math.min(180,mins)+' min');});
+      document.getElementById('swFinish').addEventListener('click',function(){var mins=Math.floor(swElapsed()/60000);if(mins<1){toast('Study for at least 1 minute before saving a stopwatch session');return;}var at=Date.now(),logged=Math.min(180,mins);logStudy(logged,at);sw={elapsed:0,startedAt:0};swSave();swPaint();updateGoalUI();toast('Stopwatch session logged · '+logged+' min');});
       swPaint();setInterval(swPaint,1000);
-      // Move the existing focus-mode button to the top of Timer, retaining its original handler.
-      var quick=document.getElementById('timerFocusQuick'),focusBtn=document.getElementById('zenBtn');if(quick&&focusBtn){quick.appendChild(focusBtn);focusBtn.style.display='inline-flex';focusBtn.style.margin='0 0 10px';focusBtn.style.width='100%';focusBtn.style.justifyContent='center';}
 
-      // Aggregate unique chapter topics from the plan; progress is the mean of their plan slots.
+      // Chapter counts and progress are calculated from unique topics in the existing study plan.
       var subjects=[{name:'Physics',match:/PHYSICS/i},{name:'Chemistry',match:/CHEMISTRY/i},{name:'Botany',match:/BOTANY/i},{name:'Zoology',match:/ZOOLOGY/i}],chapterData=[];
       subjects.forEach(function(sub){var map={};STUDY_PLAN.forEach(function(day){day.slots.forEach(function(slot){if(!sub.match.test(slot.tag||''))return;var topic=(slot.topic||'').replace(/\s*\(Revision\)/ig,'').replace(/\s+\d+$/,'').trim();if(!topic||/practice paper|analysis|revision|test/i.test(topic))return;var key=topic.toLowerCase();if(!map[key])map[key]={name:topic,slots:[]};map[key].slots.push(slot.id);});});chapterData.push({name:sub.name,items:Object.keys(map).map(function(k){return map[k];})});});
       function renderChapters(){var root=document.getElementById('chaptersGrid');if(!root)return;root.textContent='';chapterData.forEach(function(group){var avg=0,total=0;group.items.forEach(function(ch){var pct=ch.slots.reduce(function(a,id){return a+getSlotPct(id);},0)/Math.max(1,ch.slots.length);avg+=pct;total+=1;ch.pct=pct;});var card=document.createElement('article');card.className='chapter-subject';var heading=document.createElement('h3');heading.textContent=group.name;var count=document.createElement('small');count.textContent=group.items.length+' chapters';heading.appendChild(count);card.appendChild(heading);var pct=total?Math.round(avg/total):0;var meter=document.createElement('div');meter.className='chapter-meter';var fill=document.createElement('i');fill.style.width=pct+'%';meter.appendChild(fill);card.appendChild(meter);var list=document.createElement('div');list.className='chapter-items';group.items.forEach(function(ch){var b=document.createElement('button');b.type='button';b.className='chapter-item'+(ch.pct>=100?' done':'');var name=document.createElement('b');name.textContent=ch.name;var stat=document.createElement('span');stat.textContent=Math.round(ch.pct)+'% · '+ch.slots.length+' plan '+(ch.slots.length===1?'slot':'slots');b.appendChild(name);b.appendChild(stat);b.addEventListener('click',function(){var id=ch.slots[0],info=SLOT_INFO[id];showTab('plan');setTimeout(function(){if(info){setFilter('all');var el=document.querySelector('[data-slot-id="'+id+'"]');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('chap-hl');setTimeout(function(){el.classList.remove('chap-hl');},1600);}}},80);});list.appendChild(b);});card.appendChild(list);root.appendChild(card);});}
       document.getElementById('chapterPlanBtn').addEventListener('click',function(){showTab('plan');});
       document.querySelectorAll('#tabbar .tab').forEach(function(b){b.addEventListener('click',function(){if(b.getAttribute('data-tab')==='chapters')renderChapters();});});
-      var oldSetSlotProgress=setSlotProgress;setSlotProgress=function(id,pct){oldSetSlotProgress(id,pct);renderChapters();};
-      var oldRender=render;render=function(){oldRender();renderChapters();};
-      renderChapters();
+      var oldSetSlotProgress=setSlotProgress;setSlotProgress=function(id,pct){oldSetSlotProgress(id,pct);renderChapters();updateDesk();};
+      renderChapters();updateDesk();
     })();
 
     // ---------- initialize app ----------
