@@ -2333,6 +2333,32 @@
     .ap-grid.ap-themes .ap-sw i { border-radius: 14px; }
     .ap-grid.ap-themes .ap-sw small { display: block; font-size: 10px; font-weight: 700; color: var(--text-muted); margin-top: -3px; }
   </style>
+  <style id="v15-clock-motion">
+    /* ===== v15: livelier timer clock: per-digit roll, seconds sweep, tick pulse, hover/touch tilt and details ===== */
+    .ring-wrap { --rx: 0deg; --ry: 0deg; --sc: 1; transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--sc)); transition: transform .35s cubic-bezier(.2,.8,.3,1), filter .35s ease; will-change: auto; }
+    .ring-wrap.hov { --sc: 1.03; filter: drop-shadow(0 10px 26px color-mix(in srgb, var(--primary) 30%, transparent)); }
+    .ring-wrap.hov .ring-prog { filter: drop-shadow(0 0 12px color-mix(in srgb, var(--primary) 60%, transparent)); }
+    .ring-sec { fill: none; stroke: color-mix(in srgb, var(--primary-2) 55%, transparent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 527.79; stroke-dashoffset: 527.79; transform: rotate(-90deg); transform-origin: 110px 110px; transition: stroke-dashoffset 1s linear; opacity: 0; }
+    .ring-wrap.running .ring-sec { opacity: .9; }
+    .ring-sec.jump { transition: none; }
+    .ring-wrap.running .ring-knob { animation: knobTick 1s ease-out infinite; }
+    @keyframes knobTick { 0% { r: 9; } 35% { r: 7; } 100% { r: 7; } }
+    .timer-face.dgf { background: none !important; color: var(--primary-text); display: inline-flex; justify-content: center; }
+    .timer-face.dgf .dg, .timer-face.dgf .dc { display: inline-block; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .timer-face.dgf .dg { min-width: .6em; text-align: center; }
+    .timer-face.dgf .dg.roll { animation: dgRoll .32s cubic-bezier(.2,.9,.3,1.2); }
+    @keyframes dgRoll { 0% { transform: translateY(-38%) scale(.92); opacity: .15; } 100% { transform: none; opacity: 1; } }
+    .ring-wrap.running .timer-face.dgf .dc { animation: colonBlink 1s steps(1) infinite; }
+    @keyframes colonBlink { 50% { opacity: .35; } }
+    .ring-info { position: absolute; left: 50%; bottom: 3%; z-index: 3; transform: translate(-50%, 8px); opacity: 0; pointer-events: none; padding: 6px 11px; border-radius: 12px; background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 11.5px; font-weight: 700; white-space: nowrap; transition: opacity .25s ease, transform .25s ease; }
+    .ring-wrap.hov .ring-info, .ring-wrap.info .ring-info { opacity: 1; transform: translate(-50%, 0); }
+    .ring-info b { color: var(--primary-text); }
+    @media (prefers-reduced-motion: reduce) {
+      .ring-wrap { transform: none !important; transition: none; }
+      .ring-sec, .ring-info { transition: none; }
+      .ring-wrap.running .ring-knob, .timer-face.dgf .dg.roll, .ring-wrap.running .timer-face.dgf .dc { animation: none !important; }
+    }
+  </style>
 </head>
 <body>
   <script>
@@ -2477,6 +2503,7 @@
             <circle class="ring-ticks" cx="110" cy="110" r="108"/>
             <circle class="ring-track" cx="110" cy="110" r="96"/>
             <circle class="ring-prog" id="ringProg" cx="110" cy="110" r="96"/>
+            <circle class="ring-sec" id="ringSec" cx="110" cy="110" r="84"/>
             <circle class="ring-knob" id="ringKnob" cx="206" cy="110" r="7"/>
           </svg>
           <div class="star-forge" id="starForge" aria-hidden="true">
@@ -2495,6 +2522,7 @@
               <circle class="sf-burst" cx="100" cy="36" r="10"/>
             </svg>
           </div>
+          <div class="ring-info" id="ringInfo" aria-hidden="true"></div>
           <div class="ring-center">
             <span class="timer-mode" id="timerMode">Focus</span>
             <div class="timer-face" id="timerFace" aria-live="off">25:00</div>
@@ -6248,6 +6276,87 @@
         }
         setRingInstant();
       };
+    })();
+
+
+    // ---------- v15: clock motion (digit roll, seconds sweep, hover/touch tilt + details) ----------
+    (function () {
+      var face = document.getElementById("timerFace"), wrap = document.getElementById("ringWrap");
+      var sec = document.getElementById("ringSec"), info = document.getElementById("ringInfo");
+      var SEC_C = 527.79, lastTxt = "", lastSecFrac = -1;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+      function paintFace() {
+        var t = face.textContent, kids = face.children;
+        var intact = face.classList.contains("dgf") && kids.length === t.length;
+        if (intact && t === lastTxt) return;
+        var anim = !(reduce && reduce.matches) && !document.hidden && lastTxt.length === t.length;
+        if (!intact) {
+          face.textContent = "";
+          for (var i = 0; i < t.length; i++) {
+            var sp = document.createElement("span"); sp.className = t[i] === ":" ? "dc" : "dg"; sp.textContent = t[i];
+            if (anim && sp.className === "dg" && t[i] !== lastTxt[i]) sp.className += " roll";
+            face.appendChild(sp);
+          }
+          face.classList.add("dgf");
+        } else {
+          for (var j = 0; j < t.length; j++) if (kids[j].textContent !== t[j]) {
+            kids[j].textContent = t[j];
+            if (anim) { kids[j].classList.remove("roll"); void kids[j].offsetWidth; kids[j].classList.add("roll"); }
+          }
+        }
+        lastTxt = t;
+      }
+      function elapsedSec() {
+        if (window.__swActive && window.__swActive()) return window.__swElapsed();
+        var len = phaseLen(); return Math.max(0, len - timer.remaining);
+      }
+      function paintSec() {
+        var running = timer.running || (window.__swActive && window.__swActive() && window.__swRunning());
+        if (!running) { lastSecFrac = -1; return; }
+        var e = elapsedSec(), f = (e % 60) / 60;
+        if (f === 0) f = 1;
+        if (lastSecFrac > f) { sec.classList.add("jump"); sec.style.strokeDashoffset = String(SEC_C); void sec.getBoundingClientRect(); sec.classList.remove("jump"); }
+        sec.style.strokeDashoffset = (SEC_C * (1 - f)).toFixed(2);
+        lastSecFrac = f === 1 ? 0 : f;
+      }
+      function fmtDur(s) { s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + "h " : "") + m + "m " + String(x).padStart(2, "0") + "s"; }
+      function paintInfo() {
+        if (!wrap.classList.contains("hov") && !wrap.classList.contains("info")) return;
+        if (window.__swActive && window.__swActive()) { info.innerHTML = "Stopwatch · <b>" + fmtDur(window.__swElapsed()) + "</b> elapsed"; return; }
+        var len = phaseLen(), done = Math.max(0, len - timer.remaining), pct = len ? Math.round(done / len * 100) : 0;
+        var txt = (timer.mode === "focus" ? "Focus" : "Break") + " · <b>" + pct + "%</b> · " + fmtDur(done) + " done";
+        if (timer.running) txt += " · ends " + clock(timer.endAt);
+        else if (timer.waitUntil) txt = "Starts at <b>" + clock(timer.waitUntil) + "</b>";
+        else if (done > 0) txt += " · paused";
+        else txt = "Ready · <b>" + Math.round(len / 60) + " min</b> " + (timer.mode === "focus" ? "focus" : "break");
+        info.innerHTML = txt;
+      }
+      window.__clockPaint = function () { paintFace(); paintSec(); paintInfo(); };
+      var _ui = timerUI;
+      timerUI = function () { _ui(); window.__clockPaint(); };
+      // hover / touch: glow, scale, tilt, details
+      var raf = 0, px = 0, py = 0;
+      function tilt() {
+        raf = 0;
+        if (reduce && reduce.matches) return;
+        var r = wrap.getBoundingClientRect();
+        var dx = (px - r.left) / r.width - .5, dy = (py - r.top) / r.height - .5;
+        wrap.style.setProperty("--ry", (dx * 10).toFixed(2) + "deg");
+        wrap.style.setProperty("--rx", (-dy * 10).toFixed(2) + "deg");
+      }
+      function untilt() { wrap.style.setProperty("--rx", "0deg"); wrap.style.setProperty("--ry", "0deg"); }
+      wrap.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { wrap.classList.add("hov"); paintInfo(); } });
+      wrap.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(tilt); });
+      wrap.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { wrap.classList.remove("hov"); untilt(); } });
+      var infoT = null;
+      wrap.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse") return;
+        px = e.clientX; py = e.clientY; tilt();
+        wrap.classList.add("info", "hov"); paintInfo();
+        clearTimeout(infoT);
+        infoT = setTimeout(function () { wrap.classList.remove("info", "hov"); untilt(); }, 2600);
+      }, { passive: true });
+      window.__clockPaint();
     })();
 
     // ---------- initialize app ----------
