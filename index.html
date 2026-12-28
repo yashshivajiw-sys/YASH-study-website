@@ -2268,6 +2268,71 @@
     .pomo-quick:empty { display: none !important; }
     @media (prefers-reduced-motion: reduce) { .focus-top-btn, .focus-top-btn .ft-go { transition: none; } }
   </style>
+  <style id="v14-themes">
+    /* ===== v14: extra dark-first and light-first themes (each still has both modes) ===== */
+    html[data-palette="obsidian"] body { --bg:#f3f6f8; --surface:#ffffff; --surface-alt:#eaf0f3; --text:#14212b; --text-muted:#56656f; --border:#d8e1e6;
+      --primary:#22b8cf; --primary-2:#7c8cf8; --primary-text:#0f7f91; --primary-light:#ddf4f8;
+      background: radial-gradient(1100px 480px at 100% -10%, color-mix(in srgb, #22b8cf 12%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #7c8cf8 10%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="obsidian"] body.dark { --bg:#0b0d10; --surface:#15181d; --surface-alt:#1c2027; --text:#e9edf2; --text-muted:#9aa4b1; --border:#2a303a;
+      --primary:#22b8cf; --primary-2:#7c8cf8; --primary-text:#7fdcea; --primary-light:#15343b;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #22b8cf 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #7c8cf8 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="nebula"] body { --bg:#f8f4fc; --surface:#ffffff; --surface-alt:#f1eaf8; --text:#2a1d3a; --text-muted:#6c5c80; --border:#e6dcf1;
+      --primary:#b06cf0; --primary-2:#f06cb4; --primary-text:#7a3fb8; --primary-light:#f0e4fb;
+      background: radial-gradient(1100px 480px at 100% -10%, color-mix(in srgb, #b06cf0 12%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #f06cb4 10%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="nebula"] body.dark { --bg:#120b1f; --surface:#1c132e; --surface-alt:#251a3b; --text:#f1eaf9; --text-muted:#b6a6cc; --border:#3a2c55;
+      --primary:#c08af5; --primary-2:#f590c8; --primary-text:#d8b4fb; --primary-light:#33204f;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #c08af5 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #f590c8 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="ember"] body { --bg:#fbf6f2; --surface:#ffffff; --surface-alt:#f6ece4; --text:#33231a; --text-muted:#7a6556; --border:#eedfd3;
+      --primary:#f08a3c; --primary-2:#e8505b; --primary-text:#b0561a; --primary-light:#fbe7d8;
+      background: radial-gradient(1100px 480px at 100% -10%, color-mix(in srgb, #f08a3c 12%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #e8505b 10%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="ember"] body.dark { --bg:#141110; --surface:#1f1a18; --surface-alt:#29221f; --text:#f6eee9; --text-muted:#c2b2a8; --border:#3d322d;
+      --primary:#f59a55; --primary-2:#ec6a73; --primary-text:#ffbe8c; --primary-light:#432a1d;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #f59a55 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #ec6a73 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="abyss"] body { --bg:#f1f7f8; --surface:#ffffff; --surface-alt:#e7f1f3; --text:#13282f; --text-muted:#56717a; --border:#d3e4e8;
+      --primary:#2fb7a8; --primary-2:#3a7bd5; --primary-text:#1a7d73; --primary-light:#dbf2ef;
+      background: radial-gradient(1100px 480px at 100% -10%, color-mix(in srgb, #2fb7a8 12%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #3a7bd5 10%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="abyss"] body.dark { --bg:#07131c; --surface:#0e1e2a; --surface-alt:#142838; --text:#e4f0f6; --text-muted:#94afbf; --border:#21384a;
+      --primary:#45c7b8; --primary-2:#5a95e6; --primary-text:#86e0d5; --primary-light:#123a3a;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #45c7b8 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #5a95e6 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="emeraldnight"] body { --bg:#f2f8f4; --surface:#ffffff; --surface-alt:#e8f2eb; --text:#15291d; --text-muted:#577063; --border:#d5e6da;
+      --primary:#34c77b; --primary-2:#c9b458; --primary-text:#1d7e4b; --primary-light:#dcf3e5;
+      background: radial-gradient(1100px 480px at 100% -10%, color-mix(in srgb, #34c77b 12%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #c9b458 10%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="emeraldnight"] body.dark { --bg:#08120d; --surface:#101e16; --surface-alt:#16291f; --text:#e6f4ec; --text-muted:#9ab9a8; --border:#24402f;
+      --primary:#4cd38e; --primary-2:#b8a447; --primary-text:#8fe5b5; --primary-light:#143a26;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #4cd38e 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #b8a447 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="paper"] body { --bg:#faf7f0; --surface:#fffdf8; --surface-alt:#f3eee3; --text:#1f2733; --text-muted:#5b6270; --border:#e5dfd2;
+      --primary:#2f5da8; --primary-2:#3c8f8a; --primary-text:#24498a; --primary-light:#e3eaf6;
+      background: radial-gradient(1100px 480px at 100% -10%, color-mix(in srgb, #2f5da8 12%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #3c8f8a 10%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="paper"] body.dark { --bg:#1a1c20; --surface:#23262c; --surface-alt:#2b2f36; --text:#eef0f4; --text-muted:#a9afba; --border:#3a3f48;
+      --primary:#5c86cf; --primary-2:#5fb3ad; --primary-text:#a7c1ee; --primary-light:#26344d;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #5c86cf 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #5fb3ad 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="arctic"] body { --bg:#f2f8fc; --surface:#ffffff; --surface-alt:#e8f2f9; --text:#132638; --text-muted:#52687d; --border:#d4e4f0;
+      --primary:#2b8fd6; --primary-2:#5ac8e8; --primary-text:#1a6aa6; --primary-light:#dff0fb;
+      background: radial-gradient(1100px 480px at 100% -10%, color-mix(in srgb, #2b8fd6 12%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #5ac8e8 10%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="arctic"] body.dark { --bg:#0f1820; --surface:#16222d; --surface-alt:#1d2b38; --text:#e6f1f8; --text-muted:#9fb4c4; --border:#2c3e4e;
+      --primary:#4fa8e6; --primary-2:#74d3ee; --primary-text:#9fd2f5; --primary-light:#173550;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #4fa8e6 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #74d3ee 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="blossom"] body { --bg:#fdf5f8; --surface:#ffffff; --surface-alt:#f9eaf0; --text:#3a1f2c; --text-muted:#7e5f6d; --border:#f1dbe4;
+      --primary:#d2558f; --primary-2:#f08f6c; --primary-text:#a8346c; --primary-light:#fbe3ee;
+      background: radial-gradient(1100px 480px at 100% -10%, color-mix(in srgb, #d2558f 12%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #f08f6c 10%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="blossom"] body.dark { --bg:#1e1418; --surface:#2a1c22; --surface-alt:#33232a; --text:#f8eaf0; --text-muted:#c9a9b7; --border:#4a3039;
+      --primary:#e077a6; --primary-2:#f4a587; --primary-text:#f6b0cf; --primary-light:#4a2134;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #e077a6 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #f4a587 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="citrus"] body { --bg:#fbfbf1; --surface:#ffffff; --surface-alt:#f3f4e2; --text:#262b16; --text-muted:#666c52; --border:#e4e6cf;
+      --primary:#4f9a2a; --primary-2:#c98a12; --primary-text:#3c7a1c; --primary-light:#e8f3d9;
+      background: radial-gradient(1100px 480px at 100% -10%, color-mix(in srgb, #4f9a2a 12%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #c98a12 10%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="citrus"] body.dark { --bg:#151710; --surface:#1e2117; --surface-alt:#262a1d; --text:#f0f2e4; --text-muted:#b2b79c; --border:#383d2b;
+      --primary:#73bb4c; --primary-2:#d6a43a; --primary-text:#b9e08e; --primary-light:#2c3b1c;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #73bb4c 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #d6a43a 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="linen"] body { --bg:#f9f5ef; --surface:#fffdf9; --surface-alt:#f2ebe1; --text:#33271f; --text-muted:#76685c; --border:#e7ddd0;
+      --primary:#b45f3c; --primary-2:#7a8f5a; --primary-text:#94472a; --primary-light:#f6e6dc;
+      background: radial-gradient(1100px 480px at 100% -10%, color-mix(in srgb, #b45f3c 12%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #7a8f5a 10%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="linen"] body.dark { --bg:#1c1815; --surface:#26211d; --surface-alt:#2f2924; --text:#f4ede6; --text-muted:#bdb0a3; --border:#433a33;
+      --primary:#d07d58; --primary-2:#9bb07a; --primary-text:#f0b597; --primary-light:#43291e;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #d07d58 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #9bb07a 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    .ap-grid.ap-themes .ap-sw i { border-radius: 14px; }
+    .ap-grid.ap-themes .ap-sw small { display: block; font-size: 10px; font-weight: 700; color: var(--text-muted); margin-top: -3px; }
+  </style>
 </head>
 <body>
   <script>
@@ -2690,6 +2755,8 @@
       <div class="ap-preview"><span class="ap-dot"></span><div><b id="apName">Mint</b><br>Applies to every tab instantly</div></div>
       <div class="label">Palette</div>
       <div class="ap-grid" id="apGrid"><button class="ap-sw" type="button" data-pal="mint"><i style="background:linear-gradient(135deg,#3aa597,#5b9bd5)"></i>Mint</button><button class="ap-sw" type="button" data-pal="ocean"><i style="background:linear-gradient(135deg,#4a8fc4,#5fb3c8)"></i>Ocean</button><button class="ap-sw" type="button" data-pal="lavender"><i style="background:linear-gradient(135deg,#8a7cc4,#b28fc9)"></i>Lavender</button><button class="ap-sw" type="button" data-pal="sage"><i style="background:linear-gradient(135deg,#6f9a6a,#a3b97a)"></i>Sage</button><button class="ap-sw" type="button" data-pal="peach"><i style="background:linear-gradient(135deg,#d98b6a,#e6b07a)"></i>Peach</button><button class="ap-sw" type="button" data-pal="rose"><i style="background:linear-gradient(135deg,#c97b93,#d9a0b4)"></i>Rose</button><button class="ap-sw" type="button" data-pal="sky"><i style="background:linear-gradient(135deg,#6b8fd6,#8fb5e8)"></i>Sky</button><button class="ap-sw" type="button" data-pal="sand"><i style="background:linear-gradient(135deg,#a8916a,#c4ad7f)"></i>Sand</button><button class="ap-sw" type="button" data-pal="forest"><i style="background:linear-gradient(135deg,#2f8a5f,#4aa3a0)"></i>Forest</button><button class="ap-sw" type="button" data-pal="sunset"><i style="background:linear-gradient(135deg,#e0705a,#9b6bd6)"></i>Sunset</button><button class="ap-sw" type="button" data-pal="midnight"><i style="background:linear-gradient(135deg,#4f5fd6,#36b5d8)"></i>Midnight</button><button class="ap-sw" type="button" data-pal="berry"><i style="background:linear-gradient(135deg,#a54a8f,#e0668a)"></i>Berry</button><button class="ap-sw" type="button" data-pal="lagoon"><i style="background:linear-gradient(135deg,#1f9aa6,#7cc36a)"></i>Lagoon</button><button class="ap-sw" type="button" data-pal="coffee"><i style="background:linear-gradient(135deg,#8a5a3c,#c58b4f)"></i>Coffee</button><button class="ap-sw" type="button" data-pal="slate"><i style="background:linear-gradient(135deg,#4b5d73,#7f93ab)"></i>Slate</button><button class="ap-sw" type="button" data-pal="aurora"><i style="background:linear-gradient(135deg,#2bb39a,#8a63d2)"></i>Aurora</button></div>
+      <div class="label">Dark themes</div><div class="ap-grid ap-themes" id="apGridDark"><button class="ap-sw" type="button" data-pal="obsidian" data-force-mode="dark"><i style="background:linear-gradient(135deg,#22b8cf 0 30%,#0b0d10 30% 70%,#7c8cf8 70%)"></i>Obsidian<small>Dark</small></button><button class="ap-sw" type="button" data-pal="nebula" data-force-mode="dark"><i style="background:linear-gradient(135deg,#c08af5 0 30%,#120b1f 30% 70%,#f590c8 70%)"></i>Nebula<small>Dark</small></button><button class="ap-sw" type="button" data-pal="ember" data-force-mode="dark"><i style="background:linear-gradient(135deg,#f59a55 0 30%,#141110 30% 70%,#ec6a73 70%)"></i>Ember<small>Dark</small></button><button class="ap-sw" type="button" data-pal="abyss" data-force-mode="dark"><i style="background:linear-gradient(135deg,#45c7b8 0 30%,#07131c 30% 70%,#5a95e6 70%)"></i>Abyss<small>Dark</small></button><button class="ap-sw" type="button" data-pal="emeraldnight" data-force-mode="dark"><i style="background:linear-gradient(135deg,#4cd38e 0 30%,#08120d 30% 70%,#b8a447 70%)"></i>Emerald Night<small>Dark</small></button></div>
+      <div class="label">Light themes</div><div class="ap-grid ap-themes" id="apGridLight"><button class="ap-sw" type="button" data-pal="paper" data-force-mode="light"><i style="background:linear-gradient(135deg,#2f5da8 0 30%,#faf7f0 30% 70%,#3c8f8a 70%)"></i>Paper<small>Light</small></button><button class="ap-sw" type="button" data-pal="arctic" data-force-mode="light"><i style="background:linear-gradient(135deg,#2b8fd6 0 30%,#f2f8fc 30% 70%,#5ac8e8 70%)"></i>Arctic<small>Light</small></button><button class="ap-sw" type="button" data-pal="blossom" data-force-mode="light"><i style="background:linear-gradient(135deg,#d2558f 0 30%,#fdf5f8 30% 70%,#f08f6c 70%)"></i>Blossom<small>Light</small></button><button class="ap-sw" type="button" data-pal="citrus" data-force-mode="light"><i style="background:linear-gradient(135deg,#4f9a2a 0 30%,#fbfbf1 30% 70%,#c98a12 70%)"></i>Citrus<small>Light</small></button><button class="ap-sw" type="button" data-pal="linen" data-force-mode="light"><i style="background:linear-gradient(135deg,#b45f3c 0 30%,#f9f5ef 30% 70%,#7a8f5a 70%)"></i>Linen<small>Light</small></button></div>
       <div class="label">Mode</div>
       <div class="ap-seg" id="apMode"><button type="button" data-mode="light">☀ Light</button><button type="button" data-mode="dark">🌙 Dark</button></div>
       <div class="label">Text size</div>
@@ -5599,7 +5666,7 @@
     (function () {
       var PK = "ft05_palette_v1", SK = "ft05_size_v1";
       var COLORS = {"mint": "#3aa597", "ocean": "#4a8fc4", "lavender": "#8a7cc4", "sage": "#6f9a6a", "peach": "#d98b6a", "rose": "#c97b93", "sky": "#6b8fd6", "sand": "#a8916a"}, NAMES = {"mint": "Mint", "ocean": "Ocean", "lavender": "Lavender", "sage": "Sage", "peach": "Peach", "rose": "Rose", "sky": "Sky", "sand": "Sand"};
-      Object.assign(COLORS, {"forest": "#2f8a5f", "sunset": "#e0705a", "midnight": "#4f5fd6", "berry": "#a54a8f", "lagoon": "#1f9aa6", "coffee": "#8a5a3c", "slate": "#4b5d73", "aurora": "#2bb39a"}); Object.assign(NAMES, {"forest": "Forest", "sunset": "Sunset", "midnight": "Midnight", "berry": "Berry", "lagoon": "Lagoon", "coffee": "Coffee", "slate": "Slate", "aurora": "Aurora"});
+      Object.assign(COLORS, {"forest": "#2f8a5f", "sunset": "#e0705a", "midnight": "#4f5fd6", "berry": "#a54a8f", "lagoon": "#1f9aa6", "coffee": "#8a5a3c", "slate": "#4b5d73", "aurora": "#2bb39a"}); Object.assign(COLORS, {"obsidian": "#22b8cf", "nebula": "#b06cf0", "ember": "#f08a3c", "abyss": "#2fb7a8", "emeraldnight": "#34c77b", "paper": "#2f5da8", "arctic": "#2b8fd6", "blossom": "#d2558f", "citrus": "#4f9a2a", "linen": "#b45f3c"}); Object.assign(NAMES, {"obsidian": "Obsidian", "nebula": "Nebula", "ember": "Ember", "abyss": "Abyss", "emeraldnight": "Emerald Night", "paper": "Paper", "arctic": "Arctic", "blossom": "Blossom", "citrus": "Citrus", "linen": "Linen"}); Object.assign(NAMES, {"forest": "Forest", "sunset": "Sunset", "midnight": "Midnight", "berry": "Berry", "lagoon": "Lagoon", "coffee": "Coffee", "slate": "Slate", "aurora": "Aurora"});
       var root = document.documentElement, sheet = document.getElementById("apSheet");
       function cur() { return root.getAttribute("data-palette") || "mint"; }
       function curSize() { return root.getAttribute("data-size") || "m"; }
@@ -5624,6 +5691,8 @@
           root.setAttribute("data-palette", p);
           try { localStorage.setItem(PK, p); } catch (x) {}
           if (typeof haptic === "function") haptic(8);
+          var fm = b.getAttribute("data-force-mode");
+          if (fm && (fm === "dark") !== document.body.classList.contains("dark")) document.getElementById("themeBtn").click();
         } else if (b.hasAttribute("data-mode")) {
           var wantDark = b.getAttribute("data-mode") === "dark";
           if (wantDark !== document.body.classList.contains("dark")) document.getElementById("themeBtn").click();
