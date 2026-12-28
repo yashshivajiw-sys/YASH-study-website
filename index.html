@@ -3861,7 +3861,13 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         setFilter("all");
         card = document.querySelector(".day-card.today-card");
       }
-      if (card) { if (typeof showHeaderFor === "function") showHeaderFor(smooth ? 1200 : 400); card.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }); }
+      if (card) {
+        if (typeof showHeaderFor === "function") showHeaderFor(smooth ? 1200 : 400);
+        var header = document.getElementById("appHeader");
+        var topGap = (header ? header.getBoundingClientRect().height : 0) + 12;
+        var targetY = Math.max(0, window.scrollY + card.getBoundingClientRect().top - topGap);
+        window.scrollTo({ top: targetY, behavior: smooth ? "smooth" : "auto" });
+      }
     }
 
     function setFilter(f) {
