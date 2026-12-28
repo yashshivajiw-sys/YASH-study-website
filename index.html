@@ -2076,6 +2076,181 @@
       .chap-bar, .ch-chip, .slot, .zs-track i, .zs-toggle i::after, body.zen .zen-bar i, .cb-btn { transition: none !important; }
     }
   </style>
+  <style id="v12-focus-upgrade">
+    /* ===== v12: focus chooser, time ranges, bigger timer, quotes, end prompt, more palettes ===== */
+    /* ===== v12: more colour palettes ===== */
+    html[data-palette="forest"] body { --bg:#f1f6f2; --surface:#ffffff; --surface-alt:#eaf2ec; --text:#1c3326; --text-muted:#5e7668; --border:#d7e6dc;
+      --primary:#2f8a5f; --primary-2:#4aa3a0; --primary-text:#226e4a; --primary-light:#dff0e6;
+      background: radial-gradient(1100px 480px at 100% -10%, #d9eee2 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, #e6f1ea 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="forest"] body.dark { --bg:#111c16; --surface:#18271f; --surface-alt:#1f3027; --text:#e6f1ea; --text-muted:#a2bcae; --border:#2f4a3b;
+      --primary:#4fb487; --primary-2:#5fbdb8; --primary-text:#93dcb7; --primary-light:#1f3d2e;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #4fb487 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #5fbdb8 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="sunset"] body { --bg:#fcf5f3; --surface:#ffffff; --surface-alt:#f8ecea; --text:#3b2630; --text-muted:#80656d; --border:#f0dfdc;
+      --primary:#e0705a; --primary-2:#9b6bd6; --primary-text:#b8523d; --primary-light:#fbe5df;
+      background: radial-gradient(1100px 480px at 100% -10%, #fbe1d8 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, #efe4f8 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="sunset"] body.dark { --bg:#1f1720; --surface:#2a1f2b; --surface-alt:#332634; --text:#f6ebf0; --text-muted:#c7afbb; --border:#4a3647;
+      --primary:#ec8670; --primary-2:#b08ae3; --primary-text:#f6b9a9; --primary-light:#4a2a2e;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #ec8670 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #b08ae3 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="midnight"] body { --bg:#f3f4fb; --surface:#ffffff; --surface-alt:#ebedf8; --text:#1c2142; --text-muted:#5f6588; --border:#dcdff0;
+      --primary:#4f5fd6; --primary-2:#36b5d8; --primary-text:#3a48b8; --primary-light:#e4e7fb;
+      background: radial-gradient(1100px 480px at 100% -10%, #e0e4fa 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, #def3f9 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="midnight"] body.dark { --bg:#0f1326; --surface:#171c36; --surface-alt:#1e2442; --text:#e8ebfb; --text-muted:#a3aacf; --border:#2f3760;
+      --primary:#7383ea; --primary-2:#4cc6e6; --primary-text:#b5c0fb; --primary-light:#232c5c;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #7383ea 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #4cc6e6 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="berry"] body { --bg:#faf3f7; --surface:#ffffff; --surface-alt:#f5eaf1; --text:#3a2133; --text-muted:#7e6274; --border:#eedbe7;
+      --primary:#a54a8f; --primary-2:#e0668a; --primary-text:#8a3675; --primary-light:#f6e3f0;
+      background: radial-gradient(1100px 480px at 100% -10%, #f4dcec 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, #fbe4ea 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="berry"] body.dark { --bg:#20141d; --surface:#2b1b27; --surface-alt:#352230; --text:#f7e9f2; --text-muted:#c9aabd; --border:#4d3145;
+      --primary:#c46aab; --primary-2:#ee86a4; --primary-text:#f0b6dd; --primary-light:#4a2541;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #c46aab 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #ee86a4 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="lagoon"] body { --bg:#f0f8f8; --surface:#ffffff; --surface-alt:#e7f3f2; --text:#173638; --text-muted:#58777a; --border:#d3e8e7;
+      --primary:#1f9aa6; --primary-2:#7cc36a; --primary-text:#17808a; --primary-light:#dcf1f2;
+      background: radial-gradient(1100px 480px at 100% -10%, #d6eff0 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, #e8f5df 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="lagoon"] body.dark { --bg:#0f1f20; --surface:#16292b; --surface-alt:#1c3335; --text:#e4f4f4; --text-muted:#9fc1c2; --border:#2b4a4c;
+      --primary:#35b6c2; --primary-2:#8fd27e; --primary-text:#93e0e7; --primary-light:#1b4448;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #35b6c2 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #8fd27e 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="coffee"] body { --bg:#f8f3ee; --surface:#ffffff; --surface-alt:#f2eae2; --text:#33261d; --text-muted:#7a685b; --border:#e8dcd0;
+      --primary:#8a5a3c; --primary-2:#c58b4f; --primary-text:#734a2f; --primary-light:#f2e6da;
+      background: radial-gradient(1100px 480px at 100% -10%, #f1e1d0 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, #f4ead9 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="coffee"] body.dark { --bg:#1c1612; --surface:#261e18; --surface-alt:#2f251e; --text:#f3ebe4; --text-muted:#c2b1a4; --border:#46382d;
+      --primary:#c08a62; --primary-2:#dba86f; --primary-text:#ecc8a8; --primary-light:#45311f;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #c08a62 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #dba86f 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="slate"] body { --bg:#f3f5f7; --surface:#ffffff; --surface-alt:#eaeef2; --text:#1e2733; --text-muted:#5f6b7a; --border:#dbe1e8;
+      --primary:#4b5d73; --primary-2:#7f93ab; --primary-text:#3b4a5c; --primary-light:#e4e9ef;
+      background: radial-gradient(1100px 480px at 100% -10%, #e1e7ee 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, #eaeef3 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="slate"] body.dark { --bg:#13171c; --surface:#1b2128; --surface-alt:#222a33; --text:#e8edf2; --text-muted:#a7b2bf; --border:#333e4a;
+      --primary:#8a9db5; --primary-2:#a9bbd0; --primary-text:#c4d2e2; --primary-light:#2a3746;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #8a9db5 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #a9bbd0 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="aurora"] body { --bg:#f2f7f7; --surface:#ffffff; --surface-alt:#e9f2f1; --text:#1b2f35; --text-muted:#5c7479; --border:#d6e6e5;
+      --primary:#2bb39a; --primary-2:#8a63d2; --primary-text:#1f8b78; --primary-light:#dcf3ee;
+      background: radial-gradient(1100px 480px at 100% -10%, #d8f0ea 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, #ebe3f8 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+    html[data-palette="aurora"] body.dark { --bg:#111a22; --surface:#17242e; --surface-alt:#1e2d39; --text:#e6f2f4; --text-muted:#a0bac2; --border:#2d4250;
+      --primary:#3fcbb0; --primary-2:#a382e4; --primary-text:#94e8d6; --primary-light:#1d4540;
+      background: radial-gradient(1000px 460px at 100% -10%, color-mix(in srgb, #3fcbb0 14%, transparent) 0%, transparent 60%), radial-gradient(800px 420px at -10% 105%, color-mix(in srgb, #a382e4 9%, transparent) 0%, transparent 60%), var(--bg); background-attachment: fixed; }
+
+    /* --- Focus mode button at the top of the main screen --- */
+    .focus-cta { display: flex; align-items: center; gap: 12px; width: 100%; margin: 10px 0 4px; min-height: 60px; padding: 9px 14px 9px 10px; border: none; border-radius: 18px;
+      background: var(--grad); color: #fff; font: inherit; text-align: left; cursor: pointer; position: relative; overflow: hidden;
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--primary) 32%, transparent); transition: transform .15s var(--ez), box-shadow .25s ease, filter .25s ease; -webkit-tap-highlight-color: transparent; }
+    .focus-cta[hidden] { display: none !important; }
+    .focus-cta::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.18) 50%, transparent 70%); transform: translateX(-100%); transition: transform .9s var(--ez); pointer-events: none; }
+    .focus-cta:hover::before { transform: translateX(100%); }
+    .fcta-ico { width: 42px; height: 42px; border-radius: 13px; background: rgba(255,255,255,.2); display: grid; place-items: center; flex: 0 0 auto; }
+    .fcta-ico svg { width: 23px; height: 23px; }
+    .fcta-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+    .fcta-txt b { font-size: 17px; font-weight: 800; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+    .fcta-txt small { font-size: 12.5px; font-weight: 700; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fcta-go { font-size: 30px; font-weight: 800; opacity: .9; line-height: 1; transition: transform .2s var(--ez); }
+    .focus-cta:hover .fcta-go { transform: translateX(3px); }
+    .focus-cta:hover { box-shadow: 0 14px 30px color-mix(in srgb, var(--primary) 38%, transparent); }
+    .focus-cta:active { transform: scale(.98); }
+    .focus-cta.live .fcta-ico { animation: ctaPulse 2s ease-in-out infinite; }
+    @keyframes ctaPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,.45); } 50% { box-shadow: 0 0 0 7px rgba(255,255,255,0); } }
+    body.desk .focus-cta { max-width: 560px; }
+
+    /* --- Bigger timer digits (scale with the ring, never overflow) --- */
+    .ring-wrap { container-type: inline-size; }
+    .ring-center .timer-face { font-size: clamp(46px, 16vw, 70px); font-size: 21cqi; line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+    .ring-center .timer-face.hms { font-size: clamp(38px, 12vw, 54px); font-size: 15.5cqi; }
+    html body.zen .ring-wrap .ring-center .timer-face { font-size: clamp(64px, 23vw, 150px) !important; font-size: 25cqi !important; line-height: .95; letter-spacing: -.045em; }
+    html body.zen .ring-wrap .ring-center .timer-face.hms { font-size: clamp(48px, 16vw, 110px) !important; font-size: 18cqi !important; }
+    body.zen .ring-center { gap: 6px; }
+    body.zen .ring-center .timer-mode { font-size: 12px; }
+    .ring-wrap.waiting .timer-face { animation: none; opacity: .92; }
+    @media (max-width: 1023px) {
+      html body.zen .ring-wrap { width: min(90vw, 52vh, 430px) !important; }
+      body.zen .pomo-body { gap: 16px; }
+    }
+
+    /* --- Rotating study quotes --- */
+    .zen-quote { display: none; grid-template-areas: "q"; align-items: center; justify-items: center; width: 100%; max-width: 560px; margin: 0 auto; min-height: 4.5em; padding: 2px 8px; text-align: center; }
+    body.zq-on .zen-quote { display: grid; }
+    .zq { grid-area: q; margin: 0; max-width: 34ch; font-size: clamp(15px, 4.1vw, 19px); font-weight: 700; line-height: 1.45; color: var(--text); text-wrap: balance;
+      opacity: 0; filter: blur(10px); transform: translateY(14px) scale(.97);
+      transition: opacity .9s cubic-bezier(.22,1,.36,1), filter .9s cubic-bezier(.22,1,.36,1), transform 1.05s cubic-bezier(.22,1,.36,1); will-change: opacity, filter, transform; }
+    .zq::before { content: "“"; color: var(--primary); margin-right: 1px; }
+    .zq::after { content: "”"; color: var(--primary); margin-left: 1px; }
+    .zq:empty::before, .zq:empty::after { content: none; }
+    .zq.on { opacity: 1; filter: blur(0); transform: none; transition-delay: .3s; }
+    .zq.leave { opacity: 0; filter: blur(8px); transform: translateY(-12px) scale(1.02); transition-duration: .65s; transition-delay: 0s; transition-timing-function: cubic-bezier(.4,0,1,1); }
+    body.zen .zq { font-size: clamp(16px, 4.5vw, 24px); color: color-mix(in srgb, var(--text) 88%, var(--primary)); }
+
+    /* --- Focus chooser sheet --- */
+    .fc-sheet { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+    .fc-sheet h3 { margin: 0 0 2px; }
+    .fc-sheet .sub { margin: 0 0 12px; }
+    .fc-seg { margin-bottom: 14px; }
+    .fc-big { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 2px 0 12px; }
+    .fc-step { width: 50px; height: 50px; border-radius: 50%; font-size: 24px; flex: 0 0 auto; }
+    .fc-numwrap { display: flex; align-items: baseline; gap: 6px; padding: 4px 16px; border-radius: 18px; background: var(--surface-alt); border: 1.5px solid var(--border); transition: border-color .2s, box-shadow .2s; cursor: text; }
+    .fc-numwrap:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); }
+    .fc-numwrap.bad { border-color: #d9534f; box-shadow: 0 0 0 3px rgba(217,83,79,.2); }
+    #fcNum { width: 3.1ch; border: none; background: none; font: inherit; font-size: clamp(42px, 12vw, 58px); font-weight: 800; color: var(--text); text-align: center; font-variant-numeric: tabular-nums; outline: none; padding: 0; -moz-appearance: textfield; appearance: textfield; }
+    #fcNum::-webkit-inner-spin-button, #fcNum::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .fc-numwrap span { font-size: 16px; font-weight: 800; color: var(--text-muted); }
+    #fcSlider { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 30px; margin: 0; background: transparent; cursor: pointer; --p: 13%; touch-action: pan-y; }
+    #fcSlider::-webkit-slider-runnable-track { height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--primary-2)) 0 0 / var(--p) 100% no-repeat, var(--surface-alt); border: 1px solid var(--border); }
+    #fcSlider::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: #fff; border: 3px solid var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,.22); transition: transform .15s; }
+    #fcSlider:active::-webkit-slider-thumb { transform: scale(1.12); }
+    #fcSlider::-moz-range-track { height: 10px; border-radius: 99px; background: var(--surface-alt); border: 1px solid var(--border); }
+    #fcSlider::-moz-range-progress { height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--primary-2)); }
+    #fcSlider::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 3px solid var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,.22); }
+    #fcSlider:focus-visible { outline: none; }
+    #fcSlider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 25%, transparent); }
+    .fc-scale { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--text-muted); margin: 2px 4px 12px; font-variant-numeric: tabular-nums; }
+    .fc-chips, .fc-quick { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .fc-chips .pq { min-width: 50px; min-height: 38px; font-variant-numeric: tabular-nums; }
+    .fc-times { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: end; gap: 10px; }
+    .fc-times label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: var(--text-muted); min-width: 0; }
+    .fc-times input { width: 100%; min-width: 0; min-height: 54px; font-size: 20px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; color: var(--text); background: var(--surface-alt); }
+    .fc-arrow { padding-bottom: 15px; font-size: 18px; font-weight: 800; color: var(--text-muted); }
+    .fc-quick { margin-top: 12px; }
+    .fc-msg { min-height: 40px; margin: 14px 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--primary-light); color: var(--primary-text, var(--primary)); font-size: 13.5px; font-weight: 700; line-height: 1.4; text-align: center; font-variant-numeric: tabular-nums; }
+    .fc-msg.err { background: color-mix(in srgb, #d9534f 12%, var(--surface)); color: #b8322e; }
+    body.dark .fc-msg.err { color: #ff9e9b; }
+    .fc-btns { margin-bottom: 4px; }
+    .fc-btns .modal-btn { min-height: 52px; font-size: 16px; }
+    .fc-btns .modal-btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+    .fc-link { display: block; margin: 6px auto 0; border: none; background: none; color: var(--text-muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; padding: 8px 12px; border-radius: 10px; }
+    .fc-link:hover { color: var(--text); background: var(--surface-alt); }
+    .fc-sheet.shake { animation: fcShake .38s ease; }
+    @keyframes fcShake { 0%,100% { transform: none; } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+
+    /* --- Timer-finished prompt --- */
+    .end-sheet { text-align: center; }
+    .end-badge { width: 66px; height: 66px; margin: 6px auto 10px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; background: var(--grad); color: #fff; box-shadow: 0 10px 24px color-mix(in srgb, var(--primary) 35%, transparent); }
+    #endSheet.open .end-badge { animation: endPop .55s var(--ez-spring) both; }
+    @keyframes endPop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+    .end-sheet h3 { margin: 0 0 4px; }
+    .end-btns { display: grid; gap: 10px; margin-top: 16px; }
+    .end-btns .modal-btn { width: 100%; min-height: 56px; font-size: 16px; }
+    .end-new { background: var(--surface-alt); color: var(--text); border: 1.5px solid color-mix(in srgb, var(--primary) 40%, var(--border)); }
+    .end-new:hover { background: color-mix(in srgb, var(--primary) 10%, var(--surface)); }
+
+    /* --- Laptop focus view: quote sits under the timer --- */
+    @media (min-width: 1024px) {
+      body.zen .pomo-body { grid-template-rows: repeat(7, auto); }
+      body.zen .zen-info, body.zen .zen-stats { grid-row: 1 / 8; }
+      body.zen .zen-quote { grid-column: 2; grid-row: 2; max-width: 640px; }
+      body.zen .pomo-ctrls { grid-row: 3; }
+      body.zen .pomo-keys { grid-row: 4; }
+      body.zen .pomo-quick { grid-row: 5; }
+      body.zen .q-ask { grid-row: 6; }
+      html body.zen .ring-wrap { width: min(52vh, 500px) !important; }
+    }
+    @media (min-width: 1024px) and (max-height: 760px) {
+      html body.zen .ring-wrap { width: min(46vh, 420px) !important; }
+      body.zen .pomo-keys { display: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .zq, .zq.on, .zq.leave { filter: none !important; transform: none !important; transition: opacity .35s linear !important; transition-delay: 0s !important; }
+      .focus-cta.live .fcta-ico, #endSheet.open .end-badge, .fc-sheet.shake { animation: none !important; }
+      .focus-cta::before { display: none; }
+    }
+    .cs-row[hidden], .sw-row[hidden], .zs-toggle[hidden], .fc-pane[hidden] { display: none !important; }
+
+  </style>
 </head>
 <body>
   <script>
@@ -2129,6 +2304,8 @@
       </div>
     </div>
 
+    <button class="focus-cta plan-only" id="focusCta" type="button" aria-label="Open focus mode"><span class="fcta-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><span class="fcta-txt"><b id="focusCtaT">Focus mode</b><small id="focusCtaS">Choose minutes or a time range</small></span><span class="fcta-go" aria-hidden="true">›</span></button>
+
     <p class="quote-line" id="quoteLine"></p>
 
     <div class="countdown-row">
@@ -2171,7 +2348,7 @@
       <div class="th-topic" id="thTopic">No study slot today</div>
       <div class="th-meta"><span class="badge" id="thBadge" hidden></span><span id="thPct"></span></div>
       <div class="th-actions">
-        <button class="th-go" id="thGo" type="button">▶ Start focus on this</button>
+        <button class="th-go" id="thGo" type="button">▶ Focus on this</button>
         <button class="th-ghost" id="thJump" type="button">Open in plan</button>
       </div>
     </div>
@@ -2242,6 +2419,7 @@
         </div>
         <div class="pomo-ends" id="pomoEnds"></div>
         <div class="pomo-task" id="pomoTask"></div>
+        <div class="zen-quote" id="zenQuote" aria-live="polite"><p class="zq on"></p><p class="zq"></p></div>
 
         <div class="pomo-ctrls">
           <button class="pomo-side" id="timerReset" type="button" aria-label="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
@@ -2257,14 +2435,11 @@
             <div class="zs"><b id="zsMin">0</b><span>min focused</span></div>
           </div>
           <div class="zs-goal"><div class="zs-goal-t"><span>Daily goal</span><b id="zsGoalPct">0%</b></div><div class="zs-track"><i id="zsGoalFill"></i></div></div>
-          <button class="zs-toggle" id="zsAuto" type="button" aria-pressed="false"><span>Auto-start breaks</span><i></i></button>
+          <button class="zs-toggle" id="zsAuto" type="button" aria-pressed="false" hidden><span>Auto-start breaks</span><i></i></button>
           <div class="zs-next" id="zsNext"></div>
         </div>
 
         <div class="pomo-quick">
-          <button class="pq" type="button" data-add="1">+1 min</button>
-          <button class="pq" type="button" data-add="5">+5 min</button>
-          <button class="pq" type="button" id="distractBtn">😵 Distracted <b id="distractN">0</b></button>
           <button class="pq" type="button" id="zenBtn">⛶ Focus mode</button>
         </div>
 
@@ -2341,10 +2516,12 @@
         </div>
       </div>
       <div class="panel-body">
-        <label class="sw-row"><span>Auto-start breaks</span><input type="checkbox" class="sw" id="swAutoBreak"></label>
-        <label class="sw-row"><span>Auto-start next focus</span><input type="checkbox" class="sw" id="swAutoFocus"></label>
+        <label class="sw-row" hidden><span>Auto-start breaks</span><input type="checkbox" class="sw" id="swAutoBreak"></label>
+        <label class="sw-row" hidden><span>Auto-start next focus</span><input type="checkbox" class="sw" id="swAutoFocus"></label>
+        <p class="hint" style="margin:0 0 4px">When a timer ends it stops and asks: take a break, or start a new timer.</p>
         <label class="sw-row"><span>Keep screen awake</span><input type="checkbox" class="sw" id="swWake"></label>
         <label class="sw-row"><span>Vibrate at the end</span><input type="checkbox" class="sw" id="swVibe"></label>
+        <button class="pq" type="button" id="breakSetBtn" style="align-self:flex-start;margin:2px 0 6px">⚙ Break settings</button>
         <div class="field-label">End sound</div>
         <div class="chip-row" id="soundChips">
           <button class="pq" type="button" data-sound="bell">🔔 Bell</button>
@@ -2474,16 +2651,16 @@
   </div>
   <div class="sheet-backdrop" id="customSheet">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="customTitle">
-      <h3 id="customTitle">Custom timer</h3>
-      <p class="sub">Set your own rhythm. Saved on this phone.</p>
+      <h3 id="customTitle">Break settings</h3>
+      <p class="sub">Used after custom and time-range focus sessions. Saved on this device.</p>
       <div class="cs-grid" id="csGrid">
-        <div class="cs-row" data-k="f" data-min="5" data-max="180" data-step="5"><span>Focus</span><button type="button" class="q-step" data-d="-1">−</button><b class="cs-val">30</b><em>min</em><button type="button" class="q-step" data-d="1">+</button></div>
+        <div class="cs-row" data-k="f" data-min="1" data-max="180" data-step="1" hidden><span>Focus</span><button type="button" class="q-step" data-d="-1">−</button><b class="cs-val">30</b><em>min</em><button type="button" class="q-step" data-d="1">+</button></div>
         <div class="cs-row" data-k="b" data-min="0.5" data-max="30" data-step="0.5"><span>Short break</span><button type="button" class="q-step" data-d="-1">−</button><b class="cs-val">1.5</b><em>min</em><button type="button" class="q-step" data-d="1">+</button></div>
         <div class="cs-row" data-k="l" data-min="5" data-max="60" data-step="5"><span>Long break</span><button type="button" class="q-step" data-d="-1">−</button><b class="cs-val">15</b><em>min</em><button type="button" class="q-step" data-d="1">+</button></div>
         <div class="cs-row" data-k="n" data-min="1" data-max="8" data-step="1"><span>Long break after</span><button type="button" class="q-step" data-d="-1">−</button><b class="cs-val">4</b><em>sessions</em><button type="button" class="q-step" data-d="1">+</button></div>
       </div>
       <div class="sheet-btns" style="margin-top:14px">
-        <button class="modal-btn primary" id="csSave" type="button">Use this timer</button>
+        <button class="modal-btn primary" id="csSave" type="button">Save break settings</button>
         <button class="modal-btn cancel" id="csCancel" type="button">Cancel</button>
       </div>
     </div>
@@ -2494,12 +2671,51 @@
       <p class="sub">Soft palettes for the whole tracker. Each one has a calm light and dark version.</p>
       <div class="ap-preview"><span class="ap-dot"></span><div><b id="apName">Mint</b><br>Applies to every tab instantly</div></div>
       <div class="label">Palette</div>
-      <div class="ap-grid" id="apGrid"><button class="ap-sw" type="button" data-pal="mint"><i style="background:linear-gradient(135deg,#3aa597,#5b9bd5)"></i>Mint</button><button class="ap-sw" type="button" data-pal="ocean"><i style="background:linear-gradient(135deg,#4a8fc4,#5fb3c8)"></i>Ocean</button><button class="ap-sw" type="button" data-pal="lavender"><i style="background:linear-gradient(135deg,#8a7cc4,#b28fc9)"></i>Lavender</button><button class="ap-sw" type="button" data-pal="sage"><i style="background:linear-gradient(135deg,#6f9a6a,#a3b97a)"></i>Sage</button><button class="ap-sw" type="button" data-pal="peach"><i style="background:linear-gradient(135deg,#d98b6a,#e6b07a)"></i>Peach</button><button class="ap-sw" type="button" data-pal="rose"><i style="background:linear-gradient(135deg,#c97b93,#d9a0b4)"></i>Rose</button><button class="ap-sw" type="button" data-pal="sky"><i style="background:linear-gradient(135deg,#6b8fd6,#8fb5e8)"></i>Sky</button><button class="ap-sw" type="button" data-pal="sand"><i style="background:linear-gradient(135deg,#a8916a,#c4ad7f)"></i>Sand</button></div>
+      <div class="ap-grid" id="apGrid"><button class="ap-sw" type="button" data-pal="mint"><i style="background:linear-gradient(135deg,#3aa597,#5b9bd5)"></i>Mint</button><button class="ap-sw" type="button" data-pal="ocean"><i style="background:linear-gradient(135deg,#4a8fc4,#5fb3c8)"></i>Ocean</button><button class="ap-sw" type="button" data-pal="lavender"><i style="background:linear-gradient(135deg,#8a7cc4,#b28fc9)"></i>Lavender</button><button class="ap-sw" type="button" data-pal="sage"><i style="background:linear-gradient(135deg,#6f9a6a,#a3b97a)"></i>Sage</button><button class="ap-sw" type="button" data-pal="peach"><i style="background:linear-gradient(135deg,#d98b6a,#e6b07a)"></i>Peach</button><button class="ap-sw" type="button" data-pal="rose"><i style="background:linear-gradient(135deg,#c97b93,#d9a0b4)"></i>Rose</button><button class="ap-sw" type="button" data-pal="sky"><i style="background:linear-gradient(135deg,#6b8fd6,#8fb5e8)"></i>Sky</button><button class="ap-sw" type="button" data-pal="sand"><i style="background:linear-gradient(135deg,#a8916a,#c4ad7f)"></i>Sand</button><button class="ap-sw" type="button" data-pal="forest"><i style="background:linear-gradient(135deg,#2f8a5f,#4aa3a0)"></i>Forest</button><button class="ap-sw" type="button" data-pal="sunset"><i style="background:linear-gradient(135deg,#e0705a,#9b6bd6)"></i>Sunset</button><button class="ap-sw" type="button" data-pal="midnight"><i style="background:linear-gradient(135deg,#4f5fd6,#36b5d8)"></i>Midnight</button><button class="ap-sw" type="button" data-pal="berry"><i style="background:linear-gradient(135deg,#a54a8f,#e0668a)"></i>Berry</button><button class="ap-sw" type="button" data-pal="lagoon"><i style="background:linear-gradient(135deg,#1f9aa6,#7cc36a)"></i>Lagoon</button><button class="ap-sw" type="button" data-pal="coffee"><i style="background:linear-gradient(135deg,#8a5a3c,#c58b4f)"></i>Coffee</button><button class="ap-sw" type="button" data-pal="slate"><i style="background:linear-gradient(135deg,#4b5d73,#7f93ab)"></i>Slate</button><button class="ap-sw" type="button" data-pal="aurora"><i style="background:linear-gradient(135deg,#2bb39a,#8a63d2)"></i>Aurora</button></div>
       <div class="label">Mode</div>
       <div class="ap-seg" id="apMode"><button type="button" data-mode="light">☀ Light</button><button type="button" data-mode="dark">🌙 Dark</button></div>
       <div class="label">Text size</div>
       <div class="ap-seg" id="apSize"><button type="button" data-size="s">Small</button><button type="button" data-size="m">Normal</button><button type="button" data-size="l">Large</button><button type="button" data-size="xl">Extra</button></div>
       <div class="sheet-btns"><button class="modal-btn primary" id="apDone" type="button">Done</button></div>
+    </div>
+  </div>
+  <div class="sheet-backdrop" id="fcSheet">
+    <div class="sheet fc-sheet" role="dialog" aria-modal="true" aria-labelledby="fcTitle">
+      <h3 id="fcTitle">Start a focus session</h3>
+      <p class="sub" id="fcFor">How long do you want to focus?</p>
+      <div class="ap-seg fc-seg" id="fcSeg" role="tablist"><button type="button" data-fc="min" class="on" role="tab">⏱ Minutes</button><button type="button" data-fc="range" role="tab">🕒 Time range</button></div>
+      <div class="fc-pane" id="fcPaneMin">
+        <div class="fc-big"><button type="button" class="q-step fc-step" data-fd="-1" aria-label="One minute less">−</button><label class="fc-numwrap"><input type="number" id="fcNum" min="1" max="180" step="1" inputmode="numeric" aria-label="Minutes (1 to 180)"><span>min</span></label><button type="button" class="q-step fc-step" data-fd="1" aria-label="One minute more">+</button></div>
+        <input type="range" id="fcSlider" min="1" max="180" step="1" aria-label="Minutes slider, 1 to 180">
+        <div class="fc-scale" aria-hidden="true"><span>1</span><span>45</span><span>90</span><span>135</span><span>180</span></div>
+        <div class="fc-chips" id="fcChips"><button type="button" class="pq" data-m="10">10</button><button type="button" class="pq" data-m="15">15</button><button type="button" class="pq" data-m="25">25</button><button type="button" class="pq" data-m="30">30</button><button type="button" class="pq" data-m="45">45</button><button type="button" class="pq" data-m="50">50</button><button type="button" class="pq" data-m="60">60</button><button type="button" class="pq" data-m="90">90</button><button type="button" class="pq" data-m="120">120</button><button type="button" class="pq" data-m="180">180</button></div>
+      </div>
+      <div class="fc-pane" id="fcPaneRange" hidden>
+        <div class="fc-times">
+          <label><span>Start</span><input type="time" id="fcStart" class="text-input"></label>
+          <span class="fc-arrow" aria-hidden="true">→</span>
+          <label><span>End</span><input type="time" id="fcEnd" class="text-input"></label>
+        </div>
+        <div class="fc-quick" id="fcRangeQuick"><button type="button" class="pq" data-now="1">Start now</button><button type="button" class="pq" data-plus="25">End +25</button><button type="button" class="pq" data-plus="50">End +50</button><button type="button" class="pq" data-plus="90">End +90</button></div>
+      </div>
+      <div class="fc-msg" id="fcMsg" aria-live="polite"></div>
+      <div class="sheet-btns fc-btns">
+        <button class="modal-btn primary" id="fcGo" type="button">Start focus</button>
+        <button class="modal-btn cancel" id="fcCancel" type="button">Cancel</button>
+      </div>
+      <button class="fc-link" id="fcBreaks" type="button">⚙ Break settings</button>
+    </div>
+  </div>
+  <div class="sheet-backdrop" id="endSheet">
+    <div class="sheet end-sheet" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+      <div class="end-badge" id="endIco" aria-hidden="true">✓</div>
+      <h3 id="endTitle">Time's up</h3>
+      <p class="sub" id="endText">What would you like to do next?</p>
+      <div class="end-btns">
+        <button class="modal-btn primary" id="endBreak" type="button">☕ Take a break</button>
+        <button class="modal-btn end-new" id="endNew" type="button">🎯 Start a new timer</button>
+      </div>
+      <button class="fc-link" id="endLater" type="button">Not now</button>
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3810,11 +4026,14 @@
     var timer = {
       preset: "25", custom: { f: 30, b: 1.5, l: 15, n: 4 }, mode: "focus", remaining: 25 * 60, running: false, endAt: 0,
       cycle: 0, distractions: 0, extra: 0, autoBreak: true, autoFocus: false, wake: true, vibe: true,
-      sound: "bell", noise: "off", vol: 40, goal: 180, interval: null
+      sound: "bell", noise: "off", vol: 40, goal: 180, range: null, waitUntil: 0, interval: null
     };
     var audioCtx = null, wakeLock = null, noiseNode = null, noiseGain = null;
 
-    function cfg() { return timer.preset === "custom" ? timer.custom : PRESETS[timer.preset]; }
+    function cfg() {
+      if (timer.preset === "range" && timer.range) { var c = timer.custom; return { f: timer.range.f, b: c.b, l: c.l, n: c.n }; }
+      return timer.preset === "custom" ? timer.custom : PRESETS[timer.preset];
+    }
     function focusLen() { return cfg().f; }
     function breakLen() { return cfg().b; }
     function longLen() { return cfg().l; }
@@ -3832,7 +4051,10 @@
         var t = JSON.parse(localStorage.getItem(TK2));
         if (t) for (var k in t) if (k in timer && k !== "interval") timer[k] = t[k];
       } catch (e) {}
-      if (timer.preset !== "custom" && !PRESETS[timer.preset]) timer.preset = "25";
+      if (timer.preset === "range" && !(timer.range && timer.range.f > 0)) timer.preset = "custom";
+      if (timer.preset !== "custom" && timer.preset !== "range" && !PRESETS[timer.preset]) timer.preset = "25";
+      if (!(timer.custom && timer.custom.f >= 1)) timer.custom = { f: 30, b: 1.5, l: 15, n: 4 };
+      timer.custom.f = Math.max(1, Math.min(180, Math.round(timer.custom.f)));
       if (timer.mode === "break") timer.mode = "short";
     }
 
@@ -3894,15 +4116,16 @@
       document.getElementById("timerStartTxt").textContent = timer.running ? "Pause" : (timer.remaining < len ? "Resume" : (isBreak() ? "Start break" : "Start focus"));
 
       var c = cfg();
-      document.getElementById("timerSub").textContent = c.f + " min focus · " + brk(c.b) + " break · " + c.l + " min long break every " + c.n;
-      if (timer.preset === "custom") document.getElementById("customLbl").textContent = c.f + " / " + brkShort(c.b);
+      document.getElementById("timerSub").textContent = (timer.preset === "range" ? "Time range · " : "") + Math.round(c.f) + " min focus · " + brk(c.b) + " break · " + c.l + " min long break every " + c.n;
+      var cf = timer.custom.f, cIsPreset = timer.preset === "custom" && PRESETS[String(cf)];
+      document.getElementById("customLbl").textContent = timer.preset === "range" ? "Time range" : (timer.preset === "custom" && !cIsPreset ? cf + " min" : "Custom");
       var presetBtns = document.querySelectorAll("#presetBar .pp-btn");
       for (var i = 0; i < presetBtns.length; i++) {
-        presetBtns[i].classList.toggle("active", presetBtns[i].getAttribute("data-preset") === timer.preset);
+        var bp = presetBtns[i].getAttribute("data-preset");
+        var activeKey = timer.preset === "range" ? "custom" : timer.preset === "custom" ? (cIsPreset ? String(cf) : "custom") : timer.preset;
+        presetBtns[i].classList.toggle("active", bp === activeKey);
         presetBtns[i].disabled = timer.running;
       }
-      document.getElementById("distractN").textContent = timer.distractions;
-      document.getElementById("distractBtn").disabled = timer.mode !== "focus";
       var addBtns = document.querySelectorAll(".pq[data-add]");
       for (var a = 0; a < addBtns.length; a++) addBtns[a].disabled = !timer.running && timer.remaining >= len;
 
@@ -4141,7 +4364,7 @@
       timer.running = false;
       var msg, logged = false, finishedFocus = timer.mode === "focus";
       if (finishedFocus) {
-        var fm = focusLen() + Math.round((timer.extra || 0) / 60);
+        var fm = Math.round(focusLen() + (timer.extra || 0) / 60);
         logged = logStudy(fm, endedAt);
         timer.cycle++;
         timer.mode = timer.cycle % cfg().n === 0 ? "long" : "short";
@@ -4153,8 +4376,8 @@
       timer.extra = 0;
       timer.remaining = modeLen();
       timer.distractions = 0;
-      var auto = timer.mode === "focus" ? timer.autoFocus : timer.autoBreak;
-      if (auto) runFrom(endedAt + timer.remaining * 1000); else releaseWakeLock();
+      // No auto-continue: every timer stops at the end and asks what to do next.
+      releaseWakeLock();
 
       if (!quiet) {
         beep();
@@ -4303,8 +4526,7 @@
       if (!b || timer.running) return;
       haptic(6);
       var p = b.getAttribute("data-preset");
-      if (p === "custom") { openCustom(); return; }
-      applyPreset(p);
+      if (window.openFocusChooser) window.openFocusChooser({ minutes: p === "custom" ? timer.custom.f : +p, tab: p === "custom" && timer.preset === "range" ? "range" : "min" });
     });
     // custom sheet
     var csDraft = null;
@@ -4325,18 +4547,16 @@
       csDraft[k] = Math.max(mn, Math.min(mx, Math.round((csDraft[k] + step * +b.getAttribute("data-d")) * 2) / 2));
       haptic(5); paintCustom(); bump(row.querySelector(".cs-val"));
     });
-    document.getElementById("csSave").addEventListener("click", function () { timer.custom = csDraft; closeCustom(); applyPreset("custom"); toast("Custom timer: " + csDraft.f + " min / " + brk(csDraft.b)); });
+    document.getElementById("csSave").addEventListener("click", function () {
+      csDraft.f = timer.custom.f; timer.custom = csDraft; closeCustom(); saveTimer(); timerUI();
+      toast("Breaks: " + brk(csDraft.b) + " · long " + csDraft.l + " min every " + csDraft.n);
+    });
     document.getElementById("csCancel").addEventListener("click", closeCustom);
     document.getElementById("customSheet").addEventListener("click", function (e) { if (e.target === this) closeCustom(); });
 
     document.querySelector(".pomo-quick").addEventListener("click", function (e) {
       var b = e.target.closest("[data-add]");
       if (b) addMinutes(+b.getAttribute("data-add"));
-    });
-    document.getElementById("distractBtn").addEventListener("click", function () {
-      if (timer.mode !== "focus") return;
-      timer.distractions++; haptic(12); saveTimer(); timerUI(); bump(document.getElementById("distractN"));
-      if (timer.distractions === 3) toast("Phone face down, notifications off. You've got this.");
     });
     document.getElementById("qAsk").addEventListener("click", function (e) {
       var b = e.target.closest("[data-qa]"); if (!b) return;
@@ -4364,7 +4584,7 @@
         else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
       } catch (e) {}
     }
-    document.getElementById("zenBtn").addEventListener("click", function () { if (currentTab !== "timer") showTab("timer"); setZen(true); });
+    document.getElementById("zenBtn").addEventListener("click", function () { if (window.enterFocusMode) window.enterFocusMode(); else { if (currentTab !== "timer") showTab("timer"); setZen(true); } });
     document.getElementById("zenExit").addEventListener("click", function () { setZen(false); });
     document.getElementById("zenFs").addEventListener("click", toggleFullscreen);
     document.getElementById("zsAuto").addEventListener("click", function () { document.getElementById("swAutoBreak").click(); timerUI(); });
@@ -4402,7 +4622,7 @@
       document.getElementById("zsGoalFill").style.width = gp + "%";
       var ab = document.getElementById("zsAuto");
       ab.classList.toggle("on", !!timer.autoBreak); ab.setAttribute("aria-pressed", timer.autoBreak ? "true" : "false");
-      var nx = timer.mode === "focus" ? ((timer.cycle + 1) % cfg().n === 0 ? "Then: long break · " + longLen() + " min" : "Then: break · " + brk(breakLen())) : "Then: focus · " + focusLen() + " min";
+      var nx = timer.mode === "focus" ? ((timer.cycle + 1) % cfg().n === 0 ? "Then: long break · " + longLen() + " min (you choose)" : "Then: break · " + brk(breakLen()) + " (you choose)") : "Then: you choose the next timer";
       document.getElementById("zsNext").textContent = nx;
     }
     // settings
@@ -5043,7 +5263,7 @@
       var _complete = timerComplete;
       timerComplete = function (quiet) {
         var wasFocus = timer.mode === "focus", endedAt = timer.endAt || Date.now();
-        var mins = focusLen() + Math.round((timer.extra || 0) / 60);
+        var mins = Math.round(focusLen() + (timer.extra || 0) / 60);
         var t = logTargetSlot(), topic = t && t.slot && SLOT_INFO[t.slot] ? SLOT_INFO[t.slot].slot.topic : "";
         if (wasFocus) {
           var st = { id: "s" + endedAt.toString(36) + Math.floor(Math.random() * 1e4).toString(36), at: endedAt, day: isoOf(endedAt), min: mins, topic: topic };
@@ -5081,7 +5301,7 @@
         if (inProgressFocus() >= 20 && b.getAttribute("data-preset") !== timer.preset && b.getAttribute("data-preset") !== "custom") {
           e.stopPropagation();
           ask({ icon: "✦", title: "Switch timer now?", text: "Your current session isn't finished, so its star won't count.", ok: "Yes, switch", cancel: "Stay" })
-            .then(function (yes) { if (!yes) return; logPartialFocus(); forgeAnim("fade", 1000); applyPreset(b.getAttribute("data-preset")); });
+            .then(function (yes) { if (!yes) return; logPartialFocus(); forgeAnim("fade", 1000); applyPreset(b.getAttribute("data-preset")); if (window.openFocusChooser) window.openFocusChooser({ minutes: +b.getAttribute("data-preset") }); });
         }
       }, true);
 
@@ -5189,10 +5409,9 @@
           if (!has) { var o = document.createElement("option"); o.value = id; o.textContent = SLOT_INFO[id].slot.label + ": " + topicLabel(SLOT_INFO[id].slot); sel.insertBefore(o, sel.lastElementChild ? sel.lastElementChild.previousElementSibling : null); }
           sel.value = id; sel.dispatchEvent(new Event("change", { bubbles: true }));
         }
-        showTab("timer");
-        if (timer.running) { toast("Timer is already running · logging to " + topicOf(id)); timerUI(); return; }
-        if (timer.mode !== "focus") { timer.mode = "focus"; timer.extra = 0; timer.remaining = focusLen() * 60; timer.distractions = 0; }
-        setTimeout(function () { timerStart(); toast("Focus started · " + topicOf(id)); }, 350);
+        if (timer.running || timer.waitUntil) { showTab("timer"); toast("Timer is already running · logging to " + topicOf(id)); timerUI(); return; }
+        // Never start straight away: ask for minutes or a time range first.
+        if (window.openFocusChooser) window.openFocusChooser({ zen: true, label: id && SLOT_INFO[id] ? topicOf(id) : "" });
       }
       function heroSlot() {
         var day = dayByISO(getTodayISO()); if (!day) return null;
@@ -5362,6 +5581,7 @@
     (function () {
       var PK = "ft05_palette_v1", SK = "ft05_size_v1";
       var COLORS = {"mint": "#3aa597", "ocean": "#4a8fc4", "lavender": "#8a7cc4", "sage": "#6f9a6a", "peach": "#d98b6a", "rose": "#c97b93", "sky": "#6b8fd6", "sand": "#a8916a"}, NAMES = {"mint": "Mint", "ocean": "Ocean", "lavender": "Lavender", "sage": "Sage", "peach": "Peach", "rose": "Rose", "sky": "Sky", "sand": "Sand"};
+      Object.assign(COLORS, {"forest": "#2f8a5f", "sunset": "#e0705a", "midnight": "#4f5fd6", "berry": "#a54a8f", "lagoon": "#1f9aa6", "coffee": "#8a5a3c", "slate": "#4b5d73", "aurora": "#2bb39a"}); Object.assign(NAMES, {"forest": "Forest", "sunset": "Sunset", "midnight": "Midnight", "berry": "Berry", "lagoon": "Lagoon", "coffee": "Coffee", "slate": "Slate", "aurora": "Aurora"});
       var root = document.documentElement, sheet = document.getElementById("apSheet");
       function cur() { return root.getAttribute("data-palette") || "mint"; }
       function curSize() { return root.getAttribute("data-size") || "m"; }
@@ -5370,7 +5590,7 @@
         sheet.querySelectorAll("[data-pal]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-pal") === p); });
         sheet.querySelectorAll("[data-mode]").forEach(function (b) { b.classList.toggle("on", (b.getAttribute("data-mode") === "dark") === dark); });
         sheet.querySelectorAll("[data-size]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-size") === s); });
-        document.getElementById("apName").textContent = NAMES[p] + (dark ? " · Dark" : " · Light");
+        document.getElementById("apName").textContent = (NAMES[p] || "Mint") + (dark ? " · Dark" : " · Light");
         var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", COLORS[p] || "#3aa597");
       }
       function fade() { root.classList.add("theme-anim"); clearTimeout(root._themeT); root._themeT = setTimeout(function () { root.classList.remove("theme-anim"); }, 520); }
@@ -5435,7 +5655,7 @@
       if (key === "s" && currentTab === "timer") { timerSkip(); return; }
       if (key === "r" && currentTab === "timer") { timerReset(); return; }
       if ((k === "+" || k === "=") && currentTab === "timer" && (timer.running || timer.remaining < phaseLen())) { addMinutes(1); return; }
-      if (key === "f") { if (isZen()) { toggleFullscreen(); return; } if (currentTab !== "timer") showTab("timer"); setZen(true); return; }
+      if (key === "f") { if (isZen()) { toggleFullscreen(); return; } if (window.enterFocusMode) window.enterFocusMode(); else { if (currentTab !== "timer") showTab("timer"); setZen(true); } return; }
       if (isZen()) return;
       if (key === "t") { if (currentTab !== "plan") showTab("plan"); setTimeout(function () { scrollToToday(true); }, 50); return; }
       if (key === "d") { document.getElementById("themeBtn").click(); return; }
@@ -5463,6 +5683,486 @@
     window.addEventListener("wheel", function () { userScrolled = true; }, { once: true, passive: true });
     window.addEventListener("resize", function () { setHeaderHeight(); });
 
+    // ---------- v12: focus chooser, time ranges, quotes, end prompt ----------
+    (function () {
+      var QUOTES = [
+      "One focused hour today is worth more than three distracted ones tomorrow.",
+      "The white coat is earned one quiet session at a time.",
+      "You don't have to feel ready. You just have to start the next question.",
+      "Discipline is choosing what you want most over what you want now.",
+      "Every concept you master today is a mark you keep on exam day.",
+      "Small progress is still progress. Keep the pen moving.",
+      "The syllabus is big, but this page is small. Finish this page.",
+      "Tired is temporary. The rank you earn lasts much longer.",
+      "Focus is a muscle. You are training it right now.",
+      "Do it calmly, do it daily, and the results will come.",
+      "Your future patients are counting on the work you do tonight.",
+      "Don't count the hours. Make the hours count.",
+      "A hard chapter is just a chapter you haven't finished yet.",
+      "Consistency beats intensity when the exam is weeks away.",
+      "The phone can wait. Your dream can't.",
+      "Read it, understand it, then test yourself on it.",
+      "Mistakes in practice are gifts. Mistakes in the exam are lessons you skipped.",
+      "Stay with the problem one minute longer than feels comfortable.",
+      "You are closer than you were yesterday.",
+      "Breathe in, slow down, and solve the next one cleanly.",
+      "Progress hides inside boring repetition. Repeat anyway.",
+      "Ten more minutes of real focus can change a whole chapter.",
+      "Be the student your future self will thank.",
+      "Clarity comes from doing, not from waiting.",
+      "Doubt fades every time you prove you can.",
+      "The goal is not to study more. It is to study better.",
+      "Every solved numerical makes the next one easier.",
+      "You chose this path because it matters. Remember why.",
+      "One topic at a time. One question at a time. One breath at a time.",
+      "Hard work in silence lets the results make the noise.",
+      "You don't rise to the exam. You fall to your level of practice.",
+      "Revision turns knowing into remembering.",
+      "Champions are built in sessions nobody sees.",
+      "Let this session be the one you are proud of.",
+      "When it gets hard, you are learning. Stay.",
+      "Understand the why, and the what will follow.",
+      "Stop scrolling, start solving.",
+      "A calm mind reads the question correctly.",
+      "Your effort today is a gift to your exam-day self.",
+      "Slow is smooth, and smooth is fast.",
+      "The best time to focus was earlier. The next best time is now.",
+      "Treat every mock like the real exam and the real exam like a mock.",
+      "Diagrams drawn today are marks remembered tomorrow.",
+      "Don't wish it were easier. Wish you were better, then work.",
+      "A little every day beats a lot once a week.",
+      "Finish what you started before you start something new.",
+      "You are building a memory palace, brick by brick.",
+      "Comfort is the enemy of a great rank.",
+      "Learn it well enough to teach it.",
+      "The exam rewards the prepared, not the lucky.",
+      "Push through the first ten minutes. Focus follows.",
+      "Each careful reading saves you a silly mistake.",
+      "Your competition is the person you were last week.",
+      "Today's discipline becomes tomorrow's confidence.",
+      "Energy flows where attention goes.",
+      "Show up, sit down, and do the work.",
+      "Great doctors were once students who kept going.",
+      "Ignore the noise. Trust the plan.",
+      "A focused mind is a fast mind.",
+      "Don't break the chain. One more session.",
+      "Make friends with the hard questions. They pay the most.",
+      "What you repeat, you remember.",
+      "You can rest after the timer. Right now, give it everything.",
+      "The page in front of you is the only one that matters right now.",
+      "Effort is never wasted, even when it feels slow.",
+      "NCERT line by line, day by day.",
+      "Rank is just the sum of good days.",
+      "Quiet room, open book, clear goal.",
+      "Every star in your sky started with pressing start.",
+      "Be patient with yourself, but never lazy with yourself.",
+      "Accuracy first. Speed comes with practice.",
+      "Turn worry into one more revision.",
+      "You have done hard things before. This is one more.",
+      "Focus on the step, not the staircase.",
+      "Strong basics make tricky questions simple.",
+      "The pain of practice is lighter than the pain of regret.",
+      "Make this hour count. It will never come back.",
+      "Curiosity turns studying into discovery.",
+      "Your brain grows every time you struggle and stay.",
+      "Prepare so well that exam day feels familiar.",
+      "Be stubborn about your goal and flexible about your method.",
+      "Every formula you truly understand is one less to memorise.",
+      "Keep going. The breakthrough is often one session away.",
+      "Silence the excuses. Let the work speak.",
+      "You are not behind. You are on your way.",
+      "Good habits make hard days easier.",
+      "The answer key rewards those who read every word.",
+      "Distraction is loud. Your dream should be louder.",
+      "Learn from yesterday, work for today, trust tomorrow.",
+      "Strength grows in the moments you think you can't go on.",
+      "A clear mind sees the trick in the question.",
+      "Turn the next twenty minutes into your best twenty minutes.",
+      "Do the boring work brilliantly.",
+      "Your notes today are your weapon tomorrow.",
+      "Believe in the version of you that finishes the syllabus.",
+      "Small daily wins build an unstoppable student.",
+      "Deep work now, deep rest later.",
+      "The exam hall is just another room where you practise well.",
+      "Every session brings the white coat a little closer.",
+      "Finish strong. The last minutes count too."
+      ];
+      var QK = "ft05_quote_idx_v1";
+      var ask = window.askConfirm;
+      var MAX_RANGE_MIN = 360;
+      function $(id) { return document.getElementById(id); }
+      function pad(n) { return String(n).padStart(2, "0"); }
+      function hhmm(ts) { var d = new Date(ts); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+      function durTxt(sec) { var m = Math.max(1, Math.round(sec / 60)); if (m < 60) return m + " min"; var h = Math.floor(m / 60), r = m % 60; return h + " h" + (r ? " " + r + " min" : ""); }
+      function reduced() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+      // An idle focus timer at full length: starting it is a brand-new session, so we ask first.
+      function isFresh() { return !timer.running && !timer.waitUntil && timer.mode === "focus" && timer.remaining >= phaseLen(); }
+      function isPaused() { return !timer.running && !timer.waitUntil && timer.remaining < phaseLen(); }
+
+      // ================= Focus chooser (minutes 1-180, or a clock time range) =================
+      var sheet = $("fcSheet"), fcBox = sheet.querySelector(".fc-sheet");
+      var fc = { tab: "min", zen: false };
+      var numEl = $("fcNum"), slider = $("fcSlider"), msg = $("fcMsg"), goBtn = $("fcGo");
+
+      function paintSlider() { var v = +slider.value; slider.style.setProperty("--p", ((v - 1) / 179 * 100).toFixed(2) + "%"); }
+      function readMinutes() {
+        var raw = String(numEl.value).trim();
+        if (!/^\d{1,3}$/.test(raw)) return null;
+        var n = parseInt(raw, 10);
+        return n >= 1 && n <= 180 ? n : null;
+      }
+      function paintChips(n) {
+        var chips = $("fcChips").children;
+        for (var i = 0; i < chips.length; i++) chips[i].classList.toggle("active", +chips[i].getAttribute("data-m") === n);
+      }
+      function setMinutes(n) {
+        n = Math.max(1, Math.min(180, Math.round(n)));
+        numEl.value = n; slider.value = n; paintSlider(); paintChips(n); validate();
+      }
+      function rangeOf(now) {
+        var a = $("fcStart").value, b = $("fcEnd").value;
+        if (!a || !b) return { err: "Pick a start time and an end time." };
+        function at(v) { var p = v.split(":"), d = new Date(now); d.setHours(+p[0], +p[1], 0, 0); return d.getTime(); }
+        var s = at(a), e = at(b);
+        if (e === s) return { err: "Start and end can't be the same time." };
+        if (e < s) e += 864e5; // crosses midnight, e.g. 11:30 PM to 12:30 AM
+        if (s > now && s - 864e5 <= now && e - 864e5 > now) { s -= 864e5; e -= 864e5; } // a range that began before midnight
+        if (e <= now) return { err: "That time range has already ended. Pick an end time later than now (" + clock(now) + ")." };
+        if ((e - s) / 60000 > MAX_RANGE_MIN) return { err: "Keep a time range to 6 hours or less." };
+        var from = Math.max(s, now), secs = Math.round((e - from) / 1000);
+        if (secs < 60) return { err: "Less than a minute is left in that range. Pick a later end time." };
+        return { s: s, e: e, secs: secs, future: s > now };
+      }
+      function validate() {
+        var now = Date.now(), v;
+        if (fc.tab === "min") {
+          var n = readMinutes();
+          $("fcPaneMin").querySelector(".fc-numwrap").classList.toggle("bad", n === null);
+          if (n === null) v = { ok: false, err: "Enter a whole number of minutes from 1 to 180." };
+          else {
+            v = { ok: true, kind: "min", minutes: n };
+            msg.textContent = "Focus for " + durTxt(n * 60) + " · ends at " + clock(now + n * 60000);
+            goBtn.textContent = "▶ Start " + n + " min focus";
+          }
+        } else {
+          var r = rangeOf(now);
+          if (r.err) v = { ok: false, err: r.err };
+          else {
+            v = { ok: true, kind: "range", r: r };
+            if (r.future) {
+              var wait = Math.round((r.s - now) / 1000);
+              msg.textContent = "Starts in " + durTxt(wait) + " at " + clock(r.s) + ", then focus " + durTxt(r.secs) + " until " + clock(r.e) + ".";
+              goBtn.textContent = "🕒 Schedule · starts " + clock(r.s);
+            } else {
+              msg.textContent = "Start time has passed, so focus runs now for " + durTxt(r.secs) + " until " + clock(r.e) + ".";
+              goBtn.textContent = "▶ Start · " + durTxt(r.secs) + " until " + clock(r.e);
+            }
+          }
+        }
+        msg.classList.toggle("err", !v.ok);
+        if (!v.ok) { msg.textContent = v.err; goBtn.textContent = fc.tab === "min" ? "Start focus" : "Start"; }
+        goBtn.disabled = !v.ok;
+        return v;
+      }
+      function setTab(t) {
+        fc.tab = t;
+        var bs = $("fcSeg").children;
+        for (var i = 0; i < bs.length; i++) { var on = bs[i].getAttribute("data-fc") === t; bs[i].classList.toggle("on", on); bs[i].setAttribute("aria-selected", on ? "true" : "false"); }
+        $("fcPaneMin").hidden = t !== "min";
+        $("fcPaneRange").hidden = t !== "range";
+        validate();
+      }
+      function fillRangeDefaults(mins) {
+        var now = Date.now();
+        $("fcStart").value = hhmm(now);
+        $("fcEnd").value = hhmm(now + mins * 60000);
+      }
+      var tickChooser = null;
+      function closeChooser() { sheet.classList.remove("open"); clearInterval(tickChooser); tickChooser = null; }
+      window.openFocusChooser = function (o) {
+        o = o || {};
+        if (timer.running || timer.waitUntil) { if (currentTab !== "timer") showTab("timer"); if (o.zen) setZen(true); return; }
+        fc.zen = !!o.zen;
+        var m = o.minutes || (timer.preset === "range" ? (timer.custom.f || 25) : Math.round(focusLen())) || 25;
+        m = Math.max(1, Math.min(180, Math.round(m)));
+        setMinutes(m);
+        fillRangeDefaults(m);
+        var label = o.label;
+        if (!label) { var t = logTargetSlot(); label = t.log && t.slot && SLOT_INFO[t.slot] ? topicLabel(SLOT_INFO[t.slot].slot) : ""; }
+        $("fcFor").textContent = label ? "Studying: " + label : "Choose how many minutes, or a start and end time.";
+        setTab(o.tab || "min");
+        sheet.classList.add("open");
+        haptic(8);
+        clearInterval(tickChooser);
+        tickChooser = setInterval(function () { if (sheet.classList.contains("open")) validate(); else { clearInterval(tickChooser); tickChooser = null; } }, 15000);
+        if (document.body.classList.contains("desk")) setTimeout(function () { goBtn.focus(); }, 40);
+      };
+
+      $("fcSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-fc]"); if (!b) return; haptic(5); setTab(b.getAttribute("data-fc")); });
+      slider.addEventListener("input", function () { numEl.value = slider.value; paintSlider(); paintChips(+slider.value); validate(); });
+      numEl.addEventListener("input", function () { var n = readMinutes(); if (n !== null) { slider.value = n; paintSlider(); } paintChips(n); validate(); });
+      numEl.addEventListener("blur", function () {
+        if (readMinutes() !== null) return;
+        var n = parseInt(numEl.value, 10);
+        setMinutes(isFinite(n) ? n : +slider.value);
+      });
+      numEl.addEventListener("focus", function () { try { numEl.select(); } catch (e) {} });
+      fcBox.addEventListener("click", function (e) {
+        var st = e.target.closest("[data-fd]");
+        if (st) { var cur = readMinutes() || +slider.value; setMinutes(cur + +st.getAttribute("data-fd")); haptic(5); bump(numEl.parentNode); return; }
+        var ch = e.target.closest("[data-m]");
+        if (ch) { setMinutes(+ch.getAttribute("data-m")); haptic(6); return; }
+        var rq = e.target.closest("#fcRangeQuick button");
+        if (rq) {
+          var now = Date.now();
+          if (rq.hasAttribute("data-now")) { var keep = rangeOf(now); $("fcStart").value = hhmm(now); if (keep.err || !keep.e) $("fcEnd").value = hhmm(now + 25 * 60000); }
+          else {
+            var sv = $("fcStart").value || hhmm(now), p = sv.split(":"), d = new Date(now); d.setHours(+p[0], +p[1], 0, 0);
+            $("fcEnd").value = hhmm(d.getTime() + +rq.getAttribute("data-plus") * 60000);
+          }
+          haptic(5); validate();
+        }
+      });
+      $("fcStart").addEventListener("input", validate);
+      $("fcEnd").addEventListener("input", validate);
+      $("fcStart").addEventListener("change", validate);
+      $("fcEnd").addEventListener("change", validate);
+      $("fcCancel").addEventListener("click", closeChooser);
+      sheet.addEventListener("click", function (e) { if (e.target === sheet) closeChooser(); });
+      sheet.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); confirmChooser(); }
+        if (e.key === "Escape") { e.preventDefault(); closeChooser(); }
+      });
+      $("fcBreaks").addEventListener("click", function () { closeChooser(); openCustom(); });
+      $("breakSetBtn").addEventListener("click", function () { haptic(6); openCustom(); });
+      goBtn.addEventListener("click", confirmChooser);
+
+      function confirmChooser() {
+        var v = validate();
+        if (!v.ok) { fcBox.classList.remove("shake"); void fcBox.offsetWidth; fcBox.classList.add("shake"); haptic([10, 40, 10]); return; }
+        closeChooser();
+        unlockAudio();
+        // A paused, unfinished session gets its minutes logged before the new one replaces it.
+        if (timer.mode === "focus" && isPaused()) { var done = logPartialFocus(); if (done >= 1) toast(done + " min logged from the paused session"); }
+        timer.mode = "focus"; timer.extra = 0; timer.distractions = 0;
+        if (currentTab !== "timer") showTab("timer");
+        if (fc.zen) setZen(true);
+        if (v.kind === "min") {
+          timer.preset = "custom"; timer.custom.f = v.minutes; timer.range = null; timer.waitUntil = 0;
+          timer.remaining = v.minutes * 60;
+          saveTimer(); setRingInstant();
+          _start();
+          toast("Focus started · " + v.minutes + " min · ends " + clock(timer.endAt));
+        } else {
+          var r = v.r;
+          timer.preset = "range"; timer.range = { f: (r.e - Math.max(r.s, Date.now())) / 60000, startAt: r.s, endAt: r.e };
+          if (r.future) beginWait(); else { beginRange(); toast("Focus started · until " + clock(r.e)); }
+        }
+      }
+
+      // ================= Start / wait / range engine =================
+      var _start = timerStart;
+      timerStart = function () {
+        if (timer.waitUntil) { askCancelWait(); return; }
+        if (isFresh()) { window.openFocusChooser({ zen: isZen() }); return; }
+        _start();
+      };
+      var waitT = null, waitTO = null;
+      function stopWait() { clearInterval(waitT); clearTimeout(waitTO); waitT = waitTO = null; }
+      function beginWait() {
+        var r = timer.range;
+        timer.waitUntil = r.startAt;
+        timer.remaining = Math.round((r.endAt - r.startAt) / 1000);
+        r.f = timer.remaining / 60;
+        saveTimer(); setRingInstant(); runWait();
+        toast("Scheduled · focus " + clock(r.startAt) + " – " + clock(r.endAt));
+      }
+      function runWait() {
+        stopWait();
+        requestWakeLock();
+        waitT = setInterval(waitTick, 1000);
+        waitTO = setTimeout(waitTick, Math.max(0, timer.waitUntil - Date.now()) + 30);
+        waitTick();
+      }
+      function waitTick() {
+        if (!timer.waitUntil) { stopWait(); return; }
+        if (Date.now() >= timer.waitUntil) {
+          beginRange();
+          beep("chime"); haptic([20, 60, 20]);
+          toast("Focus time · until " + clock(timer.range ? timer.range.endAt : timer.endAt));
+          return;
+        }
+        timerUI();
+      }
+      function beginRange() {
+        stopWait();
+        var r = timer.range;
+        timer.waitUntil = 0;
+        var secs = r ? Math.round((r.endAt - Date.now()) / 1000) : 0;
+        if (!r || secs < 1) {
+          timer.preset = "custom"; timer.range = null; timer.mode = "focus"; timer.extra = 0; timer.remaining = timer.custom.f * 60;
+          saveTimer(); setRingInstant(); toast("That time range has already ended"); return;
+        }
+        r.f = secs / 60;
+        timer.mode = "focus"; timer.extra = 0; timer.remaining = secs;
+        _start();
+        timer.endAt = r.endAt; startTicker(); saveTimer(); timerUI();
+      }
+      function cancelWait(silent) {
+        stopWait();
+        timer.waitUntil = 0; timer.preset = "custom"; timer.range = null;
+        timer.mode = "focus"; timer.extra = 0; timer.remaining = timer.custom.f * 60;
+        releaseWakeLock(); saveTimer(); setRingInstant();
+        if (!silent) toast("Scheduled session cancelled");
+      }
+      function askCancelWait() {
+        var r = timer.range || {};
+        ask({ icon: "🕒", title: "Cancel the scheduled session?", text: "Focus is set for " + clock(r.startAt) + " – " + clock(r.endAt) + ".", ok: "Yes, cancel", cancel: "Keep it" })
+          .then(function (yes) { if (yes) cancelWait(); });
+      }
+      var _reset = timerReset, _skip = timerSkip;
+      timerReset = function () { if (timer.waitUntil) { askCancelWait(); return; } _reset(); };
+      timerSkip = function () {
+        if (timer.waitUntil) { askCancelWait(); return; }
+        if (timer.mode !== "focus") {
+          // Skipping a break never starts a focus timer by itself: stop and ask for the next one.
+          stopTicker(); timer.running = false;
+          timer.mode = "focus"; timer.extra = 0; timer.remaining = focusLen() * 60;
+          releaseWakeLock(); saveTimer(); syncNoise(); setRingInstant();
+          toast("Break skipped");
+          window.openFocusChooser({ zen: isZen() });
+          return;
+        }
+        _skip();
+      };
+      document.addEventListener("visibilitychange", function () { if (!document.hidden && timer.waitUntil) waitTick(); });
+
+      window.enterFocusMode = function () {
+        if (isFresh()) { window.openFocusChooser({ zen: true }); return; }
+        if (currentTab !== "timer") showTab("timer");
+        setZen(true);
+      };
+      $("focusCta").addEventListener("click", function () { window.enterFocusMode(); });
+
+      // ================= Timer finished: ask, never auto-continue =================
+      var endSheet = $("endSheet");
+      function closeEnd() { endSheet.classList.remove("open"); }
+      function showEnd(wasFocus, mins, quiet) {
+        var nextBreak = timer.mode === "long" ? longLen() + " min long break" : brk(breakLen());
+        $("endIco").textContent = wasFocus ? "⭐" : "☕";
+        $("endTitle").textContent = wasFocus ? "Focus session done!" : "Break's over";
+        $("endText").textContent = wasFocus ? mins + " min of focus finished. Nice work. What next?" : "Ready for the next round? Start a new timer, or take another break.";
+        $("endBreak").textContent = "☕ Take a break · " + (timer.mode === "focus" ? brk(breakLen()) : nextBreak);
+        $("endBreak").className = "modal-btn " + (wasFocus ? "primary" : "end-new");
+        $("endNew").className = "modal-btn " + (wasFocus ? "end-new" : "primary");
+        var open = function () { endSheet.classList.add("open"); };
+        if (quiet) setTimeout(open, 500); else setTimeout(open, wasFocus && !reduced() ? 900 : 150);
+      }
+      var _complete = timerComplete;
+      timerComplete = function (quiet) {
+        var wasFocus = timer.mode === "focus", mins = Math.round(focusLen() + (timer.extra || 0) / 60);
+        _complete(quiet);
+        showEnd(wasFocus, mins, quiet);
+      };
+      $("endBreak").addEventListener("click", function () {
+        closeEnd(); unlockAudio();
+        if (timer.mode === "focus") timer.mode = "short";
+        timer.extra = 0; timer.remaining = modeLen();
+        saveTimer(); setRingInstant();
+        _start();
+        toast("Break started · " + (timer.mode === "long" ? longLen() + " min" : brk(breakLen())));
+      });
+      $("endNew").addEventListener("click", function () {
+        closeEnd();
+        if (timer.mode !== "focus") { timer.mode = "focus"; timer.extra = 0; timer.remaining = focusLen() * 60; saveTimer(); setRingInstant(); }
+        window.openFocusChooser({ zen: isZen() });
+      });
+      $("endLater").addEventListener("click", closeEnd);
+      endSheet.addEventListener("click", function (e) { if (e.target === endSheet) closeEnd(); });
+
+      // ================= Rotating quotes (every 10 s while focusing) =================
+      var qIdx = 0;
+      try { var sv = localStorage.getItem(QK); qIdx = sv !== null && isFinite(+sv) ? +sv % QUOTES.length : Math.floor(Math.random() * QUOTES.length); } catch (e) { qIdx = 0; }
+      var qOn = false, qT = null, qEls = $("zenQuote").querySelectorAll(".zq"), qCur = 0;
+      function saveQ() { try { localStorage.setItem(QK, String(qIdx)); } catch (e) {} }
+      function setQuotes(on) {
+        if (on === qOn) return;
+        qOn = on;
+        document.body.classList.toggle("zq-on", on);
+        clearInterval(qT); qT = null;
+        if (on) {
+          qIdx = (qIdx + 1) % QUOTES.length; saveQ();
+          qEls[1 - qCur].classList.remove("on", "leave"); qEls[1 - qCur].textContent = "";
+          var el0 = qEls[qCur]; el0.classList.remove("on", "leave"); el0.textContent = QUOTES[qIdx];
+          void el0.offsetWidth; el0.classList.add("on");
+          qT = setInterval(nextQuote, 10000);
+        }
+      }
+      function nextQuote() {
+        if (document.hidden) return;
+        qIdx = (qIdx + 1) % QUOTES.length; saveQ();
+        var out = qEls[qCur], inn = qEls[1 - qCur];
+        inn.classList.remove("leave", "on"); inn.textContent = QUOTES[qIdx];
+        out.classList.remove("on"); out.classList.add("leave");
+        void inn.offsetWidth; inn.classList.add("on");
+        setTimeout(function () { out.classList.remove("leave"); }, 1000);
+        qCur = 1 - qCur;
+      }
+      window.__focusQuotes = { count: QUOTES.length, next: nextQuote, current: function () { return QUOTES[qIdx]; } };
+
+      // ================= UI layer: waiting state, face size, header button =================
+      function paintWait() {
+        var r = timer.range || { startAt: timer.waitUntil, endAt: timer.waitUntil };
+        var left = Math.max(0, Math.ceil((timer.waitUntil - Date.now()) / 1000)), face = fmt(left);
+        $("timerFace").textContent = face;
+        var mEl = $("timerMode"); mEl.textContent = "Starts in"; mEl.classList.remove("short", "long");
+        $("ringSub").textContent = clock(r.startAt) + " – " + clock(r.endAt) + " · " + durTxt((r.endAt - r.startAt) / 1000);
+        $("pomoEnds").textContent = "Focus starts at " + clock(r.startAt) + " and ends at " + clock(r.endAt);
+        $("timerStartIco").textContent = "✕"; $("timerStartTxt").textContent = "Cancel";
+        $("ringProg").style.strokeDashoffset = String(RING_C);
+        $("ringKnob").style.transform = "rotate(0deg)";
+        var ps = document.querySelectorAll("#presetBar .pp-btn"); for (var i = 0; i < ps.length; i++) ps[i].disabled = true;
+        var chip = $("timerChip"); chip.hidden = currentTab === "timer"; chip.textContent = "🕒 Focus in " + face;
+        document.title = "🕒 " + face + " · Focus starts soon · Study Tracker";
+        $("ziMode").textContent = "Waiting to start";
+        $("ziEnds").textContent = "Starts " + clock(r.startAt) + " · ends " + clock(r.endAt);
+        $("zsNext").textContent = "Then: focus until " + clock(r.endAt);
+      }
+      function paintCta() {
+        var b = $("focusCta"), t = $("focusCtaT"), s = $("focusCtaS");
+        if (timer.waitUntil) { t.textContent = "Focus starts at " + clock(timer.waitUntil); s.textContent = fmt(Math.max(0, Math.ceil((timer.waitUntil - Date.now()) / 1000))) + " to go · tap to open"; }
+        else if (timer.running) { t.textContent = (timer.mode === "focus" ? "Focusing · " : "Break · ") + fmt(timer.remaining) + " left"; s.textContent = "Tap to open focus mode"; }
+        else if (isPaused()) { t.textContent = "Paused · " + fmt(timer.remaining) + " left"; s.textContent = "Tap to open focus mode and resume"; }
+        else if (timer.mode !== "focus") { t.textContent = "Focus mode · break ready"; s.textContent = "Tap to open your break timer"; }
+        else { t.textContent = "Focus mode"; s.textContent = "Choose minutes or a time range"; }
+        b.classList.toggle("live", !!(timer.running || timer.waitUntil));
+      }
+      var _ui = timerUI;
+      timerUI = function () {
+        _ui();
+        var waiting = !!timer.waitUntil;
+        if (waiting) paintWait();
+        $("ringWrap").classList.toggle("waiting", waiting);
+        var face = $("timerFace");
+        face.classList.toggle("hms", face.textContent.length > 5);
+        setQuotes((timer.running && timer.mode === "focus") || waiting);
+        paintCta();
+      };
+
+      // Runs once, after the saved timer has been loaded.
+      window.focusUpgradeInit = function () {
+        if (timer.waitUntil) {
+          var r = timer.range, now = Date.now();
+          if (!r || timer.preset !== "range") timer.waitUntil = 0;
+          else if (now >= r.endAt) { cancelWait(true); toast("Your scheduled focus time has passed"); }
+          else if (now >= r.startAt) beginRange();
+          else runWait();
+          saveTimer();
+        }
+        setRingInstant();
+      };
+    })();
+
     // ---------- initialize app ----------
     buildSubjectPanel();
     updateCountdowns();
@@ -5479,6 +6179,7 @@
     buildLogTargets();
     updateGoalUI();
     setRingInstant();
+    if (window.focusUpgradeInit) window.focusUpgradeInit();
     setHeaderHeight();
     setInterval(onClockTick, 30000);
     loadData(false);
