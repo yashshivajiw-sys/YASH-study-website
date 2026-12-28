@@ -1918,6 +1918,164 @@
     .slot.hl { animation: slotHl 1.6s ease; }
     @keyframes slotHl { 0%,100% { box-shadow: none; } 20%,60% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 45%, transparent); } }
   </style>
+  <style id="v11-focus-polish">
+    /* ===== v11: laptop focus view, chapter parts (2/4) with highlight, motion polish ===== */
+    :root { --ez: cubic-bezier(.2,.8,.2,1); --ez-spring: cubic-bezier(.3,1.35,.5,1); --t1: .15s; --t2: .25s; --t3: .4s; }
+
+    /* --- Chapter part chip --- */
+    .slot-topic .st-text { transition: color var(--t2) ease; }
+    .ch-chip { position: relative; display: inline-flex; align-items: center; justify-content: center; vertical-align: 1px; height: 22px; min-width: 34px; padding: 0 8px; margin-left: 2px;
+      border-radius: 99px; border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--border)); background: color-mix(in srgb, var(--primary) 9%, var(--surface));
+      color: var(--primary-text, var(--primary)); font: inherit; font-size: 12px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: .2px; white-space: nowrap; cursor: pointer;
+      text-decoration: none; transition: background var(--t2) ease, color var(--t2) ease, border-color var(--t2) ease, box-shadow var(--t2) ease, transform var(--t1) ease; }
+    .ch-chip::before { content: ""; position: absolute; inset: -9px -4px; }
+    .ch-chip:hover { background: color-mix(in srgb, var(--primary) 18%, var(--surface)); box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 20%, transparent); }
+    .ch-chip:active { transform: scale(.92); }
+    .slot-topic.completed .ch-chip { opacity: .75; }
+    .slot.chap-hl .ch-chip { background: var(--grad); color: #fff; border-color: transparent; opacity: 1; }
+
+    .slot { transition: background .2s, opacity .3s ease, outline-color .3s ease, box-shadow .3s ease; outline: 2px solid transparent; outline-offset: -2px; }
+    body.chap-on .slot:not(.chap-hl) { opacity: .45; }
+    body.chap-on .slot:not(.chap-hl):hover, body.chap-on .slot:not(.chap-hl):focus-within { opacity: .9; }
+    .slot.chap-hl { outline-color: color-mix(in srgb, var(--primary) 55%, transparent); }
+    .slot.chap-cur { outline: 3px solid var(--primary); animation: chapPulse 1.1s var(--ez) 1; }
+    @keyframes chapPulse { 0% { background-color: color-mix(in srgb, var(--primary) 18%, transparent); } 100% { background-color: transparent; } }
+
+    .chap-bar { position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + 66px + env(safe-area-inset-bottom)); z-index: 205; display: flex; align-items: center; gap: 6px; padding: 6px; max-width: calc(100% - 24px);
+      border-radius: 18px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 92%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(15,23,42,.18); opacity: 0; transform: translate(-50%, 18px) scale(.97); pointer-events: none; transition: opacity var(--t2) ease, transform var(--t3) var(--ez-spring); }
+    .chap-bar.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    .cb-btn, .cb-x { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font: inherit; font-size: 20px; font-weight: 800; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: background var(--t2) ease, transform var(--t1) ease, color var(--t2) ease; }
+    .cb-x { width: 34px; height: 34px; font-size: 13px; border-radius: 50%; color: var(--text-muted); margin-left: 2px; }
+    .cb-btn:hover { background: color-mix(in srgb, var(--primary) 12%, var(--surface-alt)); color: var(--primary-text, var(--primary)); }
+    .cb-x:hover { color: var(--text); }
+    .cb-btn:active, .cb-x:active { transform: scale(.92); }
+    .cb-mid { min-width: 0; padding: 0 6px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .cb-t { font-size: 13.5px; font-weight: 800; max-width: 52vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cb-s { font-size: 11.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    body.chap-on .toast { bottom: calc(var(--tabbar-h) + 130px + env(safe-area-inset-bottom)); }
+    body.desk .chap-bar { bottom: 28px; left: calc(50% + var(--side-w) / 2); padding: 7px; }
+    body.desk .cb-t { max-width: 420px; font-size: 14px; }
+    body.desk.chap-on .toast { bottom: 100px; }
+    body.zen .chap-bar { display: none; }
+
+    /* --- Focus view (all sizes) --- */
+    .zen-info, .zen-stats, .zen-bar, .zen-tools { display: none; }
+    body.zen #viewTimer > .pomo, body.zen .pomo { position: fixed !important; inset: 0 !important; top: 0 !important; z-index: 300; grid-row: auto !important; overflow-y: auto; }
+    /* a finished slide-in animation can leave a transform on the timer view, which would trap the fixed focus view inside it */
+    body.zen #viewTimer { animation: none !important; transform: none !important; filter: none !important; }
+    body.zen #viewTimer > .pomo { transform: none !important; animation: zenFade .45s var(--ez) both !important; }
+    @keyframes zenFade { from { opacity: 0; } to { opacity: 1; } }
+    body.zen .zen-bar { display: block; position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 311; background: color-mix(in srgb, var(--primary) 12%, transparent); }
+    body.zen .zen-bar i { display: block; height: 100%; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1s linear; }
+    body.zen .zen-tools { display: flex; align-items: center; gap: 8px; position: fixed; top: calc(14px + env(safe-area-inset-top)); right: 14px; z-index: 310; animation: riseIn .45s var(--ez) .1s both; }
+    body.zen .zen-tools .zen-exit { display: inline-flex; align-items: center; gap: 8px; position: static; transform: none; min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 85%, transparent); color: var(--text); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: background var(--t2) ease, box-shadow var(--t2) ease; }
+    .zen-exit kbd, .zen-fs { font: inherit; }
+    .zen-exit kbd { display: none; padding: 0 6px; border-radius: 6px; border: 1px solid var(--border); font-size: 11px; line-height: 18px; color: var(--text-muted); }
+    .zen-fs { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 85%, transparent); color: var(--text); display: grid; place-items: center; cursor: pointer; transition: background var(--t2) ease, transform var(--t1) ease; }
+    .zen-fs svg { width: 18px; height: 18px; }
+    body.is-fs .zen-fs { background: color-mix(in srgb, var(--primary) 14%, var(--surface)); color: var(--primary-text, var(--primary)); }
+    .zen-fs:hover, body.zen .zen-tools .zen-exit:hover { background: var(--surface); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+    .zen-fs:active { transform: scale(.92); }
+    body.zen .pomo-keys .k-esc { display: inline; }
+    .pomo-keys .k-esc { display: none; }
+    .pomo-keys em { font-style: normal; }
+    body.zen .pomo-keys .k-f { font-size: 0; }
+    body.zen .pomo-keys .k-f::after { content: "full screen"; font-size: 12px; }
+
+    body.zen .zen-info { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; animation: riseIn .5s var(--ez) .05s both; }
+    .zi-mode { display: inline-block; align-self: center; padding: 4px 10px; border-radius: 99px; background: var(--grad); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
+    .zi-mode.m-short { background: var(--success); }
+    .zi-mode.m-long { background: #8a6fd1; }
+    .zi-k { display: none; font-size: 11px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--text-muted); margin-top: 10px; }
+    .zi-topic { font-size: 17px; font-weight: 800; line-height: 1.3; color: var(--text); text-wrap: balance; }
+    .zi-slot { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+    .zi-slot:empty, .zi-ends:empty { display: none; }
+    .zi-ends { font-size: 13px; font-weight: 800; color: var(--primary-text, var(--primary)); font-variant-numeric: tabular-nums; }
+    body.zen .zi-mode, body.zen .pomo-ends { display: none; }
+    body.zen .pomo-task { display: none; }
+
+    body.zen .zen-stats { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 360px; margin: 0 auto; animation: riseIn .5s var(--ez) .12s both; }
+    .zs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .zs { padding: 10px; border-radius: 14px; background: color-mix(in srgb, var(--surface) 75%, transparent); border: 1px solid var(--border); text-align: center; }
+    .zs b { display: block; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--primary-text, var(--primary)); }
+    .zs span { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .zs-goal { padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--surface) 75%, transparent); border: 1px solid var(--border); }
+    .zs-goal-t { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; }
+    .zs-goal-t b { color: var(--text); font-variant-numeric: tabular-nums; }
+    .zs-track { height: 8px; border-radius: 99px; background: var(--surface-alt); overflow: hidden; }
+    .zs-track i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--grad); transition: width .6s var(--ez); }
+    .zs-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 75%, transparent); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: background var(--t2) ease; }
+    .zs-toggle i { position: relative; width: 38px; height: 22px; border-radius: 99px; background: var(--border); transition: background var(--t2) ease; flex: 0 0 auto; }
+    .zs-toggle i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); transition: transform .3s var(--ez-spring); }
+    .zs-toggle.on i { background: var(--primary); }
+    .zs-toggle.on i::after { transform: translateX(16px); }
+    .zs-toggle:hover { background: var(--surface); }
+    .zs-next { font-size: 12px; font-weight: 700; color: var(--text-muted); text-align: center; }
+    body.zen .pomo-quick { display: flex !important; justify-content: center; }
+    body.zen .pomo-quick .pq { min-height: 40px; padding: 0 14px; }
+
+    /* Phones / small screens in focus mode: compact stats row */
+    @media (max-width: 1023px) {
+      body.zen .zen-tools { left: 0; right: 0; justify-content: center; pointer-events: none; }
+      body.zen .zen-tools > * { pointer-events: auto; }
+      body.zen .pomo-body { padding-top: calc(70px + env(safe-area-inset-top)) !important; }
+      body.zen .zen-stats .zs-goal, body.zen .zen-stats .zs-next { display: none; }
+    }
+
+    /* Laptop / desktop focus view: three columns — what you study | timer | today */
+    @media (min-width: 1024px) {
+      body.zen .zen-exit kbd { display: inline-block; }
+      body.zen .pomo-body { width: 100%; max-width: 1280px !important; display: grid !important; grid-template-columns: minmax(230px, 1fr) auto minmax(230px, 1fr); grid-template-rows: repeat(6, auto);
+        column-gap: clamp(32px, 5vw, 88px); row-gap: 16px; align-items: center; justify-items: center; padding: 40px 56px !important; margin: auto; }
+      body.zen .zen-info { grid-column: 1; grid-row: 1 / 7; align-self: center; justify-self: stretch; align-items: flex-start; text-align: left; gap: 6px; }
+      body.zen .zi-mode { display: inline-block; align-self: flex-start; }
+      body.zen .zi-k { display: block; }
+      body.zen .zi-topic { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.3px; }
+      body.zen .zi-slot { font-size: 14px; }
+      body.zen .zi-ends { font-size: 15px; margin-top: 8px; }
+      body.zen .zen-stats { grid-column: 3; grid-row: 1 / 7; align-self: center; justify-self: stretch; max-width: 320px; margin: 0 0 0 auto; gap: 12px; }
+      body.zen .zs-goal, body.zen .zs-next { display: block; }
+      body.zen .zs b { font-size: 26px; }
+      html body.zen .ring-wrap { grid-column: 2; grid-row: 1; width: min(58vh, 520px) !important; margin: 0; }
+      html body.zen .ring-center .timer-face { font-size: min(12vh, 108px) !important; letter-spacing: -2px; }
+      body.zen .pomo-ctrls { grid-column: 2; grid-row: 2; gap: 28px; }
+      body.zen .pomo-keys { grid-column: 2; grid-row: 3; display: flex !important; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: 12px; font-weight: 700; color: var(--text-muted); margin: 0; }
+      body.zen .pomo-keys kbd { display: inline-block; min-width: 22px; padding: 0 6px; margin-right: 4px; border-radius: 6px; border: 1px solid var(--border); border-bottom-width: 2px; background: var(--surface); font: inherit; font-size: 11px; font-weight: 800; line-height: 20px; text-align: center; color: var(--text); }
+      body.zen .pomo-quick { grid-column: 2; grid-row: 4; }
+      body.zen .q-ask { grid-column: 2; grid-row: 5; max-width: 460px; }
+      body.zen .pomo-main { min-width: 210px; height: 70px; font-size: 20px; }
+      body.zen .pomo-side { width: 60px; height: 60px; }
+      body.zen.zen-run .zen-info, body.zen.zen-run .zen-stats { opacity: .82; transition: opacity .6s ease; }
+      body.zen.zen-run .zen-info:hover, body.zen.zen-run .zen-stats:hover { opacity: 1; }
+    }
+    @media (min-width: 1024px) and (max-height: 700px) {
+      html body.zen .ring-wrap { width: min(52vh, 440px) !important; }
+      body.zen .pomo-body { row-gap: 10px; padding: 28px 48px !important; }
+    }
+
+    /* --- Laptop motion & finish (desktop widths) --- */
+    :where(button, a, select, summary, .tab):focus-visible { outline: 2px solid color-mix(in srgb, var(--primary) 70%, transparent); outline-offset: 2px; }
+    @media (min-width: 1024px) {
+      body.desk { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+      body.desk .view.enter-r, body.desk .view.enter-l { animation: viewInUp .38s var(--ez) both; }
+      body.desk .day-card, body.desk .day-card.reveal { transition: opacity .5s ease, transform .55s var(--ez), box-shadow .3s ease, border-color .3s ease; }
+      body.desk .day-card:hover { box-shadow: 0 14px 34px rgba(15,23,42,.08); border-color: color-mix(in srgb, var(--primary) 18%, var(--border)); }
+      body.desk .slot { transition: background .25s ease, opacity .3s ease, outline-color .3s ease, box-shadow .3s ease; }
+      body.desk .tick-btn:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent); }
+      body.desk .mode-btn:not(.on):hover { color: var(--text); }
+      body.desk .note-link, body.desk .focus-link { transition: color var(--t2) ease, background var(--t2) ease, opacity var(--t2) ease; }
+      body.desk .pomo-side, body.desk .pomo-main, body.desk .pq, body.desk .pp-btn, body.desk .filter-btn, body.desk .icon-btn, body.desk .q-add, body.desk .q-step {
+        transition: transform var(--t1) ease, background-color var(--t2) ease, color var(--t2) ease, border-color var(--t2) ease, box-shadow var(--t2) ease, filter var(--t2) ease; }
+      body.desk .slot-topic { text-wrap: pretty; }
+    }
+    @keyframes viewInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.zen #viewTimer > .pomo, .slot.chap-cur, body.zen .zen-info, body.zen .zen-stats, body.zen .zen-tools, body.desk .view.enter-r, body.desk .view.enter-l { animation: none !important; }
+      .chap-bar, .ch-chip, .slot, .zs-track i, .zs-toggle i::after, body.zen .zen-bar i, .cb-btn { transition: none !important; }
+    }
+  </style>
 </head>
 <body>
   <script>
@@ -2033,10 +2191,18 @@
     <div class="panel pomo" id="pomoPanel">
       <div class="panel-body pomo-body">
         <div class="pomo-presets" id="presetBar" role="group" aria-label="Timer preset">
-          <button class="pp-btn" type="button" data-preset="25"><b>25</b><span>/ 5</span></button>
-          <button class="pp-btn" type="button" data-preset="50"><b>50</b><span>/ 10</span></button>
-          <button class="pp-btn" type="button" data-preset="90"><b>90</b><span>/ 15</span></button>
+          <button class="pp-btn" type="button" data-preset="25"><b>25</b><span>/ 1:30</span></button>
+          <button class="pp-btn" type="button" data-preset="50"><b>50</b><span>/ 1:30</span></button>
+          <button class="pp-btn" type="button" data-preset="90"><b>90</b><span>/ 1:30</span></button>
           <button class="pp-btn" type="button" data-preset="custom"><b>⚙</b><span id="customLbl">Custom</span></button>
+        </div>
+
+        <div class="zen-info" id="zenInfo" aria-live="polite">
+          <div class="zi-mode" id="ziMode">Focus</div>
+          <div class="zi-k">Now studying</div>
+          <div class="zi-topic" id="ziTopic">Today's study</div>
+          <div class="zi-slot" id="ziSlot"></div>
+          <div class="zi-ends" id="ziEnds"></div>
         </div>
 
         <div class="ring-wrap" id="ringWrap">
@@ -2083,7 +2249,17 @@
           <button class="pomo-side" id="timerSkip" type="button" aria-label="Skip to next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/></svg></button>
         </div>
 
-        <div class="pomo-keys" aria-hidden="true"><span><kbd>Space</kbd> start / pause</span><span><kbd>R</kbd> reset</span><span><kbd>S</kbd> skip</span><span><kbd>F</kbd> focus mode</span></div>
+        <div class="pomo-keys" aria-hidden="true"><span><kbd>Space</kbd> start / pause</span><span><kbd>R</kbd> reset</span><span><kbd>S</kbd> skip</span><span><kbd>+</kbd> 1 min</span><span><kbd>F</kbd> <em class="k-f">focus mode</em></span><span class="k-esc"><kbd>Esc</kbd> exit</span></div>
+
+        <div class="zen-stats" id="zenStats">
+          <div class="zs-grid">
+            <div class="zs"><b id="zsSess">0</b><span>sessions today</span></div>
+            <div class="zs"><b id="zsMin">0</b><span>min focused</span></div>
+          </div>
+          <div class="zs-goal"><div class="zs-goal-t"><span>Daily goal</span><b id="zsGoalPct">0%</b></div><div class="zs-track"><i id="zsGoalFill"></i></div></div>
+          <button class="zs-toggle" id="zsAuto" type="button" aria-pressed="false"><span>Auto-start breaks</span><i></i></button>
+          <div class="zs-next" id="zsNext"></div>
+        </div>
 
         <div class="pomo-quick">
           <button class="pq" type="button" data-add="1">+1 min</button>
@@ -2161,7 +2337,7 @@
       <div class="panel-head">
         <div>
           <div class="panel-title">Timer settings</div>
-          <div class="panel-sub" id="timerSub">25 min focus, 5 min break</div>
+          <div class="panel-sub" id="timerSub">25 min focus, 1 min 30 s break</div>
         </div>
       </div>
       <div class="panel-body">
@@ -2283,21 +2459,26 @@
       <div><kbd>1</kbd>–<kbd>4</kbd> Switch tab</div>
       <div><kbd>Space</kbd> Start / pause timer</div>
       <div><kbd>S</kbd> Skip · <kbd>R</kbd> Reset</div>
-      <div><kbd>F</kbd> Focus mode · <kbd>Esc</kbd> Exit</div>
+      <div><kbd>F</kbd> Focus mode / full screen · <kbd>Esc</kbd> Exit</div>
+      <div><kbd>←</kbd> <kbd>→</kbd> Step through a chapter</div>
       <div><kbd>T</kbd> Jump to today</div>
       <div><kbd>D</kbd> Dark / light</div>
     </div>
   </nav>
 
   <div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
-  <button class="zen-exit" id="zenExit" type="button">✕ Exit focus mode</button>
+  <div class="zen-bar" aria-hidden="true"><i id="zenBarFill"></i></div>
+  <div class="zen-tools">
+    <button class="zen-fs" id="zenFs" type="button" aria-label="Toggle full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="zen-exit" id="zenExit" type="button">✕ Exit focus mode <kbd>Esc</kbd></button>
+  </div>
   <div class="sheet-backdrop" id="customSheet">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="customTitle">
       <h3 id="customTitle">Custom timer</h3>
       <p class="sub">Set your own rhythm. Saved on this phone.</p>
       <div class="cs-grid" id="csGrid">
         <div class="cs-row" data-k="f" data-min="5" data-max="180" data-step="5"><span>Focus</span><button type="button" class="q-step" data-d="-1">−</button><b class="cs-val">30</b><em>min</em><button type="button" class="q-step" data-d="1">+</button></div>
-        <div class="cs-row" data-k="b" data-min="1" data-max="30" data-step="1"><span>Short break</span><button type="button" class="q-step" data-d="-1">−</button><b class="cs-val">5</b><em>min</em><button type="button" class="q-step" data-d="1">+</button></div>
+        <div class="cs-row" data-k="b" data-min="0.5" data-max="30" data-step="0.5"><span>Short break</span><button type="button" class="q-step" data-d="-1">−</button><b class="cs-val">1.5</b><em>min</em><button type="button" class="q-step" data-d="1">+</button></div>
         <div class="cs-row" data-k="l" data-min="5" data-max="60" data-step="5"><span>Long break</span><button type="button" class="q-step" data-d="-1">−</button><b class="cs-val">15</b><em>min</em><button type="button" class="q-step" data-d="1">+</button></div>
         <div class="cs-row" data-k="n" data-min="1" data-max="8" data-step="1"><span>Long break after</span><button type="button" class="q-step" data-d="-1">−</button><b class="cs-val">4</b><em>sessions</em><button type="button" class="q-step" data-d="1">+</button></div>
       </div>
@@ -2739,6 +2920,30 @@
       }
     }
 
+    // Chapter parts, shown as "Chapter 2/4". Display only: the plan data and saved progress are untouched.
+    var CHAP = {}, CHAP_LIST = {};
+    (function () {
+      var groups = {}, order = [];
+      for (var a = 0; a < STUDY_PLAN.length; a++) for (var b = 0; b < STUDY_PLAN[a].slots.length; b++) {
+        var sl = STUDY_PLAN[a].slots[b], m = /^(.*\S)\s+(\d+)$/.exec(sl.topic || "");
+        if (!m) continue;
+        if (!groups[m[1]]) { groups[m[1]] = []; order.push(m[1]); }
+        groups[m[1]].push(sl.id);
+      }
+      order.forEach(function (base, gi) {
+        var ids = groups[base];
+        if (ids.length < 2) return;
+        var key = "c" + gi;
+        CHAP_LIST[key] = { base: base, ids: ids };
+        for (var i = 0; i < ids.length; i++) CHAP[ids[i]] = { key: key, base: base, idx: i + 1, total: ids.length };
+      });
+    })();
+    function topicLabel(sl) {
+      if (!sl) return "";
+      var c = CHAP[sl.id];
+      return c ? c.base + " " + c.idx + "/" + c.total : sl.topic;
+    }
+
     // ---------- helpers ----------
     function el(tag, cls, text) {
       var e = document.createElement(tag);
@@ -3065,7 +3270,20 @@
       nowTag.hidden = true;
       meta.appendChild(nowTag);
       left.appendChild(meta);
-      left.appendChild(el("div", "slot-topic" + (checked ? " completed" : ""), s.topic));
+      var chp = CHAP[s.id];
+      if (chp) {
+        slot.setAttribute("data-chap", chp.key);
+        var tdiv = el("div", "slot-topic" + (checked ? " completed" : ""));
+        tdiv.appendChild(el("span", "st-text", chp.base));
+        var chip = el("button", "ch-chip", chp.idx + "/" + chp.total);
+        chip.type = "button";
+        chip.setAttribute("data-chap", chp.key);
+        chip.setAttribute("aria-label", "Part " + chp.idx + " of " + chp.total + ". Show all " + chp.total + " slots of " + chp.base);
+        chip.title = "Show all " + chp.total + " slots of this chapter";
+        tdiv.appendChild(document.createTextNode(" "));
+        tdiv.appendChild(chip);
+        left.appendChild(tdiv);
+      } else left.appendChild(el("div", "slot-topic" + (checked ? " completed" : ""), s.topic));
       top.appendChild(left);
       var tick = el("button", "tick-btn" + (checked ? " checked" : ""), checked ? "✓" : "");
       tick.type = "button";
@@ -3127,7 +3345,7 @@
 
       var extra = el("div", "slot-extra");
       var fBtn = el("button", "focus-link", "▶ Focus");
-      fBtn.type = "button"; fBtn.setAttribute("data-id", s.id); fBtn.setAttribute("aria-label", "Start a focus session on " + s.topic);
+      fBtn.type = "button"; fBtn.setAttribute("data-id", s.id); fBtn.setAttribute("aria-label", "Start a focus session on " + topicLabel(s));
       extra.appendChild(fBtn);
       var noteBtn = el("button", "note-link", notes[s.id] ? "Edit note" : "Note");
       noteBtn.type = "button";
@@ -3248,6 +3466,7 @@
       updateOverallProgress();
       updateNowUI();
       watchToday();
+      chapApply();
     }
 
     var revealObs = null;
@@ -3314,6 +3533,7 @@
       queueSlot(slotId, pct);
       updateOverallProgress();
       updateSlotUI(slotId, pct);
+      if (chapKey) chapApply();
       chartDirty = true;
     }
 
@@ -3584,10 +3804,11 @@
 
     // ---------- focus timer (Pomodoro) ----------
     var TK2 = "ft05_timer_v1";
-    var PRESETS = { "25": { f: 25, b: 5, l: 15, n: 4 }, "50": { f: 50, b: 10, l: 20, n: 3 }, "90": { f: 90, b: 15, l: 30, n: 2 } };
+    // Short break after every focus session: 1 min 30 s (1.5 min). Long breaks unchanged.
+    var PRESETS = { "25": { f: 25, b: 1.5, l: 15, n: 4 }, "50": { f: 50, b: 1.5, l: 20, n: 3 }, "90": { f: 90, b: 1.5, l: 30, n: 2 } };
     var RING_C = 603.19;
     var timer = {
-      preset: "25", custom: { f: 30, b: 5, l: 15, n: 4 }, mode: "focus", remaining: 25 * 60, running: false, endAt: 0,
+      preset: "25", custom: { f: 30, b: 1.5, l: 15, n: 4 }, mode: "focus", remaining: 25 * 60, running: false, endAt: 0,
       cycle: 0, distractions: 0, extra: 0, autoBreak: true, autoFocus: false, wake: true, vibe: true,
       sound: "bell", noise: "off", vol: 40, goal: 180, interval: null
     };
@@ -3615,6 +3836,15 @@
       if (timer.mode === "break") timer.mode = "short";
     }
 
+    // "1 min 30 s", "5 min", "45 s"
+    function brk(min) {
+      var sec = Math.round(min * 60), m = Math.floor(sec / 60), r = sec % 60;
+      return r ? (m ? m + " min " : "") + r + " s" : m + " min";
+    }
+    function brkShort(min) {
+      var sec = Math.round(min * 60), r = sec % 60;
+      return r ? Math.floor(sec / 60) + ":" + String(r).padStart(2, "0") : String(sec / 60);
+    }
     function fmt(sec) {
       sec = Math.max(0, sec);
       var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
@@ -3664,8 +3894,8 @@
       document.getElementById("timerStartTxt").textContent = timer.running ? "Pause" : (timer.remaining < len ? "Resume" : (isBreak() ? "Start break" : "Start focus"));
 
       var c = cfg();
-      document.getElementById("timerSub").textContent = c.f + " min focus · " + c.b + " min break · " + c.l + " min long break every " + c.n;
-      if (timer.preset === "custom") document.getElementById("customLbl").textContent = c.f + " / " + c.b;
+      document.getElementById("timerSub").textContent = c.f + " min focus · " + brk(c.b) + " break · " + c.l + " min long break every " + c.n;
+      if (timer.preset === "custom") document.getElementById("customLbl").textContent = c.f + " / " + brkShort(c.b);
       var presetBtns = document.querySelectorAll("#presetBar .pp-btn");
       for (var i = 0; i < presetBtns.length; i++) {
         presetBtns[i].classList.toggle("active", presetBtns[i].getAttribute("data-preset") === timer.preset);
@@ -3682,16 +3912,18 @@
       chip.innerHTML = "";
       if (timer.running) chip.appendChild(el("span", "tc-dot"));
       chip.appendChild(document.createTextNode((timer.mode === "focus" ? "Focus " : "Break ") + face + (timer.running ? "" : " (paused)")));
-      document.title = timer.running ? face + " · " + modeName(timer.mode) : "FT-05 and AIATS-04 Study Tracker";
+      document.title = timer.running ? "▶ " + face + " · " + modeName(timer.mode) + " · Study Tracker"
+        : (active ? "⏸ " + face + " · Paused · Study Tracker" : "FT-05 and AIATS-04 Study Tracker");
 
       var task = document.getElementById("pomoTask");
       if (timer.mode === "focus") {
         var t = logTargetSlot();
         if (t.log && t.slot && SLOT_INFO[t.slot]) {
           var sl = SLOT_INFO[t.slot].slot;
-          task.textContent = (getMode(t.slot) === "questions" ? "✍ " : "🎥 ") + sl.topic;
+          task.textContent = (getMode(t.slot) === "questions" ? "✍ " : "🎥 ") + topicLabel(sl);
         } else task.textContent = "";
       } else task.textContent = timer.mode === "long" ? "Walk around, stretch, rest your eyes 👀" : "Stand up, stretch, look far away for 20 seconds";
+      zenUI(p, len);
     }
 
     function setRingInstant() {
@@ -3776,15 +4008,66 @@
     }
 
     // ---- engine ----
+    // Ticker: every tick reads the clock against endAt, so nothing drifts. Ticks land just after each
+    // whole second of the countdown; a one-shot timeout fires right at the end; a tiny worker keeps
+    // ticking while the tab is in the background (browsers slow page timers there).
+    var endTO = null, tickWorker = null, workerFailed = false;
+    function stopTicker() {
+      clearTimeout(timer.interval); clearInterval(timer.interval); timer.interval = null;
+      clearTimeout(endTO); endTO = null;
+      if (tickWorker) { try { tickWorker.postMessage("stop"); } catch (e) {} }
+    }
+    function tickLoop() {
+      var ms = (timer.endAt - Date.now()) % 1000;
+      if (ms <= 0) ms += 1000;
+      timer.interval = setTimeout(function () {
+        timer.interval = null;
+        timerTick();
+        if (timer.running && timer.interval === null) tickLoop();
+      }, ms + 20);
+    }
+    function startTicker() {
+      stopTicker();
+      tickLoop();
+      endTO = setTimeout(function () { endTO = null; timerTick(); }, Math.max(0, timer.endAt - Date.now()) + 40);
+      if (!tickWorker && !workerFailed) {
+        try {
+          var src = "var t=null;onmessage=function(e){clearInterval(t);t=null;if(e.data==='start')t=setInterval(function(){postMessage(1)},1000);};";
+          tickWorker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+          tickWorker.onmessage = function () { if (document.hidden && timer.running) timerTick(); };
+          tickWorker.onerror = function () { workerFailed = true; tickWorker = null; };
+        } catch (e) { workerFailed = true; tickWorker = null; }
+      }
+      if (tickWorker) { try { tickWorker.postMessage("start"); } catch (e) {} }
+    }
     function runFrom(endAt) {
       timer.endAt = endAt;
       timer.running = true;
-      clearInterval(timer.interval);
-      timer.interval = setInterval(timerTick, 1000);
+      startTicker();
       requestWakeLock();
+    }
+
+    // Desktop notification at the end of a phase (only if the user allowed it; asked once, on first start).
+    function askNotify() {
+      try {
+        if ("Notification" in window && Notification.permission === "default" && Notification.requestPermission) {
+          var r = Notification.requestPermission();
+          if (r && r.catch) r.catch(function () {});
+        }
+      } catch (e) {}
+    }
+    function notifyEnd(finishedFocus, msg) {
+      try {
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        if (!document.hidden && document.hasFocus && document.hasFocus()) return;
+        var n = new Notification(finishedFocus ? "Focus session done ✓" : "Break over", { body: msg, tag: "ft05-timer", silent: true });
+        n.onclick = function () { try { window.focus(); n.close(); } catch (e) {} };
+        setTimeout(function () { try { n.close(); } catch (e) {} }, 15000);
+      } catch (e) {}
     }
     function timerStart() {
       unlockAudio();
+      askNotify();
       if (timer.remaining <= 0) { timer.extra = 0; timer.remaining = modeLen(); }
       if (timer.mode === "focus" && timer.remaining >= phaseLen()) timer.distractions = 0;
       runFrom(Date.now() + timer.remaining * 1000);
@@ -3795,7 +4078,7 @@
     function timerPause() {
       timer.remaining = Math.max(0, Math.ceil((timer.endAt - Date.now()) / 1000));
       timer.running = false;
-      clearInterval(timer.interval);
+      stopTicker();
       releaseWakeLock();
       saveTimer(); syncNoise(); timerUI();
     }
@@ -3818,7 +4101,7 @@
     function timerSkip() {
       var wasRunning = timer.running;
       if (wasRunning) timer.remaining = Math.max(0, Math.ceil((timer.endAt - Date.now()) / 1000));
-      clearInterval(timer.interval); timer.running = false;
+      stopTicker(); timer.running = false;
       if (timer.mode === "focus") {
         var done = logPartialFocus();
         timer.cycle++;
@@ -3836,7 +4119,7 @@
       saveTimer(); syncNoise(); setRingInstant();
     }
     function addMinutes(m) {
-      if (timer.running) timer.endAt += m * 60000;
+      if (timer.running) { timer.endAt += m * 60000; startTicker(); }
       timer.remaining += m * 60;
       timer.extra = (timer.extra || 0) + m * 60;
       haptic(6);
@@ -3854,7 +4137,7 @@
     // quiet = catching up after the phone was asleep / page closed
     function timerComplete(quiet) {
       var endedAt = timer.endAt;
-      clearInterval(timer.interval);
+      stopTicker();
       timer.running = false;
       var msg, logged = false, finishedFocus = timer.mode === "focus";
       if (finishedFocus) {
@@ -3862,7 +4145,7 @@
         logged = logStudy(fm, endedAt);
         timer.cycle++;
         timer.mode = timer.cycle % cfg().n === 0 ? "long" : "short";
-        msg = "Focus done" + (logged ? " · " + fm + " min logged" : "") + ". " + (timer.mode === "long" ? "Long break: " + longLen() : "Break: " + breakLen()) + " min.";
+        msg = "Focus done" + (logged ? " · " + fm + " min logged" : "") + ". " + (timer.mode === "long" ? "Long break: " + longLen() + " min." : "Break: " + brk(breakLen()) + ".");
       } else {
         timer.mode = "focus";
         msg = "Break over. Back to focus! 💪";
@@ -3877,6 +4160,7 @@
         beep();
         if (timer.vibe && navigator.vibrate) { try { navigator.vibrate([280, 120, 280, 120, 420]); } catch (e) {} }
         toast(msg);
+        notifyEnd(finishedFocus, msg);
         if (finishedFocus) askQuestions();
       }
       saveTimer(); syncNoise(); setRingInstant();
@@ -3896,7 +4180,7 @@
       if (!t.log || !t.slot || !SLOT_INFO[t.slot] || getMode(t.slot) !== "questions") return;
       var box = document.getElementById("qAsk");
       box.setAttribute("data-slot", t.slot);
-      document.getElementById("qAskSlot").textContent = SLOT_INFO[t.slot].slot.topic;
+      document.getElementById("qAskSlot").textContent = topicLabel(SLOT_INFO[t.slot].slot);
       box.hidden = false;
     }
 
@@ -3918,7 +4202,7 @@
       todays.slice(0, 12).forEach(function (l) {
         var row = el("div", "sess");
         row.appendChild(el("span", "s-time", l.at ? clock(l.at) : "Earlier"));
-        var what = l.slot_id && SLOT_INFO[l.slot_id] ? SLOT_INFO[l.slot_id].slot.topic : "Today's total";
+        var what = l.slot_id && SLOT_INFO[l.slot_id] ? topicLabel(SLOT_INFO[l.slot_id].slot) : "Today's total";
         var icon = l.kind === "questions" ? "✍ " : l.kind === "lecture" ? "🎥 " : "";
         row.appendChild(el("span", "s-what", icon + what + (l.distractions ? " · 😵" + l.distractions : "")));
         row.appendChild(el("span", "s-min", l.minutes + "m"));
@@ -3962,7 +4246,7 @@
       var day = dayByISO(getTodayISO());
       var opts = [];
       if (day) opts.push(["auto", "Current slot (auto)"]);
-      if (day) for (var i = 0; i < day.slots.length; i++) opts.push([day.slots[i].id, day.slots[i].label + ": " + day.slots[i].topic]);
+      if (day) for (var i = 0; i < day.slots.length; i++) opts.push([day.slots[i].id, day.slots[i].label + ": " + topicLabel(day.slots[i])]);
       opts.push(["day", "Today's total only"]);
       opts.push(["none", "Don't log"]);
       var found = false;
@@ -3982,7 +4266,7 @@
       if (!t.log) hint.textContent = "Minutes won't be counted.";
       else if (t.slot) {
         var info = SLOT_INFO[t.slot];
-        hint.textContent = "Logging to " + info.slot.label + " · " + info.slot.topic;
+        hint.textContent = "Logging to " + info.slot.label + " · " + topicLabel(info.slot);
       } else hint.textContent = "Logging to today's total.";
       if (typeof timerUI === "function" && document.getElementById("pomoTask")) timerUI();
     }
@@ -4038,10 +4322,10 @@
       var b = e.target.closest("[data-d]"); if (!b) return;
       var row = b.closest(".cs-row"), k = row.getAttribute("data-k");
       var step = +row.getAttribute("data-step"), mn = +row.getAttribute("data-min"), mx = +row.getAttribute("data-max");
-      csDraft[k] = Math.max(mn, Math.min(mx, csDraft[k] + step * +b.getAttribute("data-d")));
+      csDraft[k] = Math.max(mn, Math.min(mx, Math.round((csDraft[k] + step * +b.getAttribute("data-d")) * 2) / 2));
       haptic(5); paintCustom(); bump(row.querySelector(".cs-val"));
     });
-    document.getElementById("csSave").addEventListener("click", function () { timer.custom = csDraft; closeCustom(); applyPreset("custom"); toast("Custom timer: " + csDraft.f + " / " + csDraft.b + " min"); });
+    document.getElementById("csSave").addEventListener("click", function () { timer.custom = csDraft; closeCustom(); applyPreset("custom"); toast("Custom timer: " + csDraft.f + " min / " + brk(csDraft.b)); });
     document.getElementById("csCancel").addEventListener("click", closeCustom);
     document.getElementById("customSheet").addEventListener("click", function (e) { if (e.target === this) closeCustom(); });
 
@@ -4061,17 +4345,66 @@
       this.hidden = true;
     });
     // focus mode
+    var fsManualExit = false;
+    function isZen() { return document.body.classList.contains("zen"); }
     function setZen(on) {
+      if (on === isZen()) return;
+      if (on) { document.activeElement && document.activeElement.blur && document.activeElement.blur(); window.scrollTo(0, 0); }
       document.body.classList.toggle("zen", on);
       try {
         if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {});
         if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
       } catch (e) {}
       haptic(10);
+      timerUI();
+    }
+    function toggleFullscreen() {
+      try {
+        if (document.fullscreenElement) { if (document.exitFullscreen) { fsManualExit = true; document.exitFullscreen().catch(function () { fsManualExit = false; }); } }
+        else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+      } catch (e) {}
     }
     document.getElementById("zenBtn").addEventListener("click", function () { if (currentTab !== "timer") showTab("timer"); setZen(true); });
     document.getElementById("zenExit").addEventListener("click", function () { setZen(false); });
-    document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && document.body.classList.contains("zen")) document.body.classList.remove("zen"); });
+    document.getElementById("zenFs").addEventListener("click", toggleFullscreen);
+    document.getElementById("zsAuto").addEventListener("click", function () { document.getElementById("swAutoBreak").click(); timerUI(); });
+    document.addEventListener("fullscreenchange", function () {
+      document.body.classList.toggle("is-fs", !!document.fullscreenElement);
+      if (fsManualExit) { fsManualExit = false; return; }
+      if (!document.fullscreenElement && isZen()) { document.body.classList.remove("zen"); timerUI(); }
+    });
+    // Focus view: chapter, end time, today's sessions and goal.
+    function zenUI(p, len) {
+      var bar = document.getElementById("zenBarFill");
+      if (!bar) return;
+      bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      document.body.classList.toggle("zen-run", timer.running);
+      if (!isZen()) return;
+      var mEl = document.getElementById("ziMode");
+      mEl.textContent = modeName(timer.mode) + (timer.running ? "" : (timer.remaining < len ? " · paused" : ""));
+      mEl.className = "zi-mode m-" + timer.mode;
+      var tEl = document.getElementById("ziTopic"), sEl = document.getElementById("ziSlot");
+      if (timer.mode === "focus") {
+        var t = logTargetSlot(), info = t.log && t.slot ? SLOT_INFO[t.slot] : null;
+        tEl.textContent = info ? topicLabel(info.slot) : (t.log ? "Today's study" : "Free focus");
+        sEl.textContent = info ? info.slot.label + " · " + info.slot.tag + " · " + (getMode(t.slot) === "questions" ? "✍ Questions" : "🎥 Lectures") : "";
+      } else {
+        tEl.textContent = timer.mode === "long" ? "Long break" : "Short break";
+        sEl.textContent = timer.mode === "long" ? "Walk around, stretch, rest your eyes" : "Stand up, stretch, look far away for 20 seconds";
+      }
+      document.getElementById("ziEnds").textContent = timer.running ? "Ends at " + clock(timer.endAt) : "";
+      var today = getTodayISO(), mins = minutesByDay[today] || 0, g = timer.goal || 180, sess = 0;
+      for (var i = 0; i < logEntries.length; i++) if (logEntries[i].day === today) sess++;
+      document.getElementById("zsSess").textContent = sess;
+      document.getElementById("zsMin").textContent = mins;
+      var gp = Math.min(100, Math.round(mins / g * 100));
+      document.getElementById("zsGoalPct").textContent = gp + "%";
+      document.getElementById("zsGoalFill").style.width = gp + "%";
+      var ab = document.getElementById("zsAuto");
+      ab.classList.toggle("on", !!timer.autoBreak); ab.setAttribute("aria-pressed", timer.autoBreak ? "true" : "false");
+      var nx = timer.mode === "focus" ? ((timer.cycle + 1) % cfg().n === 0 ? "Then: long break · " + longLen() + " min" : "Then: break · " + brk(breakLen())) : "Then: focus · " + focusLen() + " min";
+      document.getElementById("zsNext").textContent = nx;
+    }
     // settings
     function paintSettings() {
       document.getElementById("swAutoBreak").checked = !!timer.autoBreak;
@@ -4421,6 +4754,7 @@
       showHeaderFor(500);
       tabScroll[currentTab] = window.scrollY;
       currentTab = tab;
+      if (tab !== "plan" && chapKey) chapClear();
       var views = document.querySelectorAll(".view");
       for (var i = 0; i < views.length; i++) {
         var show = views[i].getAttribute("data-view") === tab;
@@ -4484,6 +4818,80 @@
       } else if (target.classList.contains("note-cancel")) {
         closeNote(id);
       }
+    });
+
+    // ---------- chapter highlight: click "2/4" to see every slot of that chapter ----------
+    var chapKey = null, chapPos = 0, chapBar = null;
+    function chapBuildBar() {
+      if (chapBar) return chapBar;
+      chapBar = el("div", "chap-bar");
+      chapBar.setAttribute("role", "region");
+      chapBar.setAttribute("aria-label", "Chapter slots");
+      chapBar.innerHTML = '<button type="button" class="cb-btn" data-cb="-1" aria-label="Previous slot">‹</button>' +
+        '<div class="cb-mid"><b class="cb-t"></b><span class="cb-s"></span></div>' +
+        '<button type="button" class="cb-btn" data-cb="1" aria-label="Next slot">›</button>' +
+        '<button type="button" class="cb-x" data-cb="x" aria-label="Clear highlight">✕</button>';
+      chapBar.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cb]"); if (!b) return;
+        var v = b.getAttribute("data-cb");
+        if (v === "x") chapClear(); else chapStep(+v);
+      });
+      document.body.appendChild(chapBar);
+      return chapBar;
+    }
+    function chapApply() {
+      var on = document.querySelectorAll(".slot.chap-hl, .slot.chap-cur");
+      for (var i = 0; i < on.length; i++) on[i].classList.remove("chap-hl", "chap-cur");
+      document.body.classList.toggle("chap-on", !!chapKey);
+      if (!chapKey || !CHAP_LIST[chapKey]) return;
+      var ids = CHAP_LIST[chapKey].ids, done = 0;
+      for (var j = 0; j < ids.length; j++) {
+        if (getSlotPct(ids[j]) === 100) done++;
+        var n = document.querySelector('.slot[data-slot-id="' + ids[j] + '"]');
+        if (n) { n.classList.add("chap-hl"); if (j === chapPos) n.classList.add("chap-cur"); }
+      }
+      var bar = chapBuildBar();
+      bar.querySelector(".cb-t").textContent = CHAP_LIST[chapKey].base;
+      bar.querySelector(".cb-s").textContent = ids.length + " slots · showing " + (chapPos + 1) + "/" + ids.length + " · " + done + " done";
+    }
+    function chapGo(pos, scroll) {
+      var ids = CHAP_LIST[chapKey].ids;
+      chapPos = (pos + ids.length) % ids.length;
+      if (currentTab !== "plan") showTab("plan");
+      var id = ids[chapPos];
+      if (!document.querySelector('.slot[data-slot-id="' + id + '"]') && currentFilter !== "all") setFilter("all");
+      chapApply();
+      var node = document.querySelector('.slot[data-slot-id="' + id + '"]');
+      if (node && scroll) {
+        var card = node.closest(".day-card");
+        if (card) card.classList.add("in");
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (typeof showHeaderFor === "function") showHeaderFor(600);
+        node.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center", inline: "center" });
+      }
+    }
+    function chapOpen(key, slotId) {
+      if (!CHAP_LIST[key]) return;
+      if (chapKey === key) { chapClear(); return; }
+      chapKey = key;
+      var pos = CHAP_LIST[key].ids.indexOf(slotId);
+      chapBuildBar();
+      requestAnimationFrame(function () { if (chapBar) chapBar.classList.add("show"); });
+      haptic(8);
+      chapGo(pos < 0 ? 0 : pos, pos < 0);
+    }
+    function chapStep(d) { if (chapKey) { haptic(6); chapGo(chapPos + d, true); } }
+    function chapClear() {
+      chapKey = null;
+      chapApply();
+      if (chapBar) chapBar.classList.remove("show");
+    }
+    daysContainer.addEventListener("click", function (e) {
+      var c = e.target.closest && e.target.closest(".ch-chip");
+      if (!c) return;
+      e.preventDefault();
+      var slot = c.closest(".slot");
+      chapOpen(c.getAttribute("data-chap"), slot ? slot.getAttribute("data-slot-id") : null);
     });
 
     daysContainer.addEventListener("input", function (e) {
@@ -4778,7 +5186,7 @@
         var sel = document.getElementById("logTarget");
         if (id && SLOT_INFO[id]) {
           var has = false; for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === id) has = true;
-          if (!has) { var o = document.createElement("option"); o.value = id; o.textContent = SLOT_INFO[id].slot.label + ": " + SLOT_INFO[id].slot.topic; sel.insertBefore(o, sel.lastElementChild ? sel.lastElementChild.previousElementSibling : null); }
+          if (!has) { var o = document.createElement("option"); o.value = id; o.textContent = SLOT_INFO[id].slot.label + ": " + topicLabel(SLOT_INFO[id].slot); sel.insertBefore(o, sel.lastElementChild ? sel.lastElementChild.previousElementSibling : null); }
           sel.value = id; sel.dispatchEvent(new Event("change", { bubbles: true }));
         }
         showTab("timer");
@@ -4801,7 +5209,7 @@
           heroId = hs.s.id;
           document.getElementById("thWhen").textContent = hs.kind === "now" ? "Now" : "Up next";
           document.getElementById("thSlot").textContent = hs.s.label;
-          document.getElementById("thTopic").textContent = hs.s.topic;
+          document.getElementById("thTopic").textContent = topicLabel(hs.s);
           var bd = document.getElementById("thBadge"); bd.hidden = false; bd.className = "badge " + hs.s.type; bd.textContent = hs.s.tag;
           var pc = getSlotPct(hs.s.id); document.getElementById("thPct").textContent = pc ? pc + "% done" : "Not started";
           live.classList.toggle("idle", hs.kind !== "now");
@@ -5018,13 +5426,17 @@
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
       if (document.querySelector(".sheet-backdrop.open, .modal-backdrop.open")) { if (e.key === "Escape") { var o = document.querySelectorAll(".sheet-backdrop.open, .modal-backdrop.open"); for (var i = 0; i < o.length; i++) o[i].classList.remove("open"); } return; }
       var k = e.key;
-      if (k >= "1" && k <= "4") { showTab(TAB_ORDER[+k - 1]); e.preventDefault(); return; }
       if (k === "Escape" && document.body.classList.contains("zen")) { setZen(false); return; }
+      if (k === "Escape" && chapKey) { chapClear(); return; }
+      if (chapKey && !isZen() && (k === "ArrowRight" || k === "ArrowLeft")) { e.preventDefault(); chapStep(k === "ArrowRight" ? 1 : -1); return; }
+      if (k >= "1" && k <= "4") { if (isZen()) return; showTab(TAB_ORDER[+k - 1]); e.preventDefault(); return; }
       var key = k.toLowerCase();
       if (k === " " && currentTab === "timer") { e.preventDefault(); if (timer.running) timerPause(); else timerStart(); return; }
       if (key === "s" && currentTab === "timer") { timerSkip(); return; }
       if (key === "r" && currentTab === "timer") { timerReset(); return; }
-      if (key === "f") { if (currentTab !== "timer") showTab("timer"); setZen(!document.body.classList.contains("zen")); return; }
+      if ((k === "+" || k === "=") && currentTab === "timer" && (timer.running || timer.remaining < phaseLen())) { addMinutes(1); return; }
+      if (key === "f") { if (isZen()) { toggleFullscreen(); return; } if (currentTab !== "timer") showTab("timer"); setZen(true); return; }
+      if (isZen()) return;
       if (key === "t") { if (currentTab !== "plan") showTab("plan"); setTimeout(function () { scrollToToday(true); }, 50); return; }
       if (key === "d") { document.getElementById("themeBtn").click(); return; }
     });
