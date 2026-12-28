@@ -1063,6 +1063,48 @@
     .mc-bar { width: 100%; background: var(--primary); border-radius: 6px 6px 0 0; }
     .mc-pct { color: var(--success); }
     .mc-val { color: var(--text); }
+
+    /* Study City + syllabus dashboard */
+    .city-scene { position:relative; min-height:360px; border-radius:18px; overflow:hidden; border:1px solid var(--border); background:linear-gradient(180deg,#bde7ee 0%,#e7f2df 56%,#b9d5aa 100%); isolation:isolate; }
+    body.dark .city-scene { background:linear-gradient(180deg,#17293b 0%,#233a42 58%,#263c34 100%); }
+    #cityCanvas { display:block; width:100%; height:360px; }
+    .city-empty { position:absolute; z-index:2; top:16px; left:50%; transform:translateX(-50%); padding:8px 13px; border-radius:99px; background:color-mix(in srgb,var(--surface) 88%,transparent); color:var(--text); font-size:12px; font-weight:750; text-align:center; white-space:nowrap; box-shadow:0 4px 14px #15283a20; }
+    .city-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:14px 0 8px; text-align:center; }
+    .city-stats b { display:block; font-size:19px; color:var(--primary-text,var(--primary)); font-variant-numeric:tabular-nums; }
+    .city-stats span { font-size:11px; font-weight:700; color:var(--text-muted); }
+    .city-legend { display:flex; flex-wrap:wrap; gap:7px; padding:7px 0 2px; }
+    .city-legend span { background:var(--surface-alt); border:1px solid var(--border); border-radius:99px; padding:5px 9px; font-size:11px; font-weight:750; color:var(--text-muted); }
+    .city-scene.city-pop #cityCanvas { animation:cityRise .8s cubic-bezier(.2,.8,.2,1); }
+    @keyframes cityRise { from { transform:translateY(16px) scale(.98); opacity:.6 } to { transform:none; opacity:1 } }
+    .stopwatch { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:14px auto 2px; max-width:560px; padding:13px 15px; border-radius:16px; background:var(--surface-alt); border:1px solid var(--border); }
+    .swatch-face { font-size:clamp(22px,6vw,30px); font-weight:850; font-variant-numeric:tabular-nums; letter-spacing:.04em; transition:transform .2s,color .2s; }
+    .stopwatch.running .swatch-face { color:var(--primary-text,var(--primary)); animation:swPulse 1.4s ease-in-out infinite; }
+    @keyframes swPulse { 50% { transform:scale(1.035); } }
+    .swatch-actions { display:flex; flex-wrap:wrap; gap:7px; }
+    .swatch-actions button { min-height:38px; padding:0 12px; border-radius:11px; border:1px solid var(--border); background:var(--surface); color:var(--text); font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+    .swatch-actions button:hover { border-color:var(--primary); transform:translateY(-1px); }
+    .chapters-head { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:8px 0 16px; }
+    .chapters-head h2 { margin:0; font-size:clamp(22px,5vw,30px); }
+    .chapters-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .chapter-subject { padding:16px; border:1px solid var(--border); border-radius:18px; background:var(--surface); box-shadow:0 8px 24px rgba(20,35,50,.06); }
+    .chapter-subject h3 { margin:0; display:flex; justify-content:space-between; gap:8px; font-size:16px; }
+    .chapter-subject h3 small { color:var(--text-muted); font-size:11px; }
+    .chapter-meter { height:8px; border-radius:99px; margin:12px 0; overflow:hidden; background:var(--surface-alt); }
+    .chapter-meter i { display:block; height:100%; border-radius:inherit; background:var(--grad); transition:width .4s ease; }
+    .chapter-items { display:grid; gap:7px; }
+    .chapter-item { display:flex; align-items:center; gap:8px; width:100%; text-align:left; padding:9px 10px; border-radius:11px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; cursor:pointer; transition:transform .18s,border-color .18s; }
+    .chapter-item:hover { transform:translateY(-1px); border-color:var(--primary); }
+    .chapter-item b { flex:1; font-size:12px; }
+    .chapter-item span { color:var(--text-muted); font-size:11px; white-space:nowrap; }
+    .chapter-item.done b::after { content:' ✓'; color:var(--primary); }
+    @media(max-width:640px) { .city-scene { min-height:280px; } #cityCanvas { height:280px; } .city-stats { grid-template-columns:repeat(2,1fr); } .chapters-grid { grid-template-columns:1fr; } }
+    @media(prefers-reduced-motion:reduce) { .city-scene.city-pop #cityCanvas,.stopwatch.running .swatch-face { animation:none; } }
+    #timerFace { transition:transform .18s ease,text-shadow .18s ease; transform-origin:center; }
+    #ringWrap:hover #timerFace { transform:scale(1.055); text-shadow:0 0 24px color-mix(in srgb,var(--primary) 36%,transparent); }
+    #ringWrap:hover .ring-prog { filter:drop-shadow(0 0 7px color-mix(in srgb,var(--primary) 45%,transparent)); }
+    .pomo-quick { display:none !important; }
+    #starForge { display:none !important; }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -1188,6 +1230,18 @@
     .sheet .label { font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; margin: 6px 0 6px; }
   </style>
 
+
+    html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --primary-text:#ba4d55; --primary-light:#fce8e7; }
+    html[data-palette="coral"] body.dark { --primary:#f08a88; --primary-2:#f4b777; --primary-text:#ffb8b6; --primary-light:#4a2c31; }
+    html[data-palette="indigo"] body { --primary:#6558c8; --primary-2:#7697ed; --primary-text:#5145ae; --primary-light:#eae8fb; }
+    html[data-palette="indigo"] body.dark { --primary:#9188ec; --primary-2:#86a9f1; --primary-text:#c5c0ff; --primary-light:#302d54; }
+    html[data-palette="lemon"] body { --primary:#929a2f; --primary-2:#64a875; --primary-text:#6d751e; --primary-light:#f1f2d9; }
+    html[data-palette="lemon"] body.dark { --primary:#b4bd52; --primary-2:#79c28c; --primary-text:#d4df84; --primary-light:#383c27; }
+    html[data-palette="plum"] body { --primary:#9857a6; --primary-2:#df7b9b; --primary-text:#80438f; --primary-light:#f4e6f5; }
+    html[data-palette="plum"] body.dark { --primary:#b877c5; --primary-2:#e78ba8; --primary-text:#e4b4ec; --primary-light:#412a49; }
+    html[data-palette="glacier"] body { --primary:#368fa8; --primary-2:#68c5ca; --primary-text:#28778e; --primary-light:#e1f2f5; }
+    html[data-palette="glacier"] body.dark { --primary:#59b2c9; --primary-2:#7bd1d3; --primary-text:#9adce6; --primary-light:#203d48; }
+
   <style id="v4-modes-motion">
     /* ===== v4: lectures / questions, transitions, smooth scrolling (mobile) ===== */
     html { scroll-padding-top: calc(var(--hdr, 220px) + 10px); overscroll-behavior-y: contain; -webkit-text-size-adjust: 100%; }
@@ -1222,7 +1276,7 @@
     .day-qs { margin-left: 6px; }
 
     /* Tab bar: sliding indicator + icon spring */
-    .tab-ind { position: absolute; top: 0; left: 0; width: 25%; height: 3px; display: flex; justify-content: center; pointer-events: none; transition: transform .42s cubic-bezier(.3,1.25,.5,1); }
+    .tab-ind { position: absolute; top: 0; left: 0; width: 20%; height: 3px; display: flex; justify-content: center; pointer-events: none; transition: transform .42s cubic-bezier(.3,1.25,.5,1); }
     .tab-ind::after { content: ""; width: 38px; height: 3px; border-radius: 0 0 4px 4px; background: var(--grad); }
     .tab svg { transition: transform .38s cubic-bezier(.3,1.4,.5,1); }
     .tab.active svg { transform: translateY(-2px) scale(1.12); }
@@ -2251,6 +2305,14 @@
     .cs-row[hidden], .sw-row[hidden], .zs-toggle[hidden], .fc-pane[hidden] { display: none !important; }
 
   </style>
+
+  <style id="city-final-polish">
+    .city-scene { background:linear-gradient(180deg,#bde7ee 0%,#e7f2df 56%,#b9d5aa 100%) !important; max-height:560px; overflow:auto !important; }
+    body.dark .city-scene { background:linear-gradient(180deg,#17293b 0%,#233a42 58%,#263c34 100%) !important; }
+    #cityCanvas { display:block; width:100%; height:360px; }
+    @media(max-width:640px) { #cityCanvas { height:280px; } }
+  </style>
+
 </head>
 <body>
   <script>
@@ -2354,7 +2416,7 @@
     </div>
     <div class="th-stats">
       <div class="th-stat"><div class="th-ring" id="thRing"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="th-ring-p" id="thRingP" cx="18" cy="18" r="15.5"/></svg><b id="thFocus">0</b></div><span>Focus min<br><em id="thGoal">of 180</em></span></div>
-      <div class="th-stat"><b class="th-big" id="thStars">0</b><span>⭐ Stars<br><em>today</em></span></div>
+      <div class="th-stat"><b class="th-big" id="thStars">0</b><span>🏙 Buildings<br><em>today</em></span></div>
       <div class="th-stat"><b class="th-big" id="thQs">0</b><span>✍ Questions<br><em>today</em></span></div>
       <div class="th-stat"><b class="th-big" id="thExam">–</b><span id="thExamLbl">Days to<br><em>FT-05</em></span></div>
     </div>
@@ -2367,6 +2429,7 @@
   <section class="container view" id="viewTimer" data-view="timer" hidden>
     <div class="panel pomo" id="pomoPanel">
       <div class="panel-body pomo-body">
+        <div class="timer-focus-quick" id="timerFocusQuick"></div>
         <div class="pomo-presets" id="presetBar" role="group" aria-label="Timer preset">
           <button class="pp-btn" type="button" data-preset="25"><b>25</b><span>/ 1:30</span></button>
           <button class="pp-btn" type="button" data-preset="50"><b>50</b><span>/ 1:30</span></button>
@@ -2427,6 +2490,11 @@
           <button class="pomo-side" id="timerSkip" type="button" aria-label="Skip to next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/></svg></button>
         </div>
 
+        <div class="stopwatch" id="stopwatch" aria-label="Study stopwatch">
+          <div><div class="field-label">Stopwatch · builds your city when saved</div><div class="swatch-face" id="stopwatchFace" role="timer">00:00:00</div></div>
+          <div class="swatch-actions"><button id="swStart" type="button">▶ Start</button><button id="swReset" type="button">↺ Reset</button><button id="swFinish" type="button">🏙 Save session</button></div>
+        </div>
+
         <div class="pomo-keys" aria-hidden="true"><span><kbd>Space</kbd> start / pause</span><span><kbd>R</kbd> reset</span><span><kbd>S</kbd> skip</span><span><kbd>+</kbd> 1 min</span><span><kbd>F</kbd> <em class="k-f">focus mode</em></span><span class="k-esc"><kbd>Esc</kbd> exit</span></div>
 
         <div class="zen-stats" id="zenStats">
@@ -2465,25 +2533,26 @@
     <div class="panel sky-panel" id="skyPanel">
       <div class="panel-head">
         <div>
-          <div class="panel-title">✨ My Study Sky</div>
-          <div class="panel-sub">Every finished focus session lights a star. Each day's stars join into a constellation.</div>
+          <div class="panel-title">🏙️ My Study City</div>
+          <div class="panel-sub">Every focus session grows your isometric city. Building styles are deterministic; your full city is saved on this device.</div>
         </div>
-        <div class="sky-seg" id="skySeg" role="group" aria-label="Show stars from">
-          <button type="button" data-sky="today" class="on">Today</button><button type="button" data-sky="week">Week</button><button type="button" data-sky="all">All time</button>
+        <div class="sky-seg" id="skySeg" role="group" aria-label="City view">
+          <button type="button" data-sky="today">Today</button><button type="button" data-sky="week">Week</button><button type="button" data-sky="all" class="on">All time</button>
         </div>
       </div>
       <div class="sky-scene" id="skyScene">
-        <svg class="sky-svg" id="skySvg" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-        <div class="sky-empty" id="skyEmpty">Finish a focus session to light your first star ✨</div>
+        <canvas id="cityCanvas" aria-label="Your isometric study city" role="img"></canvas>
+        <svg class="sky-svg" id="skySvg" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:none"></svg>
+        <div class="sky-empty city-empty" id="skyEmpty">Complete a focus session to build your first city block.</div>
         <div class="sky-tip" id="skyTip" hidden></div>
       </div>
       <div class="sky-stats">
-        <div><b id="skyTotal">0</b><span>Stars lit</span></div>
-        <div><b id="skyTime">0m</b><span>Focus in stars</span></div>
-        <div><b id="skyBest">0</b><span>Best day</span></div>
-        <div><b id="skyDays">0</b><span>Night streak</span></div>
+        <div><b id="skyTotal">0</b><span>Buildings</span></div>
+        <div><b id="skyTime">0m</b><span>Study time</span></div>
+        <div><b id="skyBest">0</b><span>Best day (min)</span></div>
+        <div><b id="skyDays">0</b><span>City streak</span></div>
       </div>
-      <div class="sky-next" id="skyNext"></div>
+      <div class="city-legend"><span>🏠 Homes</span><span>🏢 Offices</span><span>🏥 Civic landmarks</span><span>🌳 Parks &amp; trees</span><span>🛣️ Roads &amp; lights</span></div><div class="sky-next" id="skyNext"></div>
     </div>
 
     <div class="panel">
@@ -2564,6 +2633,13 @@
   </section>
 
   <!-- Scores -->
+  <section class="container view" id="viewChapters" data-view="chapters" hidden>
+    <div class="panel panel-body">
+      <div class="chapters-head"><div><h2>📚 Syllabus overview</h2><div class="panel-sub">Totals count the unique chapter topics in your current Plan. Progress follows those scheduled slots; select a chapter to jump to it.</div></div><button class="pq" id="chapterPlanBtn" type="button">Open Plan</button></div>
+      <div class="chapters-grid" id="chaptersGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section class="container view" id="viewScores" data-view="scores" hidden>
     <p class="hint" style="text-align:center">NEET pattern: 180 marks per subject, 720 in total. Scores save as you type.</p>
     <div id="scoresList" style="display:flex;flex-direction:column;gap:12px"></div>
@@ -2616,6 +2692,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
       Timer
     </button>
+    <button class="tab" type="button" data-tab="chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 6h12M8 8v6l2-1.3 2 1.3V8"/></svg>Chapters</button>
     <button class="tab" type="button" data-tab="scores">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
       Scores
@@ -2628,12 +2705,12 @@
       <div class="ss-t">Today</div>
       <div class="ss-row"><span>⏱ Focus</span><b id="ssFocus">0 / 180 min</b></div>
       <div class="ss-bar"><i id="ssBar"></i></div>
-      <div class="ss-row"><span>⭐ Stars lit</span><b id="ssStars">0</b></div>
+      <div class="ss-row"><span>🏙 Buildings</span><b id="ssStars">0</b></div>
       <div class="ss-row"><span>✍ Questions</span><b id="ssQs">0</b></div>
     </div>
     <div class="side-keys" aria-hidden="true">
       <div class="sk-t">Keyboard shortcuts</div>
-      <div><kbd>1</kbd>–<kbd>4</kbd> Switch tab</div>
+      <div><kbd>1</kbd>–<kbd>5</kbd> Switch tab</div>
       <div><kbd>Space</kbd> Start / pause timer</div>
       <div><kbd>S</kbd> Skip · <kbd>R</kbd> Reset</div>
       <div><kbd>F</kbd> Focus mode / full screen · <kbd>Esc</kbd> Exit</div>
@@ -2671,7 +2748,7 @@
       <p class="sub">Soft palettes for the whole tracker. Each one has a calm light and dark version.</p>
       <div class="ap-preview"><span class="ap-dot"></span><div><b id="apName">Mint</b><br>Applies to every tab instantly</div></div>
       <div class="label">Palette</div>
-      <div class="ap-grid" id="apGrid"><button class="ap-sw" type="button" data-pal="mint"><i style="background:linear-gradient(135deg,#3aa597,#5b9bd5)"></i>Mint</button><button class="ap-sw" type="button" data-pal="ocean"><i style="background:linear-gradient(135deg,#4a8fc4,#5fb3c8)"></i>Ocean</button><button class="ap-sw" type="button" data-pal="lavender"><i style="background:linear-gradient(135deg,#8a7cc4,#b28fc9)"></i>Lavender</button><button class="ap-sw" type="button" data-pal="sage"><i style="background:linear-gradient(135deg,#6f9a6a,#a3b97a)"></i>Sage</button><button class="ap-sw" type="button" data-pal="peach"><i style="background:linear-gradient(135deg,#d98b6a,#e6b07a)"></i>Peach</button><button class="ap-sw" type="button" data-pal="rose"><i style="background:linear-gradient(135deg,#c97b93,#d9a0b4)"></i>Rose</button><button class="ap-sw" type="button" data-pal="sky"><i style="background:linear-gradient(135deg,#6b8fd6,#8fb5e8)"></i>Sky</button><button class="ap-sw" type="button" data-pal="sand"><i style="background:linear-gradient(135deg,#a8916a,#c4ad7f)"></i>Sand</button><button class="ap-sw" type="button" data-pal="forest"><i style="background:linear-gradient(135deg,#2f8a5f,#4aa3a0)"></i>Forest</button><button class="ap-sw" type="button" data-pal="sunset"><i style="background:linear-gradient(135deg,#e0705a,#9b6bd6)"></i>Sunset</button><button class="ap-sw" type="button" data-pal="midnight"><i style="background:linear-gradient(135deg,#4f5fd6,#36b5d8)"></i>Midnight</button><button class="ap-sw" type="button" data-pal="berry"><i style="background:linear-gradient(135deg,#a54a8f,#e0668a)"></i>Berry</button><button class="ap-sw" type="button" data-pal="lagoon"><i style="background:linear-gradient(135deg,#1f9aa6,#7cc36a)"></i>Lagoon</button><button class="ap-sw" type="button" data-pal="coffee"><i style="background:linear-gradient(135deg,#8a5a3c,#c58b4f)"></i>Coffee</button><button class="ap-sw" type="button" data-pal="slate"><i style="background:linear-gradient(135deg,#4b5d73,#7f93ab)"></i>Slate</button><button class="ap-sw" type="button" data-pal="aurora"><i style="background:linear-gradient(135deg,#2bb39a,#8a63d2)"></i>Aurora</button></div>
+      <div class="ap-grid" id="apGrid"><button class="ap-sw" type="button" data-pal="mint"><i style="background:linear-gradient(135deg,#3aa597,#5b9bd5)"></i>Mint</button><button class="ap-sw" type="button" data-pal="ocean"><i style="background:linear-gradient(135deg,#4a8fc4,#5fb3c8)"></i>Ocean</button><button class="ap-sw" type="button" data-pal="lavender"><i style="background:linear-gradient(135deg,#8a7cc4,#b28fc9)"></i>Lavender</button><button class="ap-sw" type="button" data-pal="sage"><i style="background:linear-gradient(135deg,#6f9a6a,#a3b97a)"></i>Sage</button><button class="ap-sw" type="button" data-pal="peach"><i style="background:linear-gradient(135deg,#d98b6a,#e6b07a)"></i>Peach</button><button class="ap-sw" type="button" data-pal="rose"><i style="background:linear-gradient(135deg,#c97b93,#d9a0b4)"></i>Rose</button><button class="ap-sw" type="button" data-pal="sky"><i style="background:linear-gradient(135deg,#6b8fd6,#8fb5e8)"></i>Sky</button><button class="ap-sw" type="button" data-pal="sand"><i style="background:linear-gradient(135deg,#a8916a,#c4ad7f)"></i>Sand</button><button class="ap-sw" type="button" data-pal="forest"><i style="background:linear-gradient(135deg,#2f8a5f,#4aa3a0)"></i>Forest</button><button class="ap-sw" type="button" data-pal="sunset"><i style="background:linear-gradient(135deg,#e0705a,#9b6bd6)"></i>Sunset</button><button class="ap-sw" type="button" data-pal="midnight"><i style="background:linear-gradient(135deg,#4f5fd6,#36b5d8)"></i>Midnight</button><button class="ap-sw" type="button" data-pal="berry"><i style="background:linear-gradient(135deg,#a54a8f,#e0668a)"></i>Berry</button><button class="ap-sw" type="button" data-pal="lagoon"><i style="background:linear-gradient(135deg,#1f9aa6,#7cc36a)"></i>Lagoon</button><button class="ap-sw" type="button" data-pal="coffee"><i style="background:linear-gradient(135deg,#8a5a3c,#c58b4f)"></i>Coffee</button><button class="ap-sw" type="button" data-pal="slate"><i style="background:linear-gradient(135deg,#4b5d73,#7f93ab)"></i>Slate</button><button class="ap-sw" type="button" data-pal="aurora"><i style="background:linear-gradient(135deg,#2bb39a,#8a63d2)"></i>Aurora</button><button class="ap-sw" type="button" data-pal="coral"><i style="background:linear-gradient(135deg,#ec6f70,#f2aa65)"></i>Coral</button><button class="ap-sw" type="button" data-pal="indigo"><i style="background:linear-gradient(135deg,#6558c8,#7697ed)"></i>Indigo</button><button class="ap-sw" type="button" data-pal="lemon"><i style="background:linear-gradient(135deg,#a2a82f,#64a875)"></i>Lemon</button><button class="ap-sw" type="button" data-pal="plum"><i style="background:linear-gradient(135deg,#9857a6,#df7b9b)"></i>Plum</button><button class="ap-sw" type="button" data-pal="glacier"><i style="background:linear-gradient(135deg,#368fa8,#68c5ca)"></i>Glacier</button></div>
       <div class="label">Mode</div>
       <div class="ap-seg" id="apMode"><button type="button" data-mode="light">☀ Light</button><button type="button" data-mode="dark">🌙 Dark</button></div>
       <div class="label">Text size</div>
@@ -4919,7 +4996,7 @@
 
     // ---------- tabs ----------
     var tabScroll = {};
-    var TAB_ORDER = ["plan", "timer", "scores", "mistakes"];
+    var TAB_ORDER = ["plan", "timer", "chapters", "scores", "mistakes"];
     function moveTabInd(idx) {
       var ind = document.getElementById("tabInd");
       if (ind) ind.style.transform = "translateX(" + (Math.max(0, idx) * 100) + "%)";
@@ -5271,7 +5348,7 @@
         }
         if (wasFocus && !quiet) forgeAnim("burst", 1400);
         _complete(quiet);
-        if (wasFocus) { renderSky(); refreshHero(); if (!quiet) setTimeout(function () { toast("⭐ A new star joined your sky · " + starsToday() + " today"); }, 2900); }
+        if (wasFocus) { renderSky(); refreshHero(); if (!quiet) setTimeout(function () { toast("🏙️ A new building joined your study city · " + starsToday() + " sessions today"); }, 2900); }
       };
       function inProgressFocus() {
         if (timer.mode !== "focus") return 0;
@@ -5282,13 +5359,13 @@
       timerReset = function () {
         var done = inProgressFocus();
         if (done < 20) { _reset(); return; }
-        ask({ icon: "✦", title: "Give up this session?", text: "Your star is " + Math.round(done / phaseLen() * 100) + "% formed. If you reset now it fades and won't join your sky. Focused minutes still get logged.", ok: "Yes, reset", cancel: "Keep focusing", danger: true })
-          .then(function (yes) { if (!yes) return; forgeAnim("fade", 1000); _reset(); toast("The star faded · only finished sessions light up your sky"); });
+        ask({ icon: "✦", title: "Give up this session?", text: "Your building is " + Math.round(done / phaseLen() * 100) + "% complete. Resetting now discards this unfinished build. Focused minutes still get logged.", ok: "Yes, reset", cancel: "Keep focusing", danger: true })
+          .then(function (yes) { if (!yes) return; forgeAnim("fade", 1000); _reset(); toast("Unfinished build cleared · only completed sessions add to your city"); });
       };
       timerSkip = function () {
         var done = inProgressFocus();
         if (done < 20) { _skip(); return; }
-        ask({ icon: "⏭", title: "Skip to the break?", text: "This session isn't finished, so its star won't join your sky. Focused minutes still get logged.", ok: "Yes, skip", cancel: "Keep focusing" })
+        ask({ icon: "⏭", title: "Skip to the break?", text: "This session isn't finished, so its building won't be added to your city. Focused minutes still get logged.", ok: "Yes, skip", cancel: "Keep focusing" })
           .then(function (yes) { if (!yes) return; forgeAnim("fade", 1000); _skip(); });
       };
       document.querySelector(".pomo-ctrls").addEventListener("click", function (e) {
@@ -5300,7 +5377,7 @@
         var b = e.target.closest(".pp-btn"); if (!b || b.disabled) return;
         if (inProgressFocus() >= 20 && b.getAttribute("data-preset") !== timer.preset && b.getAttribute("data-preset") !== "custom") {
           e.stopPropagation();
-          ask({ icon: "✦", title: "Switch timer now?", text: "Your current session isn't finished, so its star won't count.", ok: "Yes, switch", cancel: "Stay" })
+          ask({ icon: "✦", title: "Switch timer now?", text: "Your current session isn't finished, so its building won't be added to the city.", ok: "Yes, switch", cancel: "Stay" })
             .then(function (yes) { if (!yes) return; logPartialFocus(); forgeAnim("fade", 1000); applyPreset(b.getAttribute("data-preset")); if (window.openFocusChooser) window.openFocusChooser({ minutes: +b.getAttribute("data-preset") }); });
         }
       }, true);
@@ -5581,7 +5658,7 @@
     (function () {
       var PK = "ft05_palette_v1", SK = "ft05_size_v1";
       var COLORS = {"mint": "#3aa597", "ocean": "#4a8fc4", "lavender": "#8a7cc4", "sage": "#6f9a6a", "peach": "#d98b6a", "rose": "#c97b93", "sky": "#6b8fd6", "sand": "#a8916a"}, NAMES = {"mint": "Mint", "ocean": "Ocean", "lavender": "Lavender", "sage": "Sage", "peach": "Peach", "rose": "Rose", "sky": "Sky", "sand": "Sand"};
-      Object.assign(COLORS, {"forest": "#2f8a5f", "sunset": "#e0705a", "midnight": "#4f5fd6", "berry": "#a54a8f", "lagoon": "#1f9aa6", "coffee": "#8a5a3c", "slate": "#4b5d73", "aurora": "#2bb39a"}); Object.assign(NAMES, {"forest": "Forest", "sunset": "Sunset", "midnight": "Midnight", "berry": "Berry", "lagoon": "Lagoon", "coffee": "Coffee", "slate": "Slate", "aurora": "Aurora"});
+      Object.assign(COLORS, {"forest": "#2f8a5f", "sunset": "#e0705a", "midnight": "#4f5fd6", "berry": "#a54a8f", "lagoon": "#1f9aa6", "coffee": "#8a5a3c", "slate": "#4b5d73", "aurora": "#2bb39a", "coral": "#ec6f70", "indigo": "#6558c8", "lemon": "#a2a82f", "plum": "#9857a6", "glacier": "#368fa8"}); Object.assign(NAMES, {"forest": "Forest", "sunset": "Sunset", "midnight": "Midnight", "berry": "Berry", "lagoon": "Lagoon", "coffee": "Coffee", "slate": "Slate", "aurora": "Aurora", "coral": "Coral", "indigo": "Indigo", "lemon": "Lemon", "plum": "Plum", "glacier": "Glacier"});
       var root = document.documentElement, sheet = document.getElementById("apSheet");
       function cur() { return root.getAttribute("data-palette") || "mint"; }
       function curSize() { return root.getAttribute("data-size") || "m"; }
@@ -5649,7 +5726,7 @@
       if (k === "Escape" && document.body.classList.contains("zen")) { setZen(false); return; }
       if (k === "Escape" && chapKey) { chapClear(); return; }
       if (chapKey && !isZen() && (k === "ArrowRight" || k === "ArrowLeft")) { e.preventDefault(); chapStep(k === "ArrowRight" ? 1 : -1); return; }
-      if (k >= "1" && k <= "4") { if (isZen()) return; showTab(TAB_ORDER[+k - 1]); e.preventDefault(); return; }
+      if (k >= "1" && k <= "5") { if (isZen()) return; showTab(TAB_ORDER[+k - 1]); e.preventDefault(); return; }
       var key = k.toLowerCase();
       if (k === " " && currentTab === "timer") { e.preventDefault(); if (timer.running) timerPause(); else timerStart(); return; }
       if (key === "s" && currentTab === "timer") { timerSkip(); return; }
@@ -5754,7 +5831,7 @@
       "NCERT line by line, day by day.",
       "Rank is just the sum of good days.",
       "Quiet room, open book, clear goal.",
-      "Every star in your sky started with pressing start.",
+      "Every skyline started with pressing start.",
       "Be patient with yourself, but never lazy with yourself.",
       "Accuracy first. Speed comes with practice.",
       "Turn worry into one more revision.",
@@ -6049,7 +6126,7 @@
       function closeEnd() { endSheet.classList.remove("open"); }
       function showEnd(wasFocus, mins, quiet) {
         var nextBreak = timer.mode === "long" ? longLen() + " min long break" : brk(breakLen());
-        $("endIco").textContent = wasFocus ? "⭐" : "☕";
+        $("endIco").textContent = wasFocus ? "🏙️" : "☕";
         $("endTitle").textContent = wasFocus ? "Focus session done!" : "Break's over";
         $("endText").textContent = wasFocus ? mins + " min of focus finished. Nice work. What next?" : "Ready for the next round? Start a new timer, or take another break.";
         $("endBreak").textContent = "☕ Take a break · " + (timer.mode === "focus" ? brk(breakLen()) : nextBreak);
@@ -6161,6 +6238,129 @@
         }
         setRingInstant();
       };
+    })();
+
+
+    // ---------- Study City, syllabus overview, and stopwatch ----------
+    (function () {
+      var CITY_KEY = "ft05_city_v1", city = { sessions: [] };
+      try { var stored = JSON.parse(localStorage.getItem(CITY_KEY)); if (stored && Array.isArray(stored.sessions)) city = stored; } catch (e) {}
+      // One-time migration from the original local Study Sky history; never delete the old data.
+      if (!city.sessions.length) {
+        try { var legacy = JSON.parse(localStorage.getItem("ft05_sky_v1")); if (legacy && Array.isArray(legacy.stars)) city.sessions = legacy.stars.map(function (x) { return { id:x.id, at:x.at, min:Math.max(1,Math.min(180,parseInt(x.min,10)||25)) }; }); } catch (e) {}
+      }
+      function saveCity() { try { localStorage.setItem(CITY_KEY, JSON.stringify(city)); } catch (e) {} }
+      function recordCity(mins, id, at) {
+        mins = Math.max(1, Math.min(180, Math.round(+mins || 1)));
+        if (id && city.sessions.some(function (x) { return x.id === id; })) return;
+        city.sessions.push({ id:id || ("city-" + (at || Date.now()) + "-" + city.sessions.length), at:at || Date.now(), min:mins });
+        saveCity(); renderCity(true);
+      }
+      function cityFmtMin(m) { var h=Math.floor(m/60); return h ? h+"h "+(m%60)+"m" : m+"m"; }
+      function cityISO(ts) { var d=new Date(ts); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+      var types = ["House","Apartment","Office","School","Hospital","Mall","Monument","Stadium","Skyscraper"];
+      var colors = ["#e8aa75","#9ebfcd","#b7a4db","#e2c46e","#82bda4","#d792a5","#c8a980","#91a6dd","#84b9c9"];
+      function kindFor(m) { return Math.min(types.length-1, Math.floor((Math.max(1,m)-1)/20)); }
+      var canvas = document.getElementById("cityCanvas"), ctx = canvas.getContext("2d"), scene = document.getElementById("skyScene");
+      function poly(points, fill, stroke) { ctx.beginPath(); ctx.moveTo(points[0][0],points[0][1]); for(var i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]); ctx.closePath(); ctx.fillStyle=fill; ctx.fill(); if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();} }
+      function isoBox(x,y,w,d,h,c) {
+        var top=[[x,y-h],[x+w,y-h-d*.5],[x+w+d,y-h],[x+d,y-h+d*.5]], left=[[x,y-h],[x+d,y-h+d*.5],[x+d,y+d*.5],[x,y]], right=[[x+d,y-h+d*.5],[x+w+d,y-h],[x+w+d,y],[x+d,y+d*.5]];
+        poly(left,shade(c,-24)); poly(right,shade(c,-10)); poly(top,c);
+        var floors=Math.max(1,Math.floor(h/12)); for(var f=1;f<=floors;f++){var yy=y-h+(h/floors)*f; ctx.strokeStyle="rgba(255,255,255,.34)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x+d,yy+d*.5);ctx.lineTo(x+w+d,yy);ctx.stroke();}
+        var winCount=Math.max(1,Math.floor(w/8)); for(var a=0;a<winCount;a++){var wx=x+5+a*Math.max(7,(w-10)/winCount); ctx.fillStyle="#fff0a3"; for(var f2=0;f2<Math.max(1,Math.floor(h/15));f2++){var wy=y-h+8+f2*13; if(wy<y-3){ctx.fillRect(wx,wy,2.5,4);ctx.fillRect(wx+d*.45,wy+d*.23,2.5,4);}}}
+        if(kindFor(1)===99){} // Keep geometry rendering deterministic across browsers.
+        return {x:x,y:y-h,w:w,d:d,h:h};
+      }
+      function shade(hex,amt){var n=parseInt(hex.slice(1),16),r=Math.max(0,Math.min(255,(n>>16)+amt)),g=Math.max(0,Math.min(255,((n>>8)&255)+amt)),b=Math.max(0,Math.min(255,(n&255)+amt));return "rgb("+r+","+g+","+b+")";}
+      function drawTree(x,y,scale){ctx.fillStyle="#765d45";ctx.fillRect(x-1*scale,y-9*scale,2*scale,9*scale);ctx.fillStyle="#4b9b67";ctx.beginPath();ctx.arc(x,y-13*scale,7*scale,0,Math.PI*2);ctx.fill();ctx.fillStyle="#71bb74";ctx.beginPath();ctx.arc(x-3*scale,y-16*scale,4*scale,0,Math.PI*2);ctx.fill();}
+      function drawRoads(w,h){ctx.fillStyle="#8f9ca0";ctx.beginPath();ctx.moveTo(0,h*.74);ctx.lineTo(w,h*.74);ctx.lineTo(w,h*.91);ctx.lineTo(0,h*.91);ctx.fill();ctx.beginPath();ctx.moveTo(w*.42,0);ctx.lineTo(w*.51,0);ctx.lineTo(w*.75,h);ctx.lineTo(w*.63,h);ctx.fill();ctx.strokeStyle="#f5e5a5";ctx.setLineDash([10,12]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,h*.825);ctx.lineTo(w,h*.825);ctx.stroke();ctx.setLineDash([]);}
+      function renderCity(pop) {
+        if (!ctx || !canvas) return;
+        var rect=canvas.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1), w=Math.max(320,rect.width||800), h;
+        var all=city.sessions.slice().sort(function(a,b){return a.at-b.at;});
+        var range=document.querySelector('#skySeg [data-sky].on');var scope=range?range.getAttribute('data-sky'):'all';
+        var today=getTodayISO(),week=new Date();week.setDate(week.getDate()-6);var weekISO=week.getFullYear()+"-"+String(week.getMonth()+1).padStart(2,'0')+"-"+String(week.getDate()).padStart(2,'0');
+        var list=all.filter(function(x){var day=cityISO(x.at);return scope==='today'?day===today:scope==='week'?day>=weekISO:true;});
+        // Let the city grow vertically as it gains blocks; the viewport remains scrollable on desktop and mobile.
+        var count=list.length, cols=Math.max(3,Math.min(8,Math.ceil(Math.sqrt(Math.max(1,count)*1.5)))), rows=Math.ceil(Math.max(1,count)/cols);
+        canvas.style.height=Math.max(360,Math.min(2200,rows*52+115))+'px';rect=canvas.getBoundingClientRect();h=Math.max(260,rect.height||360);
+        canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+        drawRoads(w,h);
+        // Build lots along an isometric grid; nature and street furniture are deterministic.
+        var lotW=Math.min(74,(w-40)/cols), lotH=Math.min(48,(h*.55)/rows), sx=(w-cols*lotW)/2, sy=h*.15;
+        for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+          var x=sx+c*lotW+(r%2)*lotW*.26, y=sy+r*lotH;
+          poly([[x,y+lotH*.25],[x+lotW*.48,y],[x+lotW,y+lotH*.25],[x+lotW*.48,y+lotH*.5]],(r+c)%2?'#91bd83':'#9bc68b');
+          if((r*cols+c)%4===0)drawTree(x+lotW*.22,y+lotH*.28,.62);
+        }
+        list.forEach(function(item,i){var r=Math.floor(i/cols),c=i%cols,x=sx+c*lotW+lotW*.22+(r%2)*lotW*.26,y=sy+r*lotH+lotH*.33;var k=kindFor(item.min);var ratio=Math.max(.09,Math.min(1,item.min/180));var baseH=5+ratio*90;var bw=Math.max(11,Math.min(30,lotW*.4));var depth=bw*.48;
+          // Repeated identical durations keep the same architecture and scale; their footprints upgrade vertically as a district.
+          var height=baseH;
+          isoBox(x,y,bw,depth,height,colors[k]);
+          if(k===0){poly([[x-2,y-height+1],[x+bw/2,y-height-8],[x+bw+2,y-height+1]],"#b95f50");}
+          if(k===1){for(var by=0;by<Math.min(3,Math.floor(height/15));by++){ctx.fillStyle="#e8d6ad";ctx.fillRect(x+bw+depth-1,y-height+5+by*14,4,6);}}
+          if(k===2||k===8){ctx.strokeStyle="#d9e5f1";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+bw*.55,y-height);ctx.lineTo(x+bw*.55,y-height-9);ctx.stroke();if(k===8){ctx.fillStyle="#d9e5f1";ctx.beginPath();ctx.arc(x+bw*.55,y-height-10,2,0,Math.PI*2);ctx.fill();}}
+          if(k===3){ctx.strokeStyle="#594c3e";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+bw*.25,y-height);ctx.lineTo(x+bw*.25,y-height-9);ctx.stroke();poly([[x+bw*.25,y-height-9],[x+bw*.55,y-height-7],[x+bw*.25,y-height-5]],"#f2d25d");}
+          if(k===4){ctx.fillStyle="#f5fbff";ctx.fillRect(x+bw*.4,y-height+7,3,10);ctx.fillRect(x+bw*.3,y-height+10.5,10,3);}
+          if(k===5){for(var aw=0;aw<3;aw++){ctx.fillStyle=aw%2?"#f5e6c8":"#e88164";ctx.fillRect(x+aw*bw/3,y-4,bw/3,4);}}
+          if(k===7){ctx.fillStyle="#d9e2ee";ctx.fillRect(x+4,y-height-5,bw-8,3);} // stadium roof band
+          if(k===6){ctx.fillStyle="#f6e3a0";ctx.beginPath();ctx.moveTo(x+bw/2,y-height-10);ctx.lineTo(x+bw/2+3,y-height);ctx.lineTo(x+bw/2-3,y-height);ctx.fill();}
+        });
+        // Live construction preview: starts tiny and grows smoothly toward the selected timer's deterministic building.
+        var liveBuilding=null;
+        if(timer && timer.running && timer.mode==='focus') {
+          var target=Math.max(1,phaseLen()), remain=timer.endAt?Math.max(0,Math.ceil((timer.endAt-Date.now())/1000)):timer.remaining;
+          liveBuilding={target:target,progress:Math.max(0,Math.min(1,(target*60-remain)/(target*60)))};
+        } else if(typeof sw!=='undefined' && sw && sw.startedAt) {
+          var swMinutes=Math.max(.02,swElapsed()/60000);
+          liveBuilding={target:Math.min(180,swMinutes),progress:1};
+        }
+        if(liveBuilding) {
+          var targetLive=Math.max(1,liveBuilding.target),progress=liveBuilding.progress,kLive=kindFor(Math.ceil(targetLive));
+          var idx=list.length, rLive=Math.floor(idx/cols), cLive=idx%cols;
+          var lx=sx+cLive*lotW+lotW*.22+(rLive%2)*lotW*.26, ly=sy+rLive*lotH+lotH*.33;
+          var finalH=5+Math.min(1,targetLive/180)*90, bwLive=Math.max(11,Math.min(30,lotW*.4));
+          ctx.save();ctx.globalAlpha=.42+.45*progress;
+          isoBox(lx,ly,bwLive,bwLive*.48,Math.max(2,finalH*progress),colors[kLive]);
+          ctx.restore();
+        }
+        // Parks, trees and lamps along street edges.
+        for(var t=0;t<Math.min(18,Math.max(4,Math.floor(w/90)));t++){var tx=(t+.5)*w/Math.min(18,Math.max(4,Math.floor(w/90)));drawTree(tx,h*.72,.55);if(t%2===0){ctx.strokeStyle="#33464b";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(tx+9,h*.71);ctx.lineTo(tx+9,h*.66);ctx.stroke();ctx.fillStyle="#fff2b1";ctx.beginPath();ctx.arc(tx+9,h*.66,2,0,Math.PI*2);ctx.fill();}}
+        var n=document.getElementById('skyEmpty');n.hidden=list.length>0;n.textContent=count?'No buildings in this date range yet.':'Complete a focus session to build your first city block.';
+        document.getElementById('skyTotal').textContent=String(list.length);document.getElementById('skyTime').textContent=cityFmtMin(list.reduce(function(a,x){return a+x.min;},0));
+        var totals={};all.forEach(function(x){var d=cityISO(x.at);totals[d]=(totals[d]||0)+x.min;});document.getElementById('skyBest').textContent=String(Math.max(0,...Object.keys(totals).map(function(k){return totals[k];})));
+        var days=Object.keys(totals).sort(),streak=0,prior=null;days.slice().reverse().some(function(day){if(prior){var dt=(Date.parse(day)-Date.parse(prior))/86400000;if(dt!==1)return true;}streak++;prior=day;return false;});document.getElementById('skyDays').textContent=String(streak);
+        var todayCount=all.filter(function(x){return cityISO(x.at)===today;}).length;document.getElementById('thStars').textContent=String(todayCount);document.getElementById('ssStars').textContent=String(todayCount);
+        document.getElementById('skyNext').textContent=count?('Next building: '+types[Math.min(types.length-1,kindFor(Math.min(180,(all[all.length-1].min+20))))]+' · finish another focus session to grow the skyline.'):'Your first session starts a new neighborhood.';
+        if(pop){scene.classList.remove('city-pop');void scene.offsetWidth;scene.classList.add('city-pop');setTimeout(function(){scene.classList.remove('city-pop');},850);}
+      }
+      document.getElementById('skySeg').addEventListener('click',function(e){if(e.target.matches('[data-sky]')){document.querySelectorAll('#skySeg [data-sky]').forEach(function(b){b.classList.toggle('on',b===e.target);});renderCity(false);}});
+      saveCity(); renderCity(false); window.addEventListener('resize',function(){renderCity(false);});
+      // Timer completion creates a city record in addition to the existing timer log.
+      var oldComplete=timerComplete; timerComplete=function(quiet){var focus=timer.mode==='focus', mins=Math.round(focusLen()+(timer.extra||0)/60), id='citytimer-'+(timer.endAt||Date.now());oldComplete(quiet);if(focus)recordCity(mins,id,timer.endAt||Date.now());};
+      var oldUI=timerUI; timerUI=function(){oldUI();renderCity(false);};
+
+      // Stopwatch survives reloads, pauses accurately, and a saved session joins the same city.
+      var SWKEY='ft05_stopwatch_v1',sw={elapsed:0,startedAt:0};try{var v=JSON.parse(localStorage.getItem(SWKEY));if(v)sw=v;}catch(e){}
+      function swElapsed(){return sw.elapsed+(sw.startedAt?Math.max(0,Date.now()-sw.startedAt):0);}
+      function swSave(){try{localStorage.setItem(SWKEY,JSON.stringify(sw));}catch(e){}}
+      function swPaint(){var ms=swElapsed(),sec=Math.floor(ms/1000),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;document.getElementById('stopwatchFace').textContent=[h,m,s].map(function(x){return String(x).padStart(2,'0');}).join(':');document.getElementById('stopwatch').classList.toggle('running',!!sw.startedAt);document.getElementById('swStart').textContent=sw.startedAt?'Ⅱ Pause':'▶ Start';if(sw.startedAt)renderCity(false);}
+      document.getElementById('swStart').addEventListener('click',function(){if(sw.startedAt){sw.elapsed=swElapsed();sw.startedAt=0;}else sw.startedAt=Date.now();swSave();swPaint();});
+      document.getElementById('swReset').addEventListener('click',function(){sw={elapsed:0,startedAt:0};swSave();swPaint();});
+      document.getElementById('swFinish').addEventListener('click',function(){var mins=Math.floor(swElapsed()/60000);if(mins<1){toast('Study for at least 1 minute before saving a city session');return;}var savedAt=Date.now(), logged=Math.min(180,mins);logStudy(logged,savedAt);recordCity(logged,'citysw-'+savedAt,savedAt);updateGoalUI();sw={elapsed:0,startedAt:0};swSave();swPaint();toast('Session saved · your city grew by '+Math.min(180,mins)+' min');});
+      swPaint();setInterval(swPaint,1000);
+      // Move the existing focus-mode button to the top of Timer, retaining its original handler.
+      var quick=document.getElementById('timerFocusQuick'),focusBtn=document.getElementById('zenBtn');if(quick&&focusBtn){quick.appendChild(focusBtn);focusBtn.style.display='inline-flex';focusBtn.style.margin='0 0 10px';focusBtn.style.width='100%';focusBtn.style.justifyContent='center';}
+
+      // Aggregate unique chapter topics from the plan; progress is the mean of their plan slots.
+      var subjects=[{name:'Physics',match:/PHYSICS/i},{name:'Chemistry',match:/CHEMISTRY/i},{name:'Botany',match:/BOTANY/i},{name:'Zoology',match:/ZOOLOGY/i}],chapterData=[];
+      subjects.forEach(function(sub){var map={};STUDY_PLAN.forEach(function(day){day.slots.forEach(function(slot){if(!sub.match.test(slot.tag||''))return;var topic=(slot.topic||'').replace(/\s*\(Revision\)/ig,'').replace(/\s+\d+$/,'').trim();if(!topic||/practice paper|analysis|revision|test/i.test(topic))return;var key=topic.toLowerCase();if(!map[key])map[key]={name:topic,slots:[]};map[key].slots.push(slot.id);});});chapterData.push({name:sub.name,items:Object.keys(map).map(function(k){return map[k];})});});
+      function renderChapters(){var root=document.getElementById('chaptersGrid');if(!root)return;root.textContent='';chapterData.forEach(function(group){var avg=0,total=0;group.items.forEach(function(ch){var pct=ch.slots.reduce(function(a,id){return a+getSlotPct(id);},0)/Math.max(1,ch.slots.length);avg+=pct;total+=1;ch.pct=pct;});var card=document.createElement('article');card.className='chapter-subject';var heading=document.createElement('h3');heading.textContent=group.name;var count=document.createElement('small');count.textContent=group.items.length+' chapters';heading.appendChild(count);card.appendChild(heading);var pct=total?Math.round(avg/total):0;var meter=document.createElement('div');meter.className='chapter-meter';var fill=document.createElement('i');fill.style.width=pct+'%';meter.appendChild(fill);card.appendChild(meter);var list=document.createElement('div');list.className='chapter-items';group.items.forEach(function(ch){var b=document.createElement('button');b.type='button';b.className='chapter-item'+(ch.pct>=100?' done':'');var name=document.createElement('b');name.textContent=ch.name;var stat=document.createElement('span');stat.textContent=Math.round(ch.pct)+'% · '+ch.slots.length+' plan '+(ch.slots.length===1?'slot':'slots');b.appendChild(name);b.appendChild(stat);b.addEventListener('click',function(){var id=ch.slots[0],info=SLOT_INFO[id];showTab('plan');setTimeout(function(){if(info){setFilter('all');var el=document.querySelector('[data-slot-id="'+id+'"]');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('chap-hl');setTimeout(function(){el.classList.remove('chap-hl');},1600);}}},80);});list.appendChild(b);});card.appendChild(list);root.appendChild(card);});}
+      document.getElementById('chapterPlanBtn').addEventListener('click',function(){showTab('plan');});
+      document.querySelectorAll('#tabbar .tab').forEach(function(b){b.addEventListener('click',function(){if(b.getAttribute('data-tab')==='chapters')renderChapters();});});
+      var oldSetSlotProgress=setSlotProgress;setSlotProgress=function(id,pct){oldSetSlotProgress(id,pct);renderChapters();};
+      var oldRender=render;render=function(){oldRender();renderChapters();};
+      renderChapters();
     })();
 
     // ---------- initialize app ----------
