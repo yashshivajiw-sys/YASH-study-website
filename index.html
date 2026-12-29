@@ -1235,16 +1235,19 @@
     /* User-controlled surface colors and compact, always-visible sticky plan header */
     html[data-user-colors="1"] body { --bg:var(--user-bg) !important; --text:var(--user-fg) !important; }
     html body .header { transform-origin: top center; transition: transform .42s cubic-bezier(.22,.9,.25,1), max-height .42s ease, padding .42s ease, box-shadow .3s ease, opacity .3s ease; }
-    html body .header.hdr-compact { transform: scale(.965); padding-top: calc(5px + env(safe-area-inset-top)); padding-bottom: 5px; box-shadow: 0 8px 22px rgba(0,0,0,.12); }
+    html body .header.hdr-compact { transform: none; padding-top: calc(5px + env(safe-area-inset-top)); padding-bottom: 5px; box-shadow: 0 8px 22px rgba(0,0,0,.12); }
+    html body .header.hdr-compact > :not(.header-top) { display: none !important; }
+    body:not(.plan-tab) #appHeader, body:not(.plan-tab) #scrollProg { display: none !important; }
     html body .header.hdr-hide { transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
     .pomo-fullscreen-top { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:0 13px; border:1px solid var(--border); border-radius:999px; background:var(--surface-alt); color:var(--text); font:inherit; font-size:12px; font-weight:800; cursor:pointer; transition:transform .18s ease, background .2s ease; }
     .pomo-fullscreen-top:hover { transform:translateY(-1px); background:color-mix(in srgb,var(--primary) 10%,var(--surface)); }
     body.desk #viewTimer > .panel.pomo { min-width:0; }
-    body.desk .pomo-body { display:grid; grid-template-columns:minmax(220px,.8fr) minmax(430px,1.4fr); align-items:center; column-gap:clamp(20px,4vw,58px); }
-    body.desk #viewTimer > .panel.pomo { max-width:1180px; width:calc(100% - 28px); margin-inline:auto; }
+    body.desk .pomo-body { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); align-items:center; column-gap:clamp(20px,4vw,58px); }
+    body.desk #viewTimer > .panel.pomo { max-width:1180px; width:100%; margin-inline:0; }
     body.desk .pomo-fullscreen-top { grid-column:1 / -1; }
     body.desk .pomo-presets, body.desk .timer-focus-quick, body.desk .pomo-task, body.desk .pomo-ctrls, body.desk .pomo-keys, body.desk .pomo-quick { grid-column:2; }
     body.desk .pomo-ring-area, body.desk .pomo-clock, body.desk .ring-wrap { grid-column:1; }
+    body.desk .ring-wrap { width:min(360px,100%); }
     .fc-subject-wrap { margin:10px 0 14px; display:grid; gap:6px; }
     .fc-subject-wrap label { font-size:12px; font-weight:800; color:var(--text-muted); }
     .fc-subject-wrap select { width:100%; min-height:44px; padding:8px 10px; border:1px solid var(--border); border-radius:10px; background:var(--surface-alt); color:var(--text); font:inherit; font-weight:700; }
@@ -1717,8 +1720,8 @@
     body:not(.desk) .pomo-body { padding: 18px 16px; }
     body:not(.desk) .header-actions { flex-wrap: wrap; justify-content: flex-end; }
     body:not(.desk) .icon-btn { min-height: 38px; }
-    body:not(.desk) #paletteBtn { font-size: 0; padding: 0 10px; }
-    body:not(.desk) #paletteBtn::before { content: "🎨"; font-size: 16px; }
+    body:not(.desk) #paletteBtn { font-size: 12px; padding: 6px 10px; }
+    body:not(.desk) #paletteBtn::before { content: none; }
   </style>
 
   <style id="v9-slider-save-pomo">
@@ -2366,6 +2369,12 @@
     body.desk #viewTimer > .panel:nth-child(6) { grid-column:1!important; grid-row:4!important; }
     @media(max-width:1100px){body.desk #viewTimer{grid-template-columns:1fr!important}body.desk #viewTimer > #focusDesk{position:relative!important;top:auto!important;max-height:none;grid-column:1!important;grid-row:auto!important}body.desk #viewTimer > .panel:nth-child(4),body.desk #viewTimer > .panel:nth-child(5),body.desk #viewTimer > .panel:nth-child(6){grid-column:1!important;grid-row:auto!important}}
     @media(max-width:640px){#viewTimer{width:calc(100% - 32px)!important}}
+    @media (min-width:761px) and (max-width:1500px) {
+      body.desk .pomo-body { display:flex!important; flex-direction:column; align-items:stretch; }
+      body.desk .pomo-body > * { grid-column:auto!important; }
+      body.desk .ring-wrap { width:min(360px,100%)!important; margin-inline:auto; }
+      body.desk .header.hdr-compact { padding-inline:36px; }
+    }
 
 html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --primary-text:#ba4d55; --primary-light:#fce8e7; }
     html[data-palette="coral"] body.dark { --primary:#f08a88; --primary-2:#f4b777; --primary-text:#ffb8b6; --primary-light:#4a2c31; }
@@ -2402,7 +2411,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
   </style>
 
 </head>
-<body>
+<body class="plan-tab">
   <script>
   /* Shared "are you sure?" dialog. askConfirm({title,text,ok,cancel,icon,danger}) -> Promise<boolean> */
   window.askConfirm = function (o) {
@@ -2415,7 +2424,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         document.body.appendChild(bd);
       }
       var yes = bd.querySelector("#cfYes"), no = bd.querySelector("#cfNo");
-      bd.querySelector("#cfIco").textContent = o.icon || "↩";
+      bd.querySelector("#cfIco").textContent = o.icon || "";
       bd.querySelector("#cfTitle").textContent = o.title || "Are you sure?";
       bd.querySelector("#cfText").textContent = o.text || "";
       yes.textContent = o.ok || "Yes";
@@ -2447,8 +2456,8 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       <div class="app-title">FT-05 &amp; AIATS-04 Tracker</div>
       <div class="header-actions">
         <button class="save-chip" id="saveChip" type="button" aria-label="Save and backup"><span class="save-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7z"/><path class="sv-check" d="M9.5 13.2l2 2 3.8-4"/></svg><span class="save-spin"></span></span><span id="saveChipText">Saved</span></button>
-        <button class="icon-btn view-btn" id="viewBtn" type="button" title="Switch layout">💻 PC view</button>
-        <button class="icon-btn" id="paletteBtn" type="button" title="Colours and appearance">🎨 Colours</button>
+        <button class="icon-btn view-btn" id="viewBtn" type="button" title="Switch layout"> PC view</button>
+        <button class="icon-btn" id="paletteBtn" type="button" title="Colours and appearance"> Colours</button>
         <button class="icon-btn" id="themeBtn" type="button">Dark</button>
         <button class="icon-btn" id="resetBtn" type="button">Reset All</button>
       </div>
@@ -2474,9 +2483,9 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     </div>
 
     <div class="meta-row plan-only">
-      <span class="mini-pill" id="streakPill">🔥 0-day streak</span>
-      <span class="mini-pill" id="minsPill">⏱ 0 min today</span>
-      <span class="mini-pill" id="qPill">✍ 0 Qs today</span>
+      <span class="mini-pill" id="streakPill"> 0-day streak</span>
+      <span class="mini-pill" id="minsPill"> 0 min today</span>
+      <span class="mini-pill" id="qPill"> 0 Qs today</span>
       <button class="subj-toggle" id="subjToggle" type="button" aria-expanded="false" aria-controls="subjPanel">Subjects ▾</button>
     </div>
     <div class="subj-panel plan-only" id="subjPanel" hidden></div>
@@ -2498,14 +2507,14 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       <div class="th-topic" id="thTopic">No study slot today</div>
       <div class="th-meta"><span class="badge" id="thBadge" hidden></span><span id="thPct"></span></div>
       <div class="th-actions">
-        <button class="th-go" id="thGo" type="button">▶ Focus on this</button>
+        <button class="th-go" id="thGo" type="button"> Focus on this</button>
         <button class="th-ghost" id="thJump" type="button">Open in plan</button>
       </div>
     </div>
     <div class="th-stats">
       <div class="th-stat"><div class="th-ring" id="thRing"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="th-ring-p" id="thRingP" cx="18" cy="18" r="15.5"/></svg><b id="thFocus">0</b></div><span>Focus min<br><em id="thGoal">of 180</em></span></div>
       <div class="th-stat"><b class="th-big" id="thStars">0</b><span>Sessions<br><em>today</em></span></div>
-      <div class="th-stat"><b class="th-big" id="thQs">0</b><span>✍ Questions<br><em>today</em></span></div>
+      <div class="th-stat"><b class="th-big" id="thQs">0</b><span> Questions<br><em>today</em></span></div>
       <div class="th-stat"><b class="th-big" id="thExam">–</b><span id="thExamLbl">Days to<br><em>FT-05</em></span></div>
     </div>
   </section>
@@ -2523,7 +2532,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
           <button class="pp-btn" type="button" data-preset="25"><b>25</b><span>/ 1:30</span></button>
           <button class="pp-btn" type="button" data-preset="50"><b>50</b><span>/ 1:30</span></button>
           <button class="pp-btn" type="button" data-preset="90"><b>90</b><span>/ 1:30</span></button>
-          <button class="pp-btn" type="button" data-preset="custom"><b>⚙</b><span id="customLbl">Custom</span></button>
+          <button class="pp-btn" type="button" data-preset="custom"><b></b><span id="customLbl">Custom</span></button>
         </div>
 
         <div class="zen-info" id="zenInfo" aria-live="polite">
@@ -2575,13 +2584,13 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
 
         <div class="pomo-ctrls">
           <button class="pomo-side" id="timerReset" type="button" aria-label="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
-          <button class="pomo-main" id="timerStart" type="button"><span id="timerStartIco">▶</span><span id="timerStartTxt">Start</span></button>
+          <button class="pomo-main" id="timerStart" type="button"><span id="timerStartIco"></span><span id="timerStartTxt">Start</span></button>
           <button class="pomo-side" id="timerSkip" type="button" aria-label="Skip to next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/></svg></button>
         </div>
 
         <div class="stopwatch" id="stopwatch" aria-label="Study stopwatch">
           <div><div class="field-label">Stopwatch · logs to your Plan</div><div class="swatch-face" id="stopwatchFace" role="timer">00:00:00</div></div>
-          <div class="swatch-actions"><button id="swStart" type="button">▶ Start</button><button id="swReset" type="button">↺ Reset</button><button id="swFinish" type="button">✓ Save session</button></div>
+          <div class="swatch-actions"><button id="swStart" type="button"> Start</button><button id="swReset" type="button">↺ Reset</button><button id="swFinish" type="button">✓ Save session</button></div>
         </div>
 
         <div class="pomo-keys" aria-hidden="true"><span><kbd>Space</kbd> start / pause</span><span><kbd>R</kbd> reset</span><span><kbd>S</kbd> skip</span><span><kbd>+</kbd> 1 min</span><span><kbd>F</kbd> <em class="k-f">focus mode</em></span><span class="k-esc"><kbd>Esc</kbd> exit</span></div>
@@ -2620,7 +2629,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     </div>
 
     <section class="panel focus-desk" id="focusDesk" aria-label="Focus Workbench">
-      <div class="panel-head"><div><div class="panel-title">🎛 Focus Workbench</div><div class="panel-sub">Timer, stopwatch, and the study slot receiving your focus minutes.</div></div><span class="desk-live-chip"><i id="deskLiveDot"></i><span id="deskLiveState">READY</span></span></div>
+      <div class="panel-head"><div><div class="panel-title"> Focus Workbench</div><div class="panel-sub">Timer, stopwatch, and the study slot receiving your focus minutes.</div></div><span class="desk-live-chip"><i id="deskLiveDot"></i><span id="deskLiveState">READY</span></span></div>
       <div class="panel-body focus-desk-body">
         <div class="focus-pulse-card">
           <div class="focus-wave" id="focusWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -2656,7 +2665,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         <div><b id="skyBest">0</b><span>Best day (min)</span></div>
         <div><b id="skyDays">0</b><span>City streak</span></div>
       </div>
-      <div class="city-legend"><span>🏠 Homes</span><span>🏢 Offices</span><span>🏥 Civic landmarks</span><span>🌳 Parks &amp; trees</span><span>🛣️ Roads &amp; lights</span></div><div class="sky-next" id="skyNext"></div>
+      <div class="city-legend"><span> Homes</span><span> Offices</span><span> Civic landmarks</span><span> Parks &amp; trees</span><span> Roads &amp; lights</span></div><div class="sky-next" id="skyNext"></div>
     </div>
 
     <div class="panel">
@@ -2694,28 +2703,28 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         <p class="hint" style="margin:0 0 4px">When a timer ends it stops and asks: take a break, or start a new timer.</p>
         <label class="sw-row"><span>Keep screen awake</span><input type="checkbox" class="sw" id="swWake"></label>
         <label class="sw-row"><span>Vibrate at the end</span><input type="checkbox" class="sw" id="swVibe"></label>
-        <button class="pq" type="button" id="breakSetBtn" style="align-self:flex-start;margin:2px 0 6px">⚙ Break settings</button>
+        <button class="pq" type="button" id="breakSetBtn" style="align-self:flex-start;margin:2px 0 6px"> Break settings</button>
         <div class="field-label">End sound</div>
         <div class="chip-row" id="soundChips">
-          <button class="pq" type="button" data-sound="bell">🔔 Bell</button>
-          <button class="pq" type="button" data-sound="chime">🎐 Chime</button>
-          <button class="pq" type="button" data-sound="digital">⏰ Digital</button>
-          <button class="pq" type="button" data-sound="marimba">🎼 Marimba</button>
-          <button class="pq" type="button" data-sound="ascending">✨ Ascending</button>
-          <button class="pq" type="button" data-sound="soft">🫧 Soft pulse</button>
-          <button class="pq" type="button" data-sound="off">🔕 Off</button>
+          <button class="pq" type="button" data-sound="bell"> Bell</button>
+          <button class="pq" type="button" data-sound="chime"> Chime</button>
+          <button class="pq" type="button" data-sound="digital"> Digital</button>
+          <button class="pq" type="button" data-sound="marimba"> Marimba</button>
+          <button class="pq" type="button" data-sound="ascending"> Ascending</button>
+          <button class="pq" type="button" data-sound="soft"> Soft pulse</button>
+          <button class="pq" type="button" data-sound="off"> Off</button>
         </div>
         <div class="field-label">Focus sound (plays only during focus)</div>
         <div class="chip-row" id="noiseChips">
           <button class="pq" type="button" data-noise="off">Off</button>
-          <button class="pq" type="button" data-noise="brown">🌊 Brown noise</button>
-          <button class="pq" type="button" data-noise="rain">🌧 Rain</button>
-          <button class="pq" type="button" data-noise="white">💨 White</button>
-          <button class="pq" type="button" data-noise="pink">🌸 Pink noise</button>
-          <button class="pq" type="button" data-noise="fan">🌀 Fan</button>
-          <button class="pq" type="button" data-noise="fireplace">🔥 Fireplace</button>
+          <button class="pq" type="button" data-noise="brown"> Brown noise</button>
+          <button class="pq" type="button" data-noise="rain"> Rain</button>
+          <button class="pq" type="button" data-noise="white"> White</button>
+          <button class="pq" type="button" data-noise="pink"> Pink noise</button>
+          <button class="pq" type="button" data-noise="fan"> Fan</button>
+          <button class="pq" type="button" data-noise="fireplace"> Fireplace</button>
         </div>
-        <div class="vol-row"><span>🔈</span><input type="range" id="noiseVol" min="0" max="100" step="5" aria-label="Focus sound volume"><span>🔊</span></div>
+        <div class="vol-row"><span>Low</span><input type="range" id="noiseVol" min="0" max="100" step="5" aria-label="Focus sound volume"><span>High</span></div>
       </div>
     </div>
 
@@ -2745,7 +2754,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
   <!-- Scores -->
   <section class="container view" id="viewChapters" data-view="chapters" hidden>
     <div class="panel panel-body">
-      <div class="chapters-head"><div><h2>📚 Syllabus overview</h2><div class="panel-sub">Totals count the unique chapter topics in your current Plan. Progress follows those scheduled slots; select a chapter to jump to it.</div></div><button class="pq" id="chapterPlanBtn" type="button">Open Plan</button></div>
+      <div class="chapters-head"><div><h2> Syllabus overview</h2><div class="panel-sub">Totals count the unique chapter topics in your current Plan. Progress follows those scheduled slots; select a chapter to jump to it.</div></div><button class="pq" id="chapterPlanBtn" type="button">Open Plan</button></div>
       <div class="chapters-grid" id="chaptersGrid" aria-live="polite"></div>
     </div>
   </section>
@@ -2793,7 +2802,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
 
   <nav class="tabbar" id="tabbar" aria-label="Sections">
     <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
-    <div class="side-brand" aria-hidden="true"><span class="sb-logo">📚</span><div><b>Study Tracker</b><small>FT-05 · AIATS-04</small></div></div>
+    <div class="side-brand" aria-hidden="true"><span class="sb-logo">ST</span><div><b>Study Tracker</b><small>FT-05 · AIATS-04</small></div></div>
     <button class="tab active" type="button" data-tab="plan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 12l2.5 2.5L16 9"/></svg>
       Plan
@@ -2813,10 +2822,10 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     </button>
     <div class="side-stats" id="sideStats" aria-hidden="true">
       <div class="ss-t">Today</div>
-      <div class="ss-row"><span>⏱ Focus</span><b id="ssFocus">0 / 180 min</b></div>
+      <div class="ss-row"><span> Focus</span><b id="ssFocus">0 / 180 min</b></div>
       <div class="ss-bar"><i id="ssBar"></i></div>
       <div class="ss-row"><span>Focus sessions</span><b id="ssStars">0</b></div>
-      <div class="ss-row"><span>✍ Questions</span><b id="ssQs">0</b></div>
+      <div class="ss-row"><span> Questions</span><b id="ssQs">0</b></div>
     </div>
     <div class="side-keys" aria-hidden="true">
       <div class="sk-t">Keyboard shortcuts</div>
@@ -2866,7 +2875,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         <button class="small-btn" type="button" id="resetCustomColors">Reset custom colours</button>
       </div>
       <div class="label">Mode</div>
-      <div class="ap-seg" id="apMode"><button type="button" data-mode="light">☀ Light</button><button type="button" data-mode="dark">🌙 Dark</button></div>
+      <div class="ap-seg" id="apMode"><button type="button" data-mode="light"> Light</button><button type="button" data-mode="dark"> Dark</button></div>
       <div class="label">Text size</div>
       <div class="ap-seg" id="apSize"><button type="button" data-size="s">Small</button><button type="button" data-size="m">Normal</button><button type="button" data-size="l">Large</button><button type="button" data-size="xl">Extra</button></div>
       <div class="sheet-btns"><button class="modal-btn primary" id="apDone" type="button">Done</button></div>
@@ -2876,7 +2885,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     <div class="sheet fc-sheet" role="dialog" aria-modal="true" aria-labelledby="fcTitle">
       <h3 id="fcTitle">Start a focus session</h3>
       <p class="sub" id="fcFor">How long do you want to focus?</p>
-      <div class="ap-seg fc-seg" id="fcSeg" role="tablist"><button type="button" data-fc="min" class="on" role="tab">⏱ Minutes</button><button type="button" data-fc="range" role="tab">🕒 Time range</button></div>
+      <div class="ap-seg fc-seg" id="fcSeg" role="tablist"><button type="button" data-fc="min" class="on" role="tab"> Minutes</button><button type="button" data-fc="range" role="tab"> Time range</button></div>
       <div class="fc-pane" id="fcPaneMin">
         <div class="fc-big"><button type="button" class="q-step fc-step" data-fd="-1" aria-label="One minute less">−</button><label class="fc-numwrap"><input type="number" id="fcNum" min="1" max="180" step="1" inputmode="numeric" aria-label="Minutes (1 to 180)"><span>min</span></label><button type="button" class="q-step fc-step" data-fd="1" aria-label="One minute more">+</button></div>
         <input type="range" id="fcSlider" min="1" max="180" step="1" aria-label="Minutes slider, 1 to 180">
@@ -2897,7 +2906,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         <button class="modal-btn primary" id="fcGo" type="button">Start focus</button>
         <button class="modal-btn cancel" id="fcCancel" type="button">Cancel</button>
       </div>
-      <button class="fc-link" id="fcBreaks" type="button">⚙ Break settings</button>
+      <button class="fc-link" id="fcBreaks" type="button"> Break settings</button>
     </div>
   </div>
   <div class="sheet-backdrop" id="endSheet">
@@ -2906,8 +2915,8 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       <h3 id="endTitle">Time's up</h3>
       <p class="sub" id="endText">What would you like to do next?</p>
       <div class="end-btns">
-        <button class="modal-btn primary" id="endBreak" type="button">☕ Take a break</button>
-        <button class="modal-btn end-new" id="endNew" type="button">🎯 Start a new timer</button>
+        <button class="modal-btn primary" id="endBreak" type="button"> Take a break</button>
+        <button class="modal-btn end-new" id="endNew" type="button"> Start a new timer</button>
       </div>
       <button class="fc-link" id="endLater" type="button">Not now</button>
     </div>
@@ -2917,10 +2926,10 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
   <!-- Custom Reset Confirmation Modal -->
   <div class="modal-backdrop" id="resetModal">
     <div class="modal-box rs-box">
-      <div class="cf-ico rs-ico">⚠</div>
+      <div class="cf-ico rs-ico"></div>
       <div class="modal-title">Reset all progress?</div>
       <div class="modal-text">Every tick and slider in your plan goes back to 0%. Your questions, notes, focus minutes, scores, mistakes and stars stay. This can't be undone.</div>
-      <button class="rs-backup" id="rsBackup" type="button">⬇ Download a backup first</button>
+      <button class="rs-backup" id="rsBackup" type="button"> Download a backup first</button>
       <div class="modal-btns">
         <button class="modal-btn cancel" id="cancelResetBtn" type="button">Cancel</button>
         <button class="modal-btn danger" id="confirmResetBtn" type="button">Yes, reset</button>
@@ -2949,11 +2958,11 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       <span id="saveStats" hidden></span>
       <button class="modal-btn primary sv-now" id="saveNowBtn" type="button">Save now</button>
       <div class="sv-tiles">
-        <button class="sv-tile" id="backupBtn" type="button"><span class="sv-ti">⬇</span><b>Download backup</b><small>A small file you can keep safe</small></button>
-        <button class="sv-tile" id="restoreBtn" type="button"><span class="sv-ti">⬆</span><b>Restore backup</b><small>Bring back a saved file</small></button>
+        <button class="sv-tile" id="backupBtn" type="button"><span class="sv-ti"></span><b>Download backup</b><small>A small file you can keep safe</small></button>
+        <button class="sv-tile" id="restoreBtn" type="button"><span class="sv-ti"></span><b>Restore backup</b><small>Bring back a saved file</small></button>
         <input type="file" id="restoreInput" accept=".json,application/json" hidden>
       </div>
-      <div class="sv-tip">💡 Download a backup once a week, and before switching phone or browser. Restore brings everything back.</div>
+      <div class="sv-tip"> Download a backup once a week, and before switching phone or browser. Restore brings everything back.</div>
       <button class="modal-btn cancel" id="closeSaveBtn" type="button" hidden>Close</button>
     </div>
   </div>
@@ -3084,7 +3093,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
             try {
               var obj = JSON.parse(rd.result), data = obj && obj.data ? obj.data : obj;
               if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("bad");
-              window.askConfirm({ icon: "⬆", title: "Restore this backup?", text: "Everything on this device will be replaced with the progress saved in this file.", ok: "Yes, restore", cancel: "Keep current", danger: true }).then(function (yes) {
+              window.askConfirm({ icon: "", title: "Restore this backup?", text: "Everything on this device will be replaced with the progress saved in this file.", ok: "Yes, restore", cancel: "Keep current", danger: true }).then(function (yes) {
                 if (!yes) return;
                 localStorage.setItem(K, JSON.stringify(data)); localStorage.setItem(TK, String(Date.now()));
                 if (obj && obj.sky) { try { localStorage.setItem("ft05_sky_v1", JSON.stringify(obj.sky)); } catch (e2) {} }
@@ -3513,7 +3522,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     function updateStreak() {
       var n = getStreak(getTodayISO());
       var pill = document.getElementById("streakPill");
-      pill.textContent = "🔥 " + n + "-day streak";
+      pill.textContent = " " + n + "-day streak";
       pill.classList.toggle("hot", n > 0);
     }
 
@@ -3646,13 +3655,13 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       if (node) {
         var inp = node.querySelector(".q-input");
         if (document.activeElement !== inp || inp.value !== String(n)) inp.value = String(n);
-        node.querySelector(".slot-qs").textContent = n ? "✍ " + n + " Qs" : "";
+        node.querySelector(".slot-qs").textContent = n ? " " + n + " Qs" : "";
         if (changed) bump(inp);
         var dayCard = node.closest(".day-card");
         if (dayCard) {
           var d = dayByISO(dayCard.getAttribute("data-iso"));
           var dqEl = dayCard.querySelector(".day-qs");
-          if (d && dqEl) { var t = dayQ(d); dqEl.textContent = t ? "· ✍ " + t + " Qs" : ""; if (changed) bump(dqEl); }
+          if (d && dqEl) { var t = dayQ(d); dqEl.textContent = t ? "·  " + t + " Qs" : ""; if (changed) bump(dqEl); }
         }
       }
       updateQuestionStats(changed);
@@ -3665,7 +3674,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       for (var i = 0; i < 7; i++) { var d = dayByISO(addDays(today, -i)); if (d) week += dayQ(d); }
       for (var k in questions) all += getQ(k);
       var pill = document.getElementById("qPill");
-      pill.textContent = "✍ " + t + " Qs today";
+      pill.textContent = " " + t + " Qs today";
       if (pulse) bump(pill);
       document.getElementById("statQToday").textContent = t;
       document.getElementById("statQWeek").textContent = week;
@@ -3715,10 +3724,10 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       var seg = el("div", "mode-seg" + (mode === "questions" ? " q" : ""));
       seg.setAttribute("role", "group");
       seg.setAttribute("aria-label", "Study mode");
-      var lb = el("button", "mode-btn" + (mode === "lecture" ? " on" : ""), "🎥 Lectures");
+      var lb = el("button", "mode-btn" + (mode === "lecture" ? " on" : ""), " Lectures");
       lb.type = "button"; lb.setAttribute("data-id", s.id); lb.setAttribute("data-mode", "lecture");
       lb.setAttribute("aria-pressed", mode === "lecture" ? "true" : "false");
-      var qb = el("button", "mode-btn" + (mode === "questions" ? " on" : ""), "✍ Questions");
+      var qb = el("button", "mode-btn" + (mode === "questions" ? " on" : ""), " Questions");
       qb.type = "button"; qb.setAttribute("data-id", s.id); qb.setAttribute("data-mode", "questions");
       qb.setAttribute("aria-pressed", mode === "questions" ? "true" : "false");
       seg.appendChild(lb); seg.appendChild(qb);
@@ -3762,7 +3771,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
 
 
       var extra = el("div", "slot-extra");
-      var fBtn = el("button", "focus-link", "▶ Focus");
+      var fBtn = el("button", "focus-link", " Focus");
       fBtn.type = "button"; fBtn.setAttribute("data-id", s.id); fBtn.setAttribute("aria-label", "Start a focus session on " + topicLabel(s));
       extra.appendChild(fBtn);
       var noteBtn = el("button", "note-link", notes[s.id] ? "Edit note" : "Note");
@@ -3771,11 +3780,11 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       extra.appendChild(noteBtn);
       var mins = el("span", "slot-mins");
       extra.appendChild(mins);
-      var sq = el("span", "slot-qs", getQ(s.id) ? "✍ " + getQ(s.id) + " Qs" : "");
+      var sq = el("span", "slot-qs", getQ(s.id) ? " " + getQ(s.id) + " Qs" : "");
       extra.appendChild(sq);
       controls.appendChild(extra);
 
-      var noteText = el("div", "slot-note", notes[s.id] ? "📝 " + notes[s.id] : "");
+      var noteText = el("div", "slot-note", notes[s.id] ? " " + notes[s.id] : "");
       noteText.hidden = !notes[s.id];
       controls.appendChild(noteText);
 
@@ -3803,7 +3812,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     function setSlotMinutes(node, id) {
       var m = minutesBySlot[id] || 0;
       var span = node.querySelector(".slot-mins");
-      span.textContent = m ? "⏱ " + m + " min focused" : "";
+      span.textContent = m ? " " + m + " min focused" : "";
     }
 
     var PLAN_PREFS_KEY = "ft05_plan_time_order_v1", planPrefs = (function(){ try { return JSON.parse(localStorage.getItem("ft05_plan_time_order_v1")) || {times:{},order:{}}; } catch(e) { return {times:{},order:{}}; } })();
@@ -3828,7 +3837,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       left.appendChild(date);
       var cdl = el("div", "day-countdown", day.countdown);
       var dq = dayQ(day);
-      cdl.appendChild(el("span", "day-qs", dq ? "· ✍ " + dq + " Qs" : ""));
+      cdl.appendChild(el("span", "day-qs", dq ? "·  " + dq + " Qs" : ""));
       left.appendChild(cdl);
       titleRow.appendChild(left);
       titleRow.appendChild(el("div", "day-pct" + doneClass, dayPct + "%"));
@@ -4021,7 +4030,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
           if (prevDay !== dayPct) { pctEl.classList.remove("bump"); void pctEl.offsetWidth; pctEl.classList.add("bump"); }
           if (dayPct === 100 && prevDay < 100) {
             dayCard.classList.remove("celebrate"); void dayCard.offsetWidth; dayCard.classList.add("celebrate");
-            toast("Day complete! Great work 🎉");
+            toast("Day complete! Great work ");
           }
           pctEl.textContent = dayPct + "%";
           fillEl.style.width = dayPct + "%";
@@ -4060,7 +4069,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         enqueue("set_note", { id: id, note: text }, "note:" + id, 0);
       }
       var noteText = node.querySelector(".slot-note");
-      noteText.textContent = text ? "📝 " + text : "";
+      noteText.textContent = text ? " " + text : "";
       noteText.hidden = !text;
       node.querySelector(".note-link").textContent = text ? "Edit note" : "Note";
       closeNote(id);
@@ -4337,7 +4346,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
 
       var start = document.getElementById("timerStart");
       start.classList.toggle("running", timer.running);
-      document.getElementById("timerStartIco").textContent = timer.running ? "❚❚" : "▶";
+      document.getElementById("timerStartIco").textContent = timer.running ? "❚❚" : "";
       document.getElementById("timerStartTxt").textContent = timer.running ? "Pause" : (timer.remaining < len ? "Resume" : (isBreak() ? "Start break" : "Start focus"));
 
       var c = cfg();
@@ -4360,17 +4369,17 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       chip.innerHTML = "";
       if (timer.running) chip.appendChild(el("span", "tc-dot"));
       chip.appendChild(document.createTextNode((timer.mode === "focus" ? "Focus " : "Break ") + face + (timer.running ? "" : " (paused)")));
-      document.title = timer.running ? "▶ " + face + " · " + modeName(timer.mode) + " · Study Tracker"
-        : (active ? "⏸ " + face + " · Paused · Study Tracker" : "FT-05 and AIATS-04 Study Tracker");
+      document.title = timer.running ? " " + face + " · " + modeName(timer.mode) + " · Study Tracker"
+        : (active ? " " + face + " · Paused · Study Tracker" : "FT-05 and AIATS-04 Study Tracker");
 
       var task = document.getElementById("pomoTask");
       if (timer.mode === "focus") {
         var t = logTargetSlot();
         if (t.log && t.slot && SLOT_INFO[t.slot]) {
           var sl = SLOT_INFO[t.slot].slot;
-          task.textContent = (getMode(t.slot) === "questions" ? "✍ " : "🎥 ") + topicLabel(sl);
+          task.textContent = (getMode(t.slot) === "questions" ? " " : " ") + topicLabel(sl);
         } else task.textContent = "";
-      } else task.textContent = timer.mode === "long" ? "Walk around, stretch, rest your eyes 👀" : "Stand up, stretch, look far away for 20 seconds";
+      } else task.textContent = timer.mode === "long" ? "Walk around, stretch, rest your eyes " : "Stand up, stretch, look far away for 20 seconds";
       zenUI(p, len);
     }
 
@@ -4605,7 +4614,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         msg = "Focus done" + (logged ? " · " + fm + " min logged" : "") + ". " + (timer.mode === "long" ? "Long break: " + longLen() + " min." : "Break: " + brk(breakLen()) + ".");
       } else {
         timer.mode = "focus";
-        msg = "Break over. Back to focus! 💪";
+        msg = "Break over. Back to focus! ";
       }
       timer.extra = 0;
       timer.remaining = modeLen();
@@ -4644,7 +4653,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     function updateGoalUI() {
       var today = getTodayISO(), m = minutesByDay[today] || 0, g = timer.goal || 180;
       var p = Math.min(100, Math.round(m / g * 100));
-      document.getElementById("goalSub").textContent = m + " of " + g + " min" + (m >= g ? " · goal met 🎉" : " · " + (g - m) + " min to go");
+      document.getElementById("goalSub").textContent = m + " of " + g + " min" + (m >= g ? " · goal met " : " · " + (g - m) + " min to go");
       document.getElementById("goalPct").textContent = p + "%";
       var fill = document.getElementById("goalFill");
       fill.style.width = p + "%";
@@ -4660,8 +4669,8 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         var row = el("div", "sess");
         row.appendChild(el("span", "s-time", l.at ? clock(l.at) : "Earlier"));
         var what = l.slot_id && SLOT_INFO[l.slot_id] ? topicLabel(SLOT_INFO[l.slot_id].slot) : "Today's total";
-        var icon = l.kind === "questions" ? "✍ " : l.kind === "lecture" ? "🎥 " : "";
-        row.appendChild(el("span", "s-what", icon + what + (l.distractions ? " · 😵" + l.distractions : "")));
+        var icon = l.kind === "questions" ? " " : l.kind === "lecture" ? " " : "";
+        row.appendChild(el("span", "s-what", icon + what + (l.distractions ? " · " + l.distractions : "")));
         row.appendChild(el("span", "s-min", l.minutes + "m"));
         list.appendChild(row);
       });
@@ -4693,7 +4702,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       chartDirty = true;
       updateMinutesUI();
       var g = timer.goal || 180;
-      if (before < g && before + mins >= g) setTimeout(function () { toast("Daily focus goal reached! 🎯"); haptic([20, 60, 20, 60, 40]); }, 1800);
+      if (before < g && before + mins >= g) setTimeout(function () { toast("Daily focus goal reached! "); haptic([20, 60, 20, 60, 40]); }, 1800);
       return true;
     }
 
@@ -4737,7 +4746,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       var week = 0, all = 0;
       for (var i = 0; i < 7; i++) week += minutesByDay[addDays(today, -i)] || 0;
       for (var k in minutesByDay) all += minutesByDay[k] || 0;
-      document.getElementById("minsPill").textContent = "⏱ " + t + " min today";
+      document.getElementById("minsPill").textContent = " " + t + " min today";
       document.getElementById("statToday").textContent = t;
       document.getElementById("statWeek").textContent = week;
       document.getElementById("statAll").textContent = all;
@@ -4798,7 +4807,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     document.getElementById("qAsk").addEventListener("click", function (e) {
       var b = e.target.closest("[data-qa]"); if (!b) return;
       var n = +b.getAttribute("data-qa"), slot = this.getAttribute("data-slot");
-      if (n && slot) { setQuestions(slot, getQ(slot) + n); toast("✍ +" + n + " questions logged"); }
+      if (n && slot) { setQuestions(slot, getQ(slot) + n); toast(" +" + n + " questions logged"); }
       this.hidden = true;
     });
     // focus mode
@@ -4845,7 +4854,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       if (timer.mode === "focus") {
         var t = logTargetSlot(), info = t.log && t.slot ? SLOT_INFO[t.slot] : null;
         tEl.textContent = info ? topicLabel(info.slot) : (t.log ? "Today's study" : "Free focus");
-        sEl.textContent = info ? info.slot.label + " · " + info.slot.tag + " · " + (getMode(t.slot) === "questions" ? "✍ Questions" : "🎥 Lectures") : "";
+        sEl.textContent = info ? info.slot.label + " · " + info.slot.tag + " · " + (getMode(t.slot) === "questions" ? " Questions" : " Lectures") : "";
       } else {
         tEl.textContent = timer.mode === "long" ? "Long break" : "Short break";
         sEl.textContent = timer.mode === "long" ? "Walk around, stretch, rest your eyes" : "Stand up, stretch, look far away for 20 seconds";
@@ -5204,6 +5213,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       }, { passive: true });
     })();
     function showTab(tab) {
+      document.body.classList.toggle("plan-tab", tab === "plan");
       if (tab === currentTab) {
         showHeaderFor(1000);
         if (tab === "plan") scrollToToday(true); else window.scrollTo({ top: 0, behavior: "smooth" });
@@ -5400,7 +5410,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         var id = t.getAttribute("data-id"), from = t._start == null ? getSlotPct(id) : t._start, to = +t.value;
         t._start = null;
         if (to >= from) return;
-        ask({ icon: "↩", title: "Lower this progress?", text: topicOf(id) + ": " + from + "% → " + to + "%. Keep the lower value, or put it back as it was?", ok: "Yes, change it", cancel: "Put back " + from + "%" })
+        ask({ icon: "", title: "Lower this progress?", text: topicOf(id) + ": " + from + "% → " + to + "%. Keep the lower value, or put it back as it was?", ok: "Yes, change it", cancel: "Put back " + from + "%" })
           .then(function (yes) { if (!yes) { setSlotProgress(id, from); toast("Kept at " + from + "%"); } });
       }, true);
 
@@ -5410,7 +5420,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         var id = t.getAttribute("data-id");
         if (t.classList.contains("tick-btn") && getSlotPct(id) === 100) {
           e.stopPropagation(); e.preventDefault();
-          ask({ icon: "↩", title: "Mark as not done?", text: topicOf(id) + " goes back to 0%.", ok: "Yes, untick", cancel: "Keep it done" })
+          ask({ icon: "", title: "Mark as not done?", text: topicOf(id) + " goes back to 0%.", ok: "Yes, untick", cancel: "Keep it done" })
             .then(function (yes) { if (yes) setSlotProgress(id, 0); });
         } else if (t.classList.contains("q-step") && +t.getAttribute("data-delta") < 0 && getQ(id) > 0) {
           e.stopPropagation(); e.preventDefault();
@@ -5426,7 +5436,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         var id = t.getAttribute("data-id"), cur = getQ(id), n = Math.max(0, parseInt(t.value, 10) || 0);
         if (n >= cur) return;
         e.stopPropagation();
-        ask({ icon: "↩", title: "Lower the question count?", text: topicOf(id) + ": " + cur + " → " + n + " questions.", ok: "Yes, change it", cancel: "Put back " + cur })
+        ask({ icon: "", title: "Lower the question count?", text: topicOf(id) + ": " + cur + " → " + n + " questions.", ok: "Yes, change it", cancel: "Put back " + cur })
           .then(function (yes) { if (yes) setQuestions(id, n); else { t.value = String(cur); toast("Kept at " + cur + " questions"); } });
       }, true);
 
@@ -5438,11 +5448,11 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         if (!m) return;
         if (act === "rev" && m.revised) {
           e.stopPropagation();
-          ask({ icon: "↩", title: "Move back to “To revise”?", text: (m.topic || m.subject) + " will show up again in your revision list.", ok: "Yes, move back", cancel: "Keep revised" })
+          ask({ icon: "", title: "Move back to “To revise”?", text: (m.topic || m.subject) + " will show up again in your revision list.", ok: "Yes, move back", cancel: "Keep revised" })
             .then(function (yes) { if (!yes) return; m.revised = false; enqueue("set_mistake_revised", { id: id, revised: false }, "rev:" + id, 0); renderMistakes(); });
         } else if (act === "del") {
           e.stopPropagation();
-          ask({ icon: "🗑", title: "Delete this mistake?", text: (m.topic || m.subject) + (m.note ? " — " + m.note : "") , ok: "Yes, delete", cancel: "Keep it", danger: true })
+          ask({ icon: "", title: "Delete this mistake?", text: (m.topic || m.subject) + (m.note ? " — " + m.note : "") , ok: "Yes, delete", cancel: "Keep it", danger: true })
             .then(function (yes) { if (!yes) return; mistakes = mistakes.filter(function (x) { return x.id !== id; }); enqueue("delete_mistake", { id: id }, null, 0); renderMistakes(); toast("Mistake deleted"); });
         }
       }, true);
@@ -5540,7 +5550,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       timerSkip = function () {
         var done = inProgressFocus();
         if (done < 20) { _skip(); return; }
-        ask({ icon: "⏭", title: "Skip to the break?", text: "This session isn't finished, so it won't count as a completed session. Focused minutes still get logged.", ok: "Yes, skip", cancel: "Keep focusing" })
+        ask({ icon: "", title: "Skip to the break?", text: "This session isn't finished, so it won't count as a completed session. Focused minutes still get logged.", ok: "Yes, skip", cancel: "Keep focusing" })
           .then(function (yes) { if (!yes) return; forgeAnim("fade", 1000); _skip(); });
       };
       document.querySelector(".pomo-ctrls").addEventListener("click", function (e) {
@@ -5586,7 +5596,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         var today = getTodayISO(), wk = weekAgoISO();
         var list = sky.stars.filter(function (x) { return skyRange === "all" ? true : skyRange === "week" ? x.day >= wk : x.day === today; });
         document.getElementById("skyEmpty").hidden = list.length > 0;
-        document.getElementById("skyEmpty").textContent = total ? (skyRange === "today" ? "No stars yet today. Finish a focus session to light one ✨" : "No stars in this range yet ✨") : "Finish a focus session to light your first star ✨";
+        document.getElementById("skyEmpty").textContent = total ? (skyRange === "today" ? "No stars yet today. Finish a focus session to light one " : "No stars in this range yet ") : "Finish a focus session to light your first star ";
         // positions: one band per day, stars of a day near each other
         var days = {}; list.forEach(function (st) { (days[st.day] = days[st.day] || []).push(st); });
         var dayKeys = Object.keys(days).sort();
@@ -5628,8 +5638,8 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         var nx = null, prevAt = 0; for (var m = 0; m < MILES.length; m++) { if (total < MILES[m][0]) { nx = MILES[m]; break; } prevAt = MILES[m][0]; }
         var ne = document.getElementById("skyNext");
         ne.innerHTML = "";
-        if (nx) { ne.appendChild(document.createTextNode((nx[0] - total) + " more star" + (nx[0] - total === 1 ? "" : "s") + " to unlock " + nx[1] + " in your sky ✨")); var bar = el("div", "sn-bar"), fi = document.createElement("i"); fi.style.width = Math.round((total - prevAt) / (nx[0] - prevAt) * 100) + "%"; bar.appendChild(fi); ne.appendChild(bar); }
-        else ne.textContent = "Your sky is complete. Keep the streak glowing 🌌";
+        if (nx) { ne.appendChild(document.createTextNode((nx[0] - total) + " more star" + (nx[0] - total === 1 ? "" : "s") + " to unlock " + nx[1] + " in your sky ")); var bar = el("div", "sn-bar"), fi = document.createElement("i"); fi.style.width = Math.round((total - prevAt) / (nx[0] - prevAt) * 100) + "%"; bar.appendChild(fi); ne.appendChild(bar); }
+        else ne.textContent = "Your sky is complete. Keep the streak glowing ";
         forgeSky();
       }
       document.getElementById("skySeg").addEventListener("click", function (e) {
@@ -5688,7 +5698,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         } else {
           heroId = null; live.classList.add("idle");
           document.getElementById("thWhen").textContent = "Today"; document.getElementById("thSlot").textContent = "Free day";
-          document.getElementById("thTopic").textContent = "No slots planned today. Revise your mistakes list 📒";
+          document.getElementById("thTopic").textContent = "No slots planned today. Revise your mistakes list ";
           document.getElementById("thBadge").hidden = true; document.getElementById("thPct").textContent = "";
           document.getElementById("thJump").hidden = true;
         }
@@ -5803,7 +5813,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     function applyView(v) {
       document.body.classList.toggle("desk", v === "desk");
       var b = document.getElementById("viewBtn");
-      b.textContent = v === "desk" ? "📱 Mobile view" : "💻 PC view";
+      b.textContent = v === "desk" ? " Mobile view" : " PC view";
       b.setAttribute("aria-label", v === "desk" ? "Switch to mobile layout" : "Switch to PC layout");
       document.getElementById("appHeader").classList.remove("hdr-hide");
       setHeaderHeight();
@@ -5825,7 +5835,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         setTimeout(go, 150);
         setTimeout(function () { root.classList.remove("vt-fade"); }, 500);
       }
-      setTimeout(function () { toast(next === "desk" ? "💻 PC view on" : "📱 Mobile view on"); }, 300);
+      setTimeout(function () { toast(next === "desk" ? " PC view on" : " Mobile view on"); }, 300);
     }
     document.getElementById("viewBtn").addEventListener("click", switchView);
 
@@ -6109,7 +6119,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
           else {
             v = { ok: true, kind: "min", minutes: n };
             msg.textContent = "Focus for " + durTxt(n * 60) + " · ends at " + clock(now + n * 60000);
-            goBtn.textContent = "▶ Start " + n + " min focus";
+            goBtn.textContent = " Start " + n + " min focus";
           }
         } else {
           var r = rangeOf(now);
@@ -6119,10 +6129,10 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
             if (r.future) {
               var wait = Math.round((r.s - now) / 1000);
               msg.textContent = "Starts in " + durTxt(wait) + " at " + clock(r.s) + ", then focus " + durTxt(r.secs) + " until " + clock(r.e) + ".";
-              goBtn.textContent = "🕒 Schedule · starts " + clock(r.s);
+              goBtn.textContent = " Schedule · starts " + clock(r.s);
             } else {
               msg.textContent = "Start time has passed, so focus runs now for " + durTxt(r.secs) + " until " + clock(r.e) + ".";
-              goBtn.textContent = "▶ Start · " + durTxt(r.secs) + " until " + clock(r.e);
+              goBtn.textContent = " Start · " + durTxt(r.secs) + " until " + clock(r.e);
             }
           }
         }
@@ -6295,7 +6305,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       }
       function askCancelWait() {
         var r = timer.range || {};
-        ask({ icon: "🕒", title: "Cancel the scheduled session?", text: "Focus is set for " + clock(r.startAt) + " – " + clock(r.endAt) + ".", ok: "Yes, cancel", cancel: "Keep it" })
+        ask({ icon: "", title: "Cancel the scheduled session?", text: "Focus is set for " + clock(r.startAt) + " – " + clock(r.endAt) + ".", ok: "Yes, cancel", cancel: "Keep it" })
           .then(function (yes) { if (yes) cancelWait(); });
       }
       var _reset = timerReset, _skip = timerSkip;
@@ -6327,10 +6337,10 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       function closeEnd() { endSheet.classList.remove("open"); }
       function showEnd(wasFocus, mins, quiet) {
         var nextBreak = timer.mode === "long" ? longLen() + " min long break" : brk(breakLen());
-        $("endIco").textContent = wasFocus ? "✓" : "☕";
+        $("endIco").textContent = wasFocus ? "✓" : "";
         $("endTitle").textContent = wasFocus ? "Focus session done!" : "Break's over";
         $("endText").textContent = wasFocus ? mins + " min of focus finished. Nice work. What next?" : "Ready for the next round? Start a new timer, or take another break.";
-        $("endBreak").textContent = "☕ Take a break · " + (timer.mode === "focus" ? brk(breakLen()) : nextBreak);
+        $("endBreak").textContent = " Take a break · " + (timer.mode === "focus" ? brk(breakLen()) : nextBreak);
         $("endBreak").className = "modal-btn " + (wasFocus ? "primary" : "end-new");
         $("endNew").className = "modal-btn " + (wasFocus ? "end-new" : "primary");
         var open = function () { endSheet.classList.add("open"); };
@@ -6400,8 +6410,8 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         $("ringProg").style.strokeDashoffset = String(RING_C);
         $("ringKnob").style.transform = "rotate(0deg)";
         var ps = document.querySelectorAll("#presetBar .pp-btn"); for (var i = 0; i < ps.length; i++) ps[i].disabled = true;
-        var chip = $("timerChip"); chip.hidden = currentTab === "timer"; chip.textContent = "🕒 Focus in " + face;
-        document.title = "🕒 " + face + " · Focus starts soon · Study Tracker";
+        var chip = $("timerChip"); chip.hidden = currentTab === "timer"; chip.textContent = " Focus in " + face;
+        document.title = " " + face + " · Focus starts soon · Study Tracker";
         $("ziMode").textContent = "Waiting to start";
         $("ziEnds").textContent = "Starts " + clock(r.startAt) + " · ends " + clock(r.endAt);
         $("zsNext").textContent = "Then: focus until " + clock(r.endAt);
@@ -6468,7 +6478,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       var SWKEY='ft05_stopwatch_v1',sw={elapsed:0,startedAt:0};try{var saved=JSON.parse(localStorage.getItem(SWKEY));if(saved)sw=saved;}catch(e){}
       function swElapsed(){return sw.elapsed+(sw.startedAt?Math.max(0,Date.now()-sw.startedAt):0);}
       function swSave(){try{localStorage.setItem(SWKEY,JSON.stringify(sw));}catch(e){}}
-      function swPaint(){var ms=swElapsed(),sec=Math.floor(ms/1000),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),r=sec%60;document.getElementById('stopwatchFace').textContent=[h,m,r].map(function(x){return String(x).padStart(2,'0');}).join(':');document.getElementById('stopwatch').classList.toggle('running',!!sw.startedAt);document.getElementById('swStart').textContent=sw.startedAt?'Ⅱ Pause':'▶ Start';updateDesk();}
+      function swPaint(){var ms=swElapsed(),sec=Math.floor(ms/1000),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),r=sec%60;document.getElementById('stopwatchFace').textContent=[h,m,r].map(function(x){return String(x).padStart(2,'0');}).join(':');document.getElementById('stopwatch').classList.toggle('running',!!sw.startedAt);document.getElementById('swStart').textContent=sw.startedAt?'Ⅱ Pause':' Start';updateDesk();}
       document.getElementById('swStart').addEventListener('click',function(){if(sw.startedAt){sw.elapsed=swElapsed();sw.startedAt=0;}else sw.startedAt=Date.now();swSave();swPaint();});
       document.getElementById('swReset').addEventListener('click',function(){sw={elapsed:0,startedAt:0};swSave();swPaint();});
       document.getElementById('swFinish').addEventListener('click',function(){var mins=Math.floor(swElapsed()/60000);if(mins<1){toast('Study for at least 1 minute before saving a stopwatch session');return;}var at=Date.now(),logged=Math.min(180,mins);logStudy(logged,at);sw={elapsed:0,startedAt:0};swSave();swPaint();updateGoalUI();toast('Stopwatch session logged · '+logged+' min');});
