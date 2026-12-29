@@ -1231,6 +1231,35 @@
   </style>
 
 
+  <style id="tracker-refresh-polish">
+    /* User-controlled surface colors and compact, always-visible sticky plan header */
+    html[data-user-colors="1"] body { --bg:var(--user-bg) !important; --text:var(--user-fg) !important; }
+    html body .header { transform-origin: top center; transition: transform .42s cubic-bezier(.22,.9,.25,1), max-height .42s ease, padding .42s ease, box-shadow .3s ease, opacity .3s ease; }
+    html body .header.hdr-compact { transform: scale(.965); padding-top: calc(5px + env(safe-area-inset-top)); padding-bottom: 5px; box-shadow: 0 8px 22px rgba(0,0,0,.12); }
+    html body .header.hdr-hide { transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
+    .pomo-fullscreen-top { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:0 13px; border:1px solid var(--border); border-radius:999px; background:var(--surface-alt); color:var(--text); font:inherit; font-size:12px; font-weight:800; cursor:pointer; transition:transform .18s ease, background .2s ease; }
+    .pomo-fullscreen-top:hover { transform:translateY(-1px); background:color-mix(in srgb,var(--primary) 10%,var(--surface)); }
+    body.desk #viewTimer > .panel.pomo { min-width:0; }
+    body.desk .pomo-body { display:grid; grid-template-columns:minmax(220px,.8fr) minmax(430px,1.4fr); align-items:center; column-gap:clamp(20px,4vw,58px); }
+    body.desk #viewTimer > .panel.pomo { max-width:1180px; width:calc(100% - 28px); margin-inline:auto; }
+    body.desk .pomo-fullscreen-top { grid-column:1 / -1; }
+    body.desk .pomo-presets, body.desk .timer-focus-quick, body.desk .pomo-task, body.desk .pomo-ctrls, body.desk .pomo-keys, body.desk .pomo-quick { grid-column:2; }
+    body.desk .pomo-ring-area, body.desk .pomo-clock, body.desk .ring-wrap { grid-column:1; }
+    .fc-subject-wrap { margin:10px 0 14px; display:grid; gap:6px; }
+    .fc-subject-wrap label { font-size:12px; font-weight:800; color:var(--text-muted); }
+    .fc-subject-wrap select { width:100%; min-height:44px; padding:8px 10px; border:1px solid var(--border); border-radius:10px; background:var(--surface-alt); color:var(--text); font:inherit; font-weight:700; }
+    .plan-slot-tools { display:flex; align-items:center; gap:6px; margin-top:8px; flex-wrap:wrap; }
+    .plan-slot-tools .time-label { font-size:11px; color:var(--text-muted); font-weight:700; }
+    .plan-slot-tools input[type=time] { width:112px; min-height:34px; padding:4px 7px; border:1px solid var(--border); border-radius:8px; background:var(--surface-alt); color:var(--text); font:inherit; font-size:12px; }
+    .slot-order-btn { min-width:34px; min-height:34px; border:1px solid var(--border); border-radius:8px; background:var(--surface-alt); color:var(--text); font-weight:900; cursor:pointer; }
+    .slot-order-btn:disabled { opacity:.38; cursor:not-allowed; }
+    .ap-custom-colors { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+    .ap-custom-colors label { display:grid; gap:6px; color:var(--text-muted); font-size:12px; font-weight:800; }
+    .ap-custom-colors input[type=color] { width:100%; height:42px; padding:3px; border:1px solid var(--border); border-radius:10px; background:var(--surface-alt); cursor:pointer; }
+    .ap-custom-colors button { grid-column:1 / -1; justify-self:start; }
+    @media (max-width:760px) { body.desk .pomo-body { display:flex; flex-direction:column; } }
+    @media (prefers-reduced-motion:reduce) { html body .header, .pomo-fullscreen-top { transition:none !important; } }
+  </style>
   <style id="v4-modes-motion">
     /* ===== v4: lectures / questions, transitions, smooth scrolling (mobile) ===== */
     html { scroll-padding-top: calc(var(--hdr, 220px) + 10px); overscroll-behavior-y: contain; -webkit-text-size-adjust: 100%; }
@@ -2488,6 +2517,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
   <section class="container view" id="viewTimer" data-view="timer" hidden>
     <div class="panel pomo" id="pomoPanel">
       <div class="panel-body pomo-body">
+        <button class="pomo-fullscreen-top" id="timerTopFullscreen" type="button" aria-label="Open full-screen focus mode">⛶ Full-screen focus</button>
         <div class="timer-focus-quick" id="timerFocusQuick"></div>
         <div class="pomo-presets" id="presetBar" role="group" aria-label="Timer preset">
           <button class="pp-btn" type="button" data-preset="25"><b>25</b><span>/ 1:30</span></button>
@@ -2670,6 +2700,9 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
           <button class="pq" type="button" data-sound="bell">🔔 Bell</button>
           <button class="pq" type="button" data-sound="chime">🎐 Chime</button>
           <button class="pq" type="button" data-sound="digital">⏰ Digital</button>
+          <button class="pq" type="button" data-sound="marimba">🎼 Marimba</button>
+          <button class="pq" type="button" data-sound="ascending">✨ Ascending</button>
+          <button class="pq" type="button" data-sound="soft">🫧 Soft pulse</button>
           <button class="pq" type="button" data-sound="off">🔕 Off</button>
         </div>
         <div class="field-label">Focus sound (plays only during focus)</div>
@@ -2678,6 +2711,9 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
           <button class="pq" type="button" data-noise="brown">🌊 Brown noise</button>
           <button class="pq" type="button" data-noise="rain">🌧 Rain</button>
           <button class="pq" type="button" data-noise="white">💨 White</button>
+          <button class="pq" type="button" data-noise="pink">🌸 Pink noise</button>
+          <button class="pq" type="button" data-noise="fan">🌀 Fan</button>
+          <button class="pq" type="button" data-noise="fireplace">🔥 Fireplace</button>
         </div>
         <div class="vol-row"><span>🔈</span><input type="range" id="noiseVol" min="0" max="100" step="5" aria-label="Focus sound volume"><span>🔊</span></div>
       </div>
@@ -2823,6 +2859,12 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       <div class="ap-preview"><span class="ap-dot"></span><div><b id="apName">Mint</b><br>Applies to every tab instantly</div></div>
       <div class="label">Palette</div>
       <div class="ap-grid" id="apGrid"><button class="ap-sw" type="button" data-pal="mint"><i style="background:linear-gradient(135deg,#3aa597,#5b9bd5)"></i>Mint</button><button class="ap-sw" type="button" data-pal="ocean"><i style="background:linear-gradient(135deg,#4a8fc4,#5fb3c8)"></i>Ocean</button><button class="ap-sw" type="button" data-pal="lavender"><i style="background:linear-gradient(135deg,#8a7cc4,#b28fc9)"></i>Lavender</button><button class="ap-sw" type="button" data-pal="sage"><i style="background:linear-gradient(135deg,#6f9a6a,#a3b97a)"></i>Sage</button><button class="ap-sw" type="button" data-pal="peach"><i style="background:linear-gradient(135deg,#d98b6a,#e6b07a)"></i>Peach</button><button class="ap-sw" type="button" data-pal="rose"><i style="background:linear-gradient(135deg,#c97b93,#d9a0b4)"></i>Rose</button><button class="ap-sw" type="button" data-pal="sky"><i style="background:linear-gradient(135deg,#6b8fd6,#8fb5e8)"></i>Sky</button><button class="ap-sw" type="button" data-pal="sand"><i style="background:linear-gradient(135deg,#a8916a,#c4ad7f)"></i>Sand</button><button class="ap-sw" type="button" data-pal="forest"><i style="background:linear-gradient(135deg,#2f8a5f,#4aa3a0)"></i>Forest</button><button class="ap-sw" type="button" data-pal="sunset"><i style="background:linear-gradient(135deg,#e0705a,#9b6bd6)"></i>Sunset</button><button class="ap-sw" type="button" data-pal="midnight"><i style="background:linear-gradient(135deg,#4f5fd6,#36b5d8)"></i>Midnight</button><button class="ap-sw" type="button" data-pal="berry"><i style="background:linear-gradient(135deg,#a54a8f,#e0668a)"></i>Berry</button><button class="ap-sw" type="button" data-pal="lagoon"><i style="background:linear-gradient(135deg,#1f9aa6,#7cc36a)"></i>Lagoon</button><button class="ap-sw" type="button" data-pal="coffee"><i style="background:linear-gradient(135deg,#8a5a3c,#c58b4f)"></i>Coffee</button><button class="ap-sw" type="button" data-pal="slate"><i style="background:linear-gradient(135deg,#4b5d73,#7f93ab)"></i>Slate</button><button class="ap-sw" type="button" data-pal="aurora"><i style="background:linear-gradient(135deg,#2bb39a,#8a63d2)"></i>Aurora</button><button class="ap-sw" type="button" data-pal="coral"><i style="background:linear-gradient(135deg,#ec6f70,#f2aa65)"></i>Coral</button><button class="ap-sw" type="button" data-pal="indigo"><i style="background:linear-gradient(135deg,#6558c8,#7697ed)"></i>Indigo</button><button class="ap-sw" type="button" data-pal="lemon"><i style="background:linear-gradient(135deg,#a2a82f,#64a875)"></i>Lemon</button><button class="ap-sw" type="button" data-pal="plum"><i style="background:linear-gradient(135deg,#9857a6,#df7b9b)"></i>Plum</button><button class="ap-sw" type="button" data-pal="glacier"><i style="background:linear-gradient(135deg,#368fa8,#68c5ca)"></i>Glacier</button></div>
+      <div class="label">Custom colours · independent of palette</div>
+      <div class="ap-custom-colors">
+        <label>Website background<input type="color" id="customBgColor" value="#f1f5f9" aria-label="Custom website background colour"></label>
+        <label>Font / text colour<input type="color" id="customTextColor" value="#0f172a" aria-label="Custom font colour"></label>
+        <button class="small-btn" type="button" id="resetCustomColors">Reset custom colours</button>
+      </div>
       <div class="label">Mode</div>
       <div class="ap-seg" id="apMode"><button type="button" data-mode="light">☀ Light</button><button type="button" data-mode="dark">🌙 Dark</button></div>
       <div class="label">Text size</div>
@@ -2849,6 +2891,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         </div>
         <div class="fc-quick" id="fcRangeQuick"><button type="button" class="pq" data-now="1">Start now</button><button type="button" class="pq" data-plus="25">End +25</button><button type="button" class="pq" data-plus="50">End +50</button><button type="button" class="pq" data-plus="90">End +90</button></div>
       </div>
+      <div class="fc-subject-wrap"><label for="fcSubject">Study subject</label><select id="fcSubject" aria-label="Choose subject to study during this session"></select></div>
       <div class="fc-msg" id="fcMsg" aria-live="polite"></div>
       <div class="sheet-btns fc-btns">
         <button class="modal-btn primary" id="fcGo" type="button">Start focus</button>
@@ -3514,6 +3557,14 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
 
     // ---------- now / up next ----------
     function nowSlot() {
+      var day=dayByISO(getTodayISO());
+      if(day&&day.slots&&day.slots.length){
+        var now=new Date(), mins=now.getHours()*60+now.getMinutes(), starts=day.slots.map(function(sl,i){var t=getPlanTime(sl.id,i).split(":");return (+t[0])*60+(+t[1]);});
+        var idx=-1; for(var i=0;i<starts.length;i++) if(starts[i]<=mins) idx=i;
+        if(idx<0) return {i:0,kind:"next"};
+        if(idx+1<starts.length && starts[idx+1]>mins && starts[idx+1]-mins<=90) return {i:idx+1,kind:"next"};
+        return {i:idx,kind:"now"};
+      }
       var h = new Date().getHours();
       if (h < 13) return { i: 0, kind: "next" };
       if (h < 16) return { i: 0, kind: "now" };
@@ -3755,6 +3806,10 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       span.textContent = m ? "⏱ " + m + " min focused" : "";
     }
 
+    var PLAN_PREFS_KEY = "ft05_plan_time_order_v1", planPrefs = (function(){ try { return JSON.parse(localStorage.getItem("ft05_plan_time_order_v1")) || {times:{},order:{}}; } catch(e) { return {times:{},order:{}}; } })();
+    function savePlanPrefs(){ try { localStorage.setItem(PLAN_PREFS_KEY, JSON.stringify(planPrefs)); } catch(e) {} }
+    function getPlanTime(id, index){ var defaults=["13:00","16:00","21:00","23:00"]; return planPrefs.times[id] || defaults[Math.min(index, defaults.length-1)]; }
+
     function buildDay(day, todayISO) {
       var dayPct = getDayPct(day);
       var isToday = day.iso === todayISO;
@@ -3786,7 +3841,16 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       card.appendChild(head);
 
       var slotsWrap = el("div", "day-slots");
-      for (var j = 0; j < day.slots.length; j++) slotsWrap.appendChild(buildSlot(day.slots[j]));
+      for (var j = 0; j < day.slots.length; j++) {
+        var built = buildSlot(day.slots[j]);
+        var tools = el("div", "plan-slot-tools");
+        tools.appendChild(el("span", "time-label", "Start"));
+        var time = document.createElement("input"); time.type = "time"; time.className = "plan-slot-time"; time.setAttribute("aria-label", "Start time for " + day.slots[j].label);
+        time.value = getPlanTime(day.slots[j].id, j); time.setAttribute("data-plan-time", day.slots[j].id); tools.appendChild(time);
+        var up = document.createElement("button"); up.type = "button"; up.className = "slot-order-btn"; up.textContent = "↑"; up.title = "Move earlier in today's plan"; up.setAttribute("data-slot-move", "-1"); up.setAttribute("data-move-id", day.slots[j].id); up.disabled = j === 0; tools.appendChild(up);
+        var down = document.createElement("button"); down.type = "button"; down.className = "slot-order-btn"; down.textContent = "↓"; down.title = "Move later in today's plan"; down.setAttribute("data-slot-move", "1"); down.setAttribute("data-move-id", day.slots[j].id); down.disabled = j === day.slots.length - 1; tools.appendChild(down);
+        built.appendChild(tools); slotsWrap.appendChild(built);
+      }
       card.appendChild(slotsWrap);
       if (day.slots.length > 1) {
         var dots = el("div", "slot-dots");
@@ -3824,7 +3888,11 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       }
 
       var frag = document.createDocumentFragment();
-      for (var k = 0; k < list.length; k++) frag.appendChild(buildDay(list[k], todayISO));
+      for (var k = 0; k < list.length; k++) {
+        var order = planPrefs.order && planPrefs.order[list[k].iso];
+        if (Array.isArray(order) && order.length) { var rank={}; order.forEach(function(id,i){rank[id]=i;}); list[k].slots.sort(function(a,b){return (rank[a.id]===undefined?999:rank[a.id])-(rank[b.id]===undefined?999:rank[b.id]);}); }
+        frag.appendChild(buildDay(list[k], todayISO));
+      }
       if (!list.length) frag.appendChild(el("div", "empty-state", "No study days match this filter right now."));
 
       container.textContent = "";
@@ -4339,6 +4407,12 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
           for (var r = 0; r < 2; r++) { var t = t0 + r * 1.1; tone(660, t, 1.6, "sine", 0.22); tone(1320, t, 1.0, "sine", 0.08); tone(1980, t, 0.6, "sine", 0.04); }
         } else if (kind === "chime") {
           [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, t0 + i * 0.18, 1.2, "triangle", 0.16); });
+        } else if (kind === "marimba") {
+          [659.25, 783.99, 987.77, 783.99, 1046.5].forEach(function(f,i){tone(f,t0+i*.16,.72,"sine",.16);tone(f*2,t0+i*.16,.35,"sine",.035);});
+        } else if (kind === "ascending") {
+          [392,494,587,784,988].forEach(function(f,i){tone(f,t0+i*.14,.9,"triangle",.15);});
+        } else if (kind === "soft") {
+          [440,554.37,659.25].forEach(function(f,i){tone(f,t0+i*.34,1.35,"sine",.12);});
         } else {
           for (var i = 0; i < 3; i++) for (var k = 0; k < 2; k++) tone(880, t0 + i * 0.5 + k * 0.12, 0.09, "square", 0.06);
         }
@@ -4350,12 +4424,15 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       for (var i = 0; i < len; i++) {
         var w = Math.random() * 2 - 1;
         if (type === "brown") { last = (last + 0.02 * w) / 1.02; data[i] = last * 3.5; }
-        else if (type === "rain") { b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.95 * b2 + w * 0.048; data[i] = (b0 + b1 + b2 + w * 0.05) * 0.9; }
+        else if (type === "rain" || type === "fireplace") { b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.95 * b2 + w * 0.048; data[i] = (b0 + b1 + b2 + w * 0.05) * (type === "rain" ? .9 : .48); }
+        else if (type === "pink") { b0=.99886*b0+w*.0555179; b1=.99332*b1+w*.0750759; b2=.969*b2+w*.153852; data[i]=(b0+b1+b2+w*.5362)*.11; }
+        else if (type === "fan") { b0=.94*b0+w*.09; data[i]=(b0*.25 + Math.sin(i/audioCtx.sampleRate*2*Math.PI*90)*.05)*.7; }
         else data[i] = w * 0.35;
       }
       var src = audioCtx.createBufferSource(); src.buffer = buf; src.loop = true;
       var out = src;
-      if (type === "rain") { var f = audioCtx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 2600; src.connect(f); out = f; }
+      if (type === "rain" || type === "fireplace") { var f = audioCtx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = type === "rain" ? 2600 : 1100; src.connect(f); out = f; }
+      if (type === "fan") { var fanFilter=audioCtx.createBiquadFilter(); fanFilter.type="lowpass"; fanFilter.frequency.value=520; src.connect(fanFilter); out=fanFilter; }
       return { src: src, out: out };
     }
     function stopNoise() {
@@ -4592,6 +4669,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
 
     function logTargetSlot() {
       var v = document.getElementById("logTarget").value;
+      if (timer.mode === "focus" && timer.focusTarget && timer.focusTarget !== "auto" && SLOT_INFO[timer.focusTarget]) return { log: true, slot: timer.focusTarget };
       if (v === "none") return { log: false };
       if (v === "day") return { log: true, slot: null };
       if (v === "auto") return { log: true, slot: currentSlotId() };
@@ -4621,12 +4699,14 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
 
     function buildLogTargets() {
       var sel = document.getElementById("logTarget");
-      var prev = sel.value || "auto";
+      var prev = timer.mode === "focus" && timer.focusTarget && timer.focusTarget !== "auto" ? timer.focusTarget : (sel.value || "auto");
       sel.textContent = "";
       var day = dayByISO(getTodayISO());
       var opts = [];
       if (day) opts.push(["auto", "Current slot (auto)"]);
       if (day) for (var i = 0; i < day.slots.length; i++) opts.push([day.slots[i].id, day.slots[i].label + ": " + topicLabel(day.slots[i])]);
+      var remembered = ""; try { remembered = localStorage.getItem("ft05_focus_target_v1") || ""; } catch(e) {}
+      if (remembered && SLOT_INFO[remembered] && !opts.some(function(o){return o[0]===remembered;})) opts.push([remembered, "Chosen subject · " + topicLabel(SLOT_INFO[remembered].slot)]);
       opts.push(["day", "Today's total only"]);
       opts.push(["none", "Don't log"]);
       var found = false;
@@ -4744,6 +4824,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     document.getElementById("zenBtn").addEventListener("click", function () { if (window.enterFocusMode) window.enterFocusMode(); else { if (currentTab !== "timer") showTab("timer"); setZen(true); } });
     document.getElementById("zenExit").addEventListener("click", function () { setZen(false); });
     document.getElementById("zenFs").addEventListener("click", toggleFullscreen);
+    document.getElementById("timerTopFullscreen").addEventListener("click", function(){ if(currentTab!=="timer") showTab("timer"); window.enterFocusMode(); });
     document.getElementById("zsAuto").addEventListener("click", function () { document.getElementById("swAutoBreak").click(); timerUI(); });
     document.addEventListener("fullscreenchange", function () {
       document.body.classList.toggle("is-fs", !!document.fullscreenElement);
@@ -4814,7 +4895,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       var b = e.target.closest("[data-goal]"); if (!b) return;
       timer.goal = +b.getAttribute("data-goal"); haptic(6); saveTimer(); updateGoalUI();
     });
-    document.getElementById("logTarget").addEventListener("change", updateLogHint);
+    document.getElementById("logTarget").addEventListener("change", function(){ updateLogHint(); try { if(this.value!=="auto"&&this.value!=="day"&&this.value!=="none") localStorage.setItem("ft05_focus_target_v1",this.value); else localStorage.removeItem("ft05_focus_target_v1"); } catch(e) {} });
     document.getElementById("timerChip").addEventListener("click", function () { showTab("timer"); });
 
     // ---------- 7-day chart ----------
@@ -5106,6 +5187,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         var y = Math.max(0, window.scrollY), dy = y - lastY;
         lastY = y;
         hdr.classList.toggle("scrolled", y > 6);
+        hdr.classList.toggle("hdr-compact", y > 90);
         var max = document.documentElement.scrollHeight - window.innerHeight;
         var p = max > 0 ? Math.min(1, y / max) : 0;
         prog.style.transform = "scaleX(" + p.toFixed(4) + ")";
@@ -5114,8 +5196,8 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         if (Date.now() < hdrLockUntil || busyTyping()) { travel = 0; return; }
         if (y < hdr.offsetHeight * 0.6) { hdr.classList.remove("hdr-hide"); travel = 0; return; }
         travel = (dy > 0) === (travel > 0) ? travel + dy : dy;
-        if (travel > 24) hdr.classList.add("hdr-hide");
-        else if (travel < -18) hdr.classList.remove("hdr-hide");
+        /* Keep the plan header available: it compacts smoothly instead of disappearing. */
+        hdr.classList.remove("hdr-hide");
       }
       window.addEventListener("scroll", function () {
         if (!ticking) { ticking = true; requestAnimationFrame(onFrame); }
@@ -5195,6 +5277,19 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       } else if (target.classList.contains("note-cancel")) {
         closeNote(id);
       }
+    });
+
+    daysContainer.addEventListener("change", function(e){
+      var input=e.target.closest("[data-plan-time]"); if(!input) return;
+      planPrefs.times=planPrefs.times||{}; planPrefs.times[input.getAttribute("data-plan-time")]=input.value; savePlanPrefs(); updateNowUI(); refreshHero();
+      toast("Study start time saved");
+    });
+    daysContainer.addEventListener("click", function(e){
+      var b=e.target.closest("[data-slot-move]"); if(!b) return;
+      var card=b.closest(".day-card"), iso=card&&card.getAttribute("data-iso"), day=iso&&dayByISO(iso); if(!day) return;
+      var id=b.getAttribute("data-move-id"), from=day.slots.findIndex(function(x){return x.id===id;}), to=from+parseInt(b.getAttribute("data-slot-move"),10);
+      if(from<0||to<0||to>=day.slots.length) return;
+      var item=day.slots.splice(from,1)[0]; day.slots.splice(to,0,item); planPrefs.order=planPrefs.order||{}; planPrefs.order[iso]=day.slots.map(function(x){return x.id;}); savePlanPrefs(); render(); toast("Plan order updated");
     });
 
     // ---------- chapter highlight: click "2/4" to see every slot of that chapter ----------
@@ -5568,7 +5663,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         }
         if (timer.running || timer.waitUntil) { showTab("timer"); toast("Timer is already running · logging to " + topicOf(id)); timerUI(); return; }
         // Never start straight away: ask for minutes or a time range first.
-        if (window.openFocusChooser) window.openFocusChooser({ zen: true, label: id && SLOT_INFO[id] ? topicOf(id) : "" });
+        if (window.openFocusChooser) window.openFocusChooser({ zen: true, target: id && SLOT_INFO[id] ? id : undefined, label: id && SLOT_INFO[id] ? topicOf(id) : "" });
       }
       function heroSlot() {
         var day = dayByISO(getTodayISO()); if (!day) return null;
@@ -5750,6 +5845,11 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         document.getElementById("apName").textContent = (NAMES[p] || "Mint") + (dark ? " · Dark" : " · Light");
         var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", COLORS[p] || "#3aa597");
       }
+      var bgPicker=document.getElementById("customBgColor"), textPicker=document.getElementById("customTextColor"), colorKey="ft05_custom_colors_v1";
+      function applyCustomColors(){ try { var c=JSON.parse(localStorage.getItem(colorKey)||"null"); if(c&&/^#[0-9a-f]{6}$/i.test(c.bg)&&/^#[0-9a-f]{6}$/i.test(c.text)){root.style.setProperty("--user-bg",c.bg);root.style.setProperty("--user-fg",c.text);root.setAttribute("data-user-colors","1");bgPicker.value=c.bg;textPicker.value=c.text;} } catch(e){} }
+      function setCustomColors(){ var c={bg:bgPicker.value,text:textPicker.value};root.style.setProperty("--user-bg",c.bg);root.style.setProperty("--user-fg",c.text);root.setAttribute("data-user-colors","1");try{localStorage.setItem(colorKey,JSON.stringify(c));}catch(e){} }
+      applyCustomColors(); bgPicker.addEventListener("input",setCustomColors); textPicker.addEventListener("input",setCustomColors);
+      document.getElementById("resetCustomColors").addEventListener("click",function(){root.removeAttribute("data-user-colors");root.style.removeProperty("--user-bg");root.style.removeProperty("--user-fg");try{localStorage.removeItem(colorKey);}catch(e){}bgPicker.value=document.body.classList.contains("dark")?"#0f172a":"#f1f5f9";textPicker.value=document.body.classList.contains("dark")?"#f8fafc":"#0f172a";});
       function fade() { root.classList.add("theme-anim"); clearTimeout(root._themeT); root._themeT = setTimeout(function () { root.classList.remove("theme-anim"); }, 520); }
       function open() { sync(); sheet.classList.add("open"); }
       function close() { sheet.classList.remove("open"); }
@@ -5958,8 +6058,18 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
 
       // ================= Focus chooser (minutes 1-180, or a clock time range) =================
       var sheet = $("fcSheet"), fcBox = sheet.querySelector(".fc-sheet");
-      var fc = { tab: "min", zen: false };
-      var numEl = $("fcNum"), slider = $("fcSlider"), msg = $("fcMsg"), goBtn = $("fcGo");
+      var fc = { tab: "min", zen: false, target: "auto" };
+      var numEl = $("fcNum"), slider = $("fcSlider"), msg = $("fcMsg"), goBtn = $("fcGo"), subjectSelect=$("fcSubject");
+      function fillFocusSubjects(preferred){
+        subjectSelect.textContent="";
+        var auto=document.createElement("option"); auto.value="auto"; auto.textContent="Today's current subject (automatic)"; subjectSelect.appendChild(auto);
+        var today=dayByISO(getTodayISO()); if(today) today.slots.forEach(function(sl){var o=document.createElement("option");o.value=sl.id;o.textContent="Today · "+sl.label+": "+topicLabel(sl);subjectSelect.appendChild(o);});
+        STUDY_PLAN.forEach(function(day){if(!today||day.iso===today.iso)return;day.slots.forEach(function(sl){var o=document.createElement("option");o.value=sl.id;o.textContent=shortDate(day.iso)+" · "+sl.label+": "+topicLabel(sl);subjectSelect.appendChild(o);});});
+        var keep=preferred||document.getElementById("logTarget").value||"auto";
+        if(!Array.from(subjectSelect.options).some(function(o){return o.value===keep;})) keep="auto";
+        subjectSelect.value=keep; fc.target=keep;
+      }
+      subjectSelect.addEventListener("change",function(){fc.target=this.value;});
 
       function paintSlider() { var v = +slider.value; slider.style.setProperty("--p", ((v - 1) / 179 * 100).toFixed(2) + "%"); }
       function readMinutes() {
@@ -6040,6 +6150,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         o = o || {};
         if (timer.running || timer.waitUntil) { if (currentTab !== "timer") showTab("timer"); if (o.zen) setZen(true); return; }
         fc.zen = !!o.zen;
+        fillFocusSubjects(o.target || (o.label ? (document.getElementById("logTarget").value || "auto") : undefined));
         var m = o.minutes || (timer.preset === "range" ? (timer.custom.f || 25) : Math.round(focusLen())) || 25;
         m = Math.max(1, Math.min(180, Math.round(m)));
         setMinutes(m);
@@ -6098,11 +6209,21 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         var v = validate();
         if (!v.ok) { fcBox.classList.remove("shake"); void fcBox.offsetWidth; fcBox.classList.add("shake"); haptic([10, 40, 10]); return; }
         closeChooser();
+        var chosenTarget=subjectSelect.value || "auto";
+        if (chosenTarget !== "auto" && chosenTarget !== "day" && chosenTarget !== "none") {
+          try { localStorage.setItem("ft05_focus_target_v1",chosenTarget); } catch(e) {}
+          timer.focusTarget=chosenTarget;
+          var log=document.getElementById("logTarget"), found=false;
+          for(var oi=0;oi<log.options.length;oi++) if(log.options[oi].value===chosenTarget) found=true;
+          if(!found && SLOT_INFO[chosenTarget]) { var opt=document.createElement("option"); opt.value=chosenTarget; opt.textContent="Chosen subject · "+topicOf(chosenTarget); log.insertBefore(opt,log.lastElementChild); }
+          log.value=chosenTarget; log.dispatchEvent(new Event("change",{bubbles:true}));
+        } else if(chosenTarget === "auto") { document.getElementById("logTarget").value="auto"; timer.focusTarget="auto"; try { localStorage.removeItem("ft05_focus_target_v1"); } catch(e) {} }
         unlockAudio();
         // A paused, unfinished session gets its minutes logged before the new one replaces it.
         if (timer.mode === "focus" && isPaused()) { var done = logPartialFocus(); if (done >= 1) toast(done + " min logged from the paused session"); }
         timer.mode = "focus"; timer.extra = 0; timer.distractions = 0;
         if (currentTab !== "timer") showTab("timer");
+        if (chosenTarget !== "auto" && chosenTarget !== "day" && chosenTarget !== "none") { document.getElementById("logTarget").value = chosenTarget; document.getElementById("logTarget").dispatchEvent(new Event("change", { bubbles: true })); }
         if (fc.zen) setZen(true);
         if (v.kind === "min") {
           timer.preset = "custom"; timer.custom.f = v.minutes; timer.range = null; timer.waitUntil = 0;
