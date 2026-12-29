@@ -2348,6 +2348,28 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     html[data-palette="plum"] body.dark { --primary:#b877c5; --primary-2:#e78ba8; --primary-text:#e4b4ec; --primary-light:#412a49; }
     html[data-palette="glacier"] body { --primary:#368fa8; --primary-2:#68c5ca; --primary-text:#28778e; --primary-light:#e1f2f5; }
     html[data-palette="glacier"] body.dark { --primary:#59b2c9; --primary-2:#7bd1d3; --primary-text:#9adce6; --primary-light:#203d48; }
+    /* Fullscreen focus must escape the normal dashboard grid and use the whole screen. */
+    body.zen #viewTimer > .panel.pomo { position:fixed!important; inset:0!important; top:0!important; right:0!important; bottom:0!important; left:0!important; width:100vw!important; height:100vh!important; height:100dvh!important; max-width:none!important; max-height:none!important; margin:0!important; border:0!important; border-radius:0!important; overflow:auto!important; z-index:300!important; }
+    body.zen .pomo-body { width:100%!important; max-width:none!important; min-height:100vh; min-height:100dvh; box-sizing:border-box; }
+    @media(min-width:1024px) {
+      body.zen .pomo-body { width:min(100%,1480px)!important; min-height:100vh; min-height:100dvh; margin-inline:auto!important; padding:clamp(48px,8vh,76px) clamp(30px,5vw,76px) 34px!important; grid-template-columns:minmax(240px,1fr) minmax(430px, min(48vw,600px)) minmax(240px,1fr)!important; column-gap:clamp(28px,4vw,64px)!important; row-gap:clamp(10px,2vh,18px)!important; align-content:center; }
+      body.zen .zen-info { grid-column:1!important; grid-row:1/7!important; width:100%; max-width:360px; justify-self:center!important; }
+      body.zen .zen-stats { grid-column:3!important; grid-row:1/7!important; width:100%; max-width:340px!important; justify-self:center!important; margin:0!important; }
+      body.zen .ring-wrap { grid-column:2!important; grid-row:1!important; width:min(100%,min(58vh,500px))!important; }
+      body.zen .zen-quote { grid-column:2!important; grid-row:2!important; max-width:560px!important; }
+      body.zen .pomo-ctrls { grid-column:2!important; grid-row:3!important; }
+      body.zen .pomo-keys { grid-column:2!important; grid-row:4!important; }
+      body.zen .pomo-quick { grid-column:2!important; grid-row:5!important; }
+      body.zen .q-ask { grid-column:2!important; grid-row:6!important; }
+    }
+    @media(min-width:1024px) and (max-height:700px) {
+      body.zen .pomo-body { padding-top:52px!important; padding-bottom:18px!important; row-gap:8px!important; }
+      body.zen .ring-wrap { width:min(100%,min(48vh,420px))!important; }
+    }
+    @media(max-width:1023px) {
+      body.zen #viewTimer > .panel.pomo { width:100vw!important; }
+      body.zen .pomo-body { width:100%!important; max-width:720px!important; min-height:100vh; min-height:100dvh; margin:0 auto!important; }
+    }
   </style>
 
 </head>
