@@ -1234,9 +1234,11 @@
   <style id="tracker-refresh-polish">
     /* User-controlled surface colors and compact, always-visible sticky plan header */
     html[data-user-colors="1"] body { --bg:var(--user-bg) !important; --text:var(--user-fg) !important; }
+    body.plan-tab { overflow-anchor: none; }
     html body .header { transform-origin: top center; transition: transform .42s cubic-bezier(.22,.9,.25,1), max-height .42s ease, padding .42s ease, box-shadow .3s ease, opacity .3s ease; }
-    html body .header.hdr-compact { transform: none; padding-top: calc(5px + env(safe-area-inset-top)); padding-bottom: 5px; box-shadow: 0 8px 22px rgba(0,0,0,.12); }
-    html body .header.hdr-compact > :not(.header-top) { display: none !important; }
+    html body .header > :not(.header-top) { max-height: 320px; opacity: 1; overflow: hidden; transition: max-height .32s ease, opacity .2s ease, margin .32s ease, padding .32s ease; }
+    html body .header.hdr-compact { transform: none; gap: 0; padding-top: calc(5px + env(safe-area-inset-top)); padding-bottom: 5px; box-shadow: 0 8px 22px rgba(0,0,0,.12); }
+    html body .header.hdr-compact > :not(.header-top) { max-height: 0; opacity: 0; margin-block: 0 !important; padding-block: 0 !important; border-block-width: 0 !important; pointer-events: none; }
     body:not(.plan-tab) #appHeader, body:not(.plan-tab) #scrollProg { display: none !important; }
     html body .header.hdr-hide { transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
     .pomo-fullscreen-top { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:0 13px; border:1px solid var(--border); border-radius:999px; background:var(--surface-alt); color:var(--text); font:inherit; font-size:12px; font-weight:800; cursor:pointer; transition:transform .18s ease, background .2s ease; }
@@ -5235,7 +5237,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         var y = Math.max(0, window.scrollY), dy = y - lastY;
         lastY = y;
         hdr.classList.toggle("scrolled", y > 6);
-        hdr.classList.toggle("hdr-compact", y > 90);
+        hdr.classList.toggle("hdr-compact", hdr.classList.contains("hdr-compact") ? y > 30 : y > 90);
         var max = document.documentElement.scrollHeight - window.innerHeight;
         var p = max > 0 ? Math.min(1, y / max) : 0;
         prog.style.transform = "scaleX(" + p.toFixed(4) + ")";
