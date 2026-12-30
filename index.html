@@ -2408,6 +2408,40 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       body.zen #viewTimer > .panel.pomo { width:100vw!important; }
       body.zen .pomo-body { width:100%!important; max-width:720px!important; min-height:100vh; min-height:100dvh; margin:0 auto!important; }
     }
+    /* A calm, single-screen focus layout: essential timer controls only, never a scrolling card. */
+    html:has(body.zen) { height:100%!important; overflow:hidden!important; }
+    body.zen { height:100vh!important; height:100dvh!important; min-height:0!important; overflow:hidden!important; padding:0!important; }
+    body.zen #viewTimer > .panel.pomo { height:100vh!important; height:100dvh!important; max-height:100vh!important; max-height:100dvh!important; overflow:hidden!important; }
+    body.zen .pomo-body { display:grid!important; width:100%!important; height:100vh!important; height:100dvh!important; max-height:100vh!important; max-height:100dvh!important; min-height:0!important; max-width:none!important; margin:0!important; padding:calc(58px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom))!important; grid-template-columns:minmax(0,1fr)!important; grid-template-rows:auto minmax(0,1fr) auto!important; gap:clamp(4px,1.4vh,12px)!important; align-content:stretch!important; justify-items:center!important; overflow:hidden!important; }
+    body.zen .pomo-body > .pomo-fullscreen-top,
+    body.zen .pomo-body > .timer-focus-quick,
+    body.zen .pomo-body > .pomo-presets,
+    body.zen .pomo-body > .pomo-ends,
+    body.zen .pomo-body > .pomo-task,
+    body.zen .pomo-body > .zen-quote,
+    body.zen .pomo-body > .stopwatch,
+    body.zen .pomo-body > .pomo-keys,
+    body.zen .pomo-body > .zen-stats,
+    body.zen .pomo-body > .pomo-quick,
+    body.zen .pomo-body > .q-ask { display:none!important; }
+    body.zen .pomo-body > .zen-info { display:flex!important; grid-column:1!important; grid-row:1!important; width:min(100%,760px)!important; max-width:760px!important; min-width:0!important; align-self:center!important; justify-self:center!important; align-items:center!important; gap:2px!important; text-align:center!important; overflow:hidden!important; }
+    body.zen .pomo-body > .zen-info .zi-mode { display:inline-block!important; align-self:center!important; font-size:10px!important; padding:3px 9px!important; }
+    body.zen .pomo-body > .zen-info .zi-k { display:none!important; }
+    body.zen .pomo-body > .zen-info .zi-topic { display:-webkit-box!important; max-width:100%!important; overflow:hidden!important; -webkit-box-orient:vertical!important; -webkit-line-clamp:2!important; font-size:clamp(15px,2.2vh,22px)!important; line-height:1.2!important; }
+    body.zen .pomo-body > .zen-info .zi-slot,
+    body.zen .pomo-body > .zen-info .zi-ends { display:block!important; max-width:100%!important; overflow:hidden!important; text-overflow:ellipsis!important; white-space:nowrap!important; font-size:clamp(10px,1.5vh,13px)!important; }
+    body.zen .pomo-body > .ring-wrap { grid-column:1!important; grid-row:2!important; width:min(90vw,54vh,480px)!important; max-width:100%!important; max-height:100%!important; aspect-ratio:1!important; align-self:center!important; justify-self:center!important; margin:0!important; }
+    body.zen .pomo-body > .pomo-ctrls { grid-column:1!important; grid-row:3!important; align-self:center!important; justify-self:center!important; gap:clamp(12px,4vw,28px)!important; margin:0!important; }
+    body.zen .pomo-main { min-width:min(190px,48vw)!important; height:clamp(54px,8vh,68px)!important; font-size:clamp(16px,2.4vh,20px)!important; }
+    body.zen .pomo-side { width:clamp(48px,7vh,60px)!important; height:clamp(48px,7vh,60px)!important; }
+    @media(max-height:520px) {
+      body.zen .pomo-body { padding-top:calc(48px + env(safe-area-inset-top))!important; gap:3px!important; }
+      body.zen .pomo-body > .ring-wrap { width:min(64vw,40vh,300px)!important; }
+      body.zen .pomo-body > .zen-info .zi-slot,
+      body.zen .pomo-body > .zen-info .zi-ends { display:none!important; }
+      body.zen .pomo-main { height:48px!important; }
+      body.zen .pomo-side { width:44px!important; height:44px!important; }
+    }
   </style>
 
 </head>
@@ -2737,9 +2771,9 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       </div>
       <div class="panel-body">
         <div class="stat-row">
-          <div class="stat"><span class="stat-fig" id="statToday">0</span><span class="stat-label">Min today</span></div>
-          <div class="stat"><span class="stat-fig" id="statWeek">0</span><span class="stat-label">Min this week</span></div>
-          <div class="stat"><span class="stat-fig" id="statAll">0</span><span class="stat-label">Min in total</span></div>
+          <div class="stat"><span class="stat-fig" id="statToday">0</span><span class="stat-label">Focused today</span></div>
+          <div class="stat"><span class="stat-fig" id="statWeek">0</span><span class="stat-label">Focused this week</span></div>
+          <div class="stat"><span class="stat-fig" id="statAll">0</span><span class="stat-label">Focused total</span></div>
         </div>
         <div class="stat-row" style="margin-top:8px">
           <div class="stat"><span class="stat-fig" id="statQToday">0</span><span class="stat-label">Qs today</span></div>
@@ -3812,7 +3846,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     function setSlotMinutes(node, id) {
       var m = minutesBySlot[id] || 0;
       var span = node.querySelector(".slot-mins");
-      span.textContent = m ? " " + m + " min focused" : "";
+      span.textContent = m ? " " + fmtStudyMinutes(m) + " focused" : "";
     }
 
     var PLAN_PREFS_KEY = "ft05_plan_time_order_v1", planPrefs = (function(){ try { return JSON.parse(localStorage.getItem("ft05_plan_time_order_v1")) || {times:{},order:{}}; } catch(e) { return {times:{},order:{}}; } })();
@@ -4292,6 +4326,11 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       if (timer.mode === "break") timer.mode = "short";
     }
 
+    function fmtStudyMinutes(mins) {
+      mins = Math.max(0, Math.floor(+mins || 0));
+      var hours = Math.floor(mins / 60), remainder = mins % 60;
+      return hours ? hours + "h" + (remainder ? " " + remainder + "m" : "") : mins + "m";
+    }
     // "1 min 30 s", "5 min", "45 s"
     function brk(min) {
       var sec = Math.round(min * 60), m = Math.floor(sec / 60), r = sec % 60;
@@ -4653,7 +4692,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
     function updateGoalUI() {
       var today = getTodayISO(), m = minutesByDay[today] || 0, g = timer.goal || 180;
       var p = Math.min(100, Math.round(m / g * 100));
-      document.getElementById("goalSub").textContent = m + " of " + g + " min" + (m >= g ? " · goal met " : " · " + (g - m) + " min to go");
+      document.getElementById("goalSub").textContent = fmtStudyMinutes(m) + " of " + fmtStudyMinutes(g) + (m >= g ? " · goal met " : " · " + fmtStudyMinutes(g - m) + " to go");
       document.getElementById("goalPct").textContent = p + "%";
       var fill = document.getElementById("goalFill");
       fill.style.width = p + "%";
@@ -4671,7 +4710,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         var what = l.slot_id && SLOT_INFO[l.slot_id] ? topicLabel(SLOT_INFO[l.slot_id].slot) : "Today's total";
         var icon = l.kind === "questions" ? " " : l.kind === "lecture" ? " " : "";
         row.appendChild(el("span", "s-what", icon + what + (l.distractions ? " · " + l.distractions : "")));
-        row.appendChild(el("span", "s-min", l.minutes + "m"));
+        row.appendChild(el("span", "s-min", fmtStudyMinutes(l.minutes)));
         list.appendChild(row);
       });
     }
@@ -4746,10 +4785,10 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       var week = 0, all = 0;
       for (var i = 0; i < 7; i++) week += minutesByDay[addDays(today, -i)] || 0;
       for (var k in minutesByDay) all += minutesByDay[k] || 0;
-      document.getElementById("minsPill").textContent = " " + t + " min today";
-      document.getElementById("statToday").textContent = t;
-      document.getElementById("statWeek").textContent = week;
-      document.getElementById("statAll").textContent = all;
+      document.getElementById("minsPill").textContent = " " + fmtStudyMinutes(t) + " today";
+      document.getElementById("statToday").textContent = fmtStudyMinutes(t);
+      document.getElementById("statWeek").textContent = fmtStudyMinutes(week);
+      document.getElementById("statAll").textContent = fmtStudyMinutes(all);
       updateGoalUI();
       if (currentTab === "timer") updateChart();
     }
@@ -4863,7 +4902,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       var today = getTodayISO(), mins = minutesByDay[today] || 0, g = timer.goal || 180, sess = 0;
       for (var i = 0; i < logEntries.length; i++) if (logEntries[i].day === today) sess++;
       document.getElementById("zsSess").textContent = sess;
-      document.getElementById("zsMin").textContent = mins;
+        document.getElementById("zsMin").textContent = fmtStudyMinutes(mins);
       var gp = Math.min(100, Math.round(mins / g * 100));
       document.getElementById("zsGoalPct").textContent = gp + "%";
       document.getElementById("zsGoalFill").style.width = gp + "%";
@@ -5572,7 +5611,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
       var svg = document.getElementById("skySvg"), NS = "http://www.w3.org/2000/svg";
       function mk(tag, attrs, parent) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
       function weekAgoISO() { var d = new Date(); d.setDate(d.getDate() - 6); return isoOf(d.getTime()); }
-      function fmtMin(m) { var h = Math.floor(m / 60); return h ? h + "h " + (m % 60) + "m" : m + "m"; }
+      function fmtMin(m) { return fmtStudyMinutes(m); }
       var MILES = [[10, "shooting stars"], [25, "the Milky Way"], [50, "the aurora"], [100, "a comet"], [200, "a full galaxy"]];
       function renderSky() {
         var total = sky.stars.length;
@@ -5703,8 +5742,8 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
           document.getElementById("thJump").hidden = true;
         }
         var m = minutesByDay[today] || 0, g = timer.goal || 180, qs = day ? dayQ(day) : 0, st = starsToday();
-        document.getElementById("thFocus").textContent = m;
-        document.getElementById("thGoal").textContent = "of " + g;
+        document.getElementById("thFocus").textContent = fmtStudyMinutes(m);
+        document.getElementById("thGoal").textContent = "of " + fmtStudyMinutes(g);
         document.getElementById("thRingP").style.strokeDashoffset = (97.4 * (1 - Math.min(1, m / g))).toFixed(1);
         document.getElementById("thStars").textContent = st;
         document.getElementById("thQs").textContent = qs;
@@ -5713,7 +5752,7 @@ html[data-palette="coral"] body { --primary:#ec6f70; --primary-2:#f2aa65; --prim
         var pick = null; for (var i = 0; i < exams.length; i++) { var dd = Math.round((exams[i][1] - now) / 86400000); if (dd >= 0) { pick = [exams[i][0], dd]; break; } }
         document.getElementById("thExam").textContent = pick ? (pick[1] === 0 ? "Today" : pick[1]) : "✓";
         document.getElementById("thExamLbl").innerHTML = pick ? (pick[1] === 0 ? "Exam day<br><em>" + pick[0] + " · all the best</em>" : "Days to<br><em>" + pick[0] + "</em>") : "Exams<br><em>done</em>";
-        document.getElementById("ssFocus").textContent = m + " / " + g + " min";
+        document.getElementById("ssFocus").textContent = fmtStudyMinutes(m) + " / " + fmtStudyMinutes(g);
         document.getElementById("ssBar").style.width = Math.min(100, Math.round(m / g * 100)) + "%";
         document.getElementById("ssStars").textContent = st;
         document.getElementById("ssQs").textContent = qs;
